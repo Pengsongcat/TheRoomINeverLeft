@@ -16,34 +16,9 @@
 						</Reference>
 					</ReferenceList>
 					<ChildrenList>
-						<ActorMixer Name="Phone" ID="{18D6BB7E-569C-4AFF-8CB9-553D3D33ED11}" ShortID="1027938350">
-							<PropertyList>
-								<Property Name="Highpass" Type="int16">
-									<ValueList>
-										<Value>43</Value>
-									</ValueList>
-								</Property>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="SFX" ID="{4BCA2604-656A-4D9C-886A-FEE65423CED3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
+						<Folder Name="New" ID="{9154B17E-1C8B-4277-90B3-339E33B819D5}" ShortID="609278904">
 							<ChildrenList>
-								<Sound Name="S22_Phone_iphoneUIClick" ID="{35F728C6-BA3C-4B44-B255-951BE25D3ECE}" ShortID="822376959">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-10.5</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
+								<ActorMixer Name="campus" ID="{828E57EC-43A7-4755-86B9-29C0949A35BA}" ShortID="639604858">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
@@ -53,27 +28,119 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="iphoneUIClick" ID="{D2376EF9-3BD3-40E7-871A-E57876557678}">
-											<Language>SFX</Language>
-											<AudioFile>iphoneUIClick.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="118671009"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="s22_campus_a1" ID="{8210B353-674F-489B-B2F9-5FAA5050F5CF}" ShortID="1022020055">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0008 - Audio - s22_campus_a1 (R)" ID="{E92B5483-AD91-4442-9D95-D75575923B60}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0008 - Audio - s22_campus_a1 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="610519317"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0008 - Audio - s22_campus_a1 (R)" ID="{E92B5483-AD91-4442-9D95-D75575923B60}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_campus_a2" ID="{04B5C875-691C-4C33-86CA-BC498A44012D}" ShortID="1002769057">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0024 - Audio - s22_campus_a2 (R)" ID="{7866D624-C27B-4005-9073-C724149CC40A}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0024 - Audio - s22_campus_a2 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="915078010"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0024 - Audio - s22_campus_a2 (R)" ID="{7866D624-C27B-4005-9073-C724149CC40A}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_campus_a2Rvs" ID="{3B33D5A7-0513-4B94-976C-501C99D7AD74}" ShortID="936367314">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0026 - Audio - s22_campus_a2Rvs (R)" ID="{64621AB0-938C-4588-B707-6439F096CEC5}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0026 - Audio - s22_campus_a2Rvs (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1017164307"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0026 - Audio - s22_campus_a2Rvs (R)" ID="{64621AB0-938C-4588-B707-6439F096CEC5}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_campus_a3" ID="{500B0A84-C35B-4EF2-BF1C-A80F9E8A85D7}" ShortID="586302920">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0028 - Audio - s22_campus_a3 (R)" ID="{D48C5F5D-F7F7-43AB-B284-50A5B768C110}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0028 - Audio - s22_campus_a3 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="231779487"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0028 - Audio - s22_campus_a3 (R)" ID="{D48C5F5D-F7F7-43AB-B284-50A5B768C110}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_campus_a3Rvs" ID="{9F7A9208-BABC-4931-9ADD-67B3BFD109EA}" ShortID="205154713">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0030 - Audio - s22_campus_a3Rvs (R)" ID="{77DE78C2-31D6-4D6E-9363-84628DC26FE2}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0030 - Audio - s22_campus_a3Rvs (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="520805574"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0030 - Audio - s22_campus_a3Rvs (R)" ID="{77DE78C2-31D6-4D6E-9363-84628DC26FE2}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="iphoneUIClick" ID="{D2376EF9-3BD3-40E7-871A-E57876557678}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Phone_phone_call_bad_signal" ID="{AF9D8399-AAC5-48B4-B9B3-7E03F39A0F6F}" ShortID="28502942">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-10.5</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
+								</ActorMixer>
+								<ActorMixer Name="emotion1" ID="{2D446B39-3EA5-4A34-AD4C-6829FC8AD0F2}" ShortID="136843777">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
@@ -83,43 +150,141 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="phone_call_bad_signal" ID="{828414E6-CF6B-465F-96D0-AF19DD41423C}">
-											<Language>SFX</Language>
-											<AudioFile>phone_call_bad_signal.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="579124425"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="s22_emotion_a1_breath1" ID="{54F0F2E9-48A6-4D4A-9BD4-1278ABABB91E}" ShortID="307127044">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0040 - Audio - s22_emotion_a1_breath1 (R)" ID="{FDDE04F7-C4BE-45FB-82FE-F749712B10FD}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0040 - Audio - s22_emotion_a1_breath1 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="658240294"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0040 - Audio - s22_emotion_a1_breath1 (R)" ID="{FDDE04F7-C4BE-45FB-82FE-F749712B10FD}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_a1Rvb" ID="{CFDDAC43-E131-487B-BE8A-6A9E1871631D}" ShortID="492274286">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0042 - Audio - s22_emotion_a1Rvb (R)" ID="{AC116550-35D2-46A4-BB1E-41F31D6C381A}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0042 - Audio - s22_emotion_a1Rvb (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="458562553"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0042 - Audio - s22_emotion_a1Rvb (R)" ID="{AC116550-35D2-46A4-BB1E-41F31D6C381A}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_a2_sobbing" ID="{34501DBE-172F-4E4C-A66D-5AEC5A1FC2F2}" ShortID="342650615">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0044 - Audio - s22_emotion_a2_sobbing (R)" ID="{1FAF923C-3D5F-4057-B389-79BE9161A7ED}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0044 - Audio - s22_emotion_a2_sobbing (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="746684796"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0044 - Audio - s22_emotion_a2_sobbing (R)" ID="{1FAF923C-3D5F-4057-B389-79BE9161A7ED}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_a3_fear" ID="{EE6AF6C5-038E-4CD8-A890-2A1F4F8A243F}" ShortID="897622375">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0046 - Audio - s22_emotion_a3_fear1 (R)" ID="{09595F1F-E3FB-4ADB-865E-3B0C637ABCED}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0046 - Audio - s22_emotion_a3_fear1 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="263633264"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0046 - Audio - s22_emotion_a3_fear1 (R)" ID="{09595F1F-E3FB-4ADB-865E-3B0C637ABCED}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_a4_breath2" ID="{8006C42C-B252-4B7A-8208-AF0145D44E05}" ShortID="629756737">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0048 - Audio - s22_emotion_a4_breath2 (R)" ID="{8DC116F5-5376-4A20-915F-4B4243F6D38B}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0048 - Audio - s22_emotion_a4_breath2 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="576717103"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0048 - Audio - s22_emotion_a4_breath2 (R)" ID="{8DC116F5-5376-4A20-915F-4B4243F6D38B}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_a5_breath3" ID="{4D70DF4E-66FF-4875-BFBD-226F6744D27F}" ShortID="259823435">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0050 - Audio - s22_emotion_a5_breath3 (R)" ID="{AFBEEEDF-5983-4A66-B998-F362B6DFA2B6}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0050 - Audio - s22_emotion_a5_breath3 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="611110025"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0050 - Audio - s22_emotion_a5_breath3 (R)" ID="{AFBEEEDF-5983-4A66-B998-F362B6DFA2B6}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="phone_call_bad_signal" ID="{828414E6-CF6B-465F-96D0-AF19DD41423C}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="Narration" ID="{4B1F2C9A-8F7B-49BB-8BA3-F24E87107209}" ShortID="665711131">
-							<PropertyList>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Narration" ID="{0A1406FA-952D-4852-8B75-9E33F1B8C96F}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_Narration_2_2_1" ID="{1C080754-0F33-465D-B2E8-97E95DD55D30}" ShortID="1034851144">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
+								</ActorMixer>
+								<ActorMixer Name="emotion2" ID="{C2ACB23F-F46D-48CC-9C02-E18E428779DF}" ShortID="771784902">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
@@ -129,27 +294,97 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="2_2" ID="{B8F38F3D-F764-458A-AE06-CEDBB60E46DA}">
-											<Language>SFX</Language>
-											<AudioFile>2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="204131412"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="s22_emotion_sfx1" ID="{1734FA35-DAE5-4ABD-ADCA-A9AF41A37A5D}" ShortID="269390576">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0052 - Audio - s22_emotion_sfx1 (R)" ID="{491F2375-88D9-4520-99EE-AD30A5ECC336}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0052 - Audio - s22_emotion_sfx1 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="932379738"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0052 - Audio - s22_emotion_sfx1 (R)" ID="{491F2375-88D9-4520-99EE-AD30A5ECC336}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_sfx2_swpup" ID="{9226991F-9079-4292-840F-2FBEDCA05CD4}" ShortID="123538171">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0054 - Audio - s22_emotion_sfx2_swup (R)" ID="{11E44F24-9F6A-4B09-8750-ACAF20A916C1}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0054 - Audio - s22_emotion_sfx2_swup (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="146595863"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0054 - Audio - s22_emotion_sfx2_swup (R)" ID="{11E44F24-9F6A-4B09-8750-ACAF20A916C1}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_sfx3" ID="{9C7938E4-5C12-473C-B9E3-5AAB1A49D89E}" ShortID="639229976">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0056 - Audio - s22_emotion_sfx3 (R)" ID="{A28C54C1-8A87-450B-AFAA-33359B05370B}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0056 - Audio - s22_emotion_sfx3 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="266453634"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0056 - Audio - s22_emotion_sfx3 (R)" ID="{A28C54C1-8A87-450B-AFAA-33359B05370B}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_bassReeze" ID="{092BC58B-70F8-487F-9742-787A0DFB5043}" ShortID="775631472">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0058 - Audio - s22_emotion_bassreeze (R)" ID="{2318D212-65DA-4CBB-981C-AA6908D5C8F3}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0058 - Audio - s22_emotion_bassreeze (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="7110606"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0058 - Audio - s22_emotion_bassreeze (R)" ID="{2318D212-65DA-4CBB-981C-AA6908D5C8F3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="2_2" ID="{B8F38F3D-F764-458A-AE06-CEDBB60E46DA}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Narration_2_2_2" ID="{D33A4F38-C817-4828-8602-B7A50DAB07F5}" ShortID="981760590">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
+								</ActorMixer>
+								<ActorMixer Name="emotion3" ID="{194E4E12-6AC2-4BBF-98E0-D6F6B88D054C}" ShortID="60448127">
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
@@ -159,1060 +394,1599 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="2_2" ID="{CCF33EDF-DA9A-4C25-BED8-6E6749211BE5}">
+										<Sound Name="s22_emotion_crowd1" ID="{F3787312-A502-4EAC-B017-10A4F1521CFC}" ShortID="543203446">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0060 - Audio - s22_emotion_crowd1 (R)" ID="{612F3C7A-7E50-4F87-A8FF-08D8E7035F9B}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0060 - Audio - s22_emotion_crowd1 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="829971365"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0060 - Audio - s22_emotion_crowd1 (R)" ID="{612F3C7A-7E50-4F87-A8FF-08D8E7035F9B}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_emotion_crowd2" ID="{B865ADE1-4819-41E6-8AE3-632A78B533DF}" ShortID="601522140">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0062 - Audio - s22_emotion_crowd2 (R)" ID="{900AE04E-59BE-4BBC-84A4-62841524C89F}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0062 - Audio - s22_emotion_crowd2 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1020813617"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0062 - Audio - s22_emotion_crowd2 (R)" ID="{900AE04E-59BE-4BBC-84A4-62841524C89F}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="phone" ID="{FB0DC766-7975-498A-9989-7ADE66C6E211}" ShortID="898799915">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="s22_phone_a1_ring" ID="{653A2AA6-6394-4AB0-BFB6-BDA32A0BB707}" ShortID="1070740854">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0010 - Audio - s22_phone_a1_ring (R)" ID="{C151C3ED-1348-467F-9392-02B860DD2DE2}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0010 - Audio - s22_phone_a1_ring (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="804338312"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0010 - Audio - s22_phone_a1_ring (R)" ID="{C151C3ED-1348-467F-9392-02B860DD2DE2}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_phone_a2_UI" ID="{591EB9DB-03FD-4BA6-98FB-5A6EB883AB44}" ShortID="957703154">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0012 - Audio - s22_phone_a2_UI (R)" ID="{2120E26D-1968-49D0-9F76-2069F8138ED8}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0012 - Audio - s22_phone_a2_UI (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="960306951"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0012 - Audio - s22_phone_a2_UI (R)" ID="{2120E26D-1968-49D0-9F76-2069F8138ED8}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_phone_a3_noise" ID="{D0662125-85D8-4E3A-AFED-307E3F8A610E}" ShortID="641865944">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0014 - Audio - s22_phone_a3_noise (R)" ID="{37748D0F-CC74-45DC-B5EC-A4B0D627E9AE}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0014 - Audio - s22_phone_a3_noise (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="447851207"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0014 - Audio - s22_phone_a3_noise (R)" ID="{37748D0F-CC74-45DC-B5EC-A4B0D627E9AE}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_phone_a4_mom" ID="{245DC492-3F87-4817-BC5D-136964F90108}" ShortID="186831875">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0016 - Audio - s22_phone_a4_mom (R)" ID="{7A5E8C99-F319-4AB7-9C36-648DBEECFEF5}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0016 - Audio - s22_phone_a4_mom (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="398680619"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0016 - Audio - s22_phone_a4_mom (R)" ID="{7A5E8C99-F319-4AB7-9C36-648DBEECFEF5}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_phone_a5_hangup" ID="{388B2436-131A-44BE-9267-67A9702AFF27}" ShortID="50453851">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0018 - Audio - s22_phone_a5_hangup (R)" ID="{8C4AC4D5-83E8-4891-8D4A-9D83A12D63E5}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0018 - Audio - s22_phone_a5_hangup (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="700918773"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0018 - Audio - s22_phone_a5_hangup (R)" ID="{8C4AC4D5-83E8-4891-8D4A-9D83A12D63E5}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_phone_a5_hangupRvb1" ID="{6764EE6F-4AD4-469B-90D7-90EDE4649794}" ShortID="1032865300">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0020 - Audio - s22_phone_a5_hangupRvb1 (R)" ID="{8924DB26-AE6F-4BF1-9D23-D9E87A832309}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0020 - Audio - s22_phone_a5_hangupRvb1 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="653872037"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0020 - Audio - s22_phone_a5_hangupRvb1 (R)" ID="{8924DB26-AE6F-4BF1-9D23-D9E87A832309}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_phone_a5_hangupRvb2" ID="{70865C94-9C64-43B1-9A06-6EED61ADEB3A}" ShortID="672280916">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0022 - Audio - s22_phone_a5_hangupRvb2 (R)" ID="{C50D60EB-37E1-47C9-8BFC-2860775A1AA3}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0022 - Audio - s22_phone_a5_hangupRvb2 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="977472281"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0022 - Audio - s22_phone_a5_hangupRvb2 (R)" ID="{C50D60EB-37E1-47C9-8BFC-2860775A1AA3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="cityscape" ID="{2F6883C4-80F3-4C29-AC27-2E2D5E56BF4D}" ShortID="957511898">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="s22_cityscape_a1" ID="{72713965-241A-40D4-92D7-26676D1DD9DD}" ShortID="185283081">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0064 - Audio - s22_cityscape_a1 (R)" ID="{954BA4C8-C722-4861-AFF3-0BA1B8E4E12B}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0064 - Audio - s22_cityscape_a1 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="63410762"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0064 - Audio - s22_cityscape_a1 (R)" ID="{954BA4C8-C722-4861-AFF3-0BA1B8E4E12B}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_cityscape_a2" ID="{0A7540E0-4C52-47F9-BDD5-DBE50A121FE2}" ShortID="878360495">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0066 - Audio - s22_cityscape_a2 (R)" ID="{1F2A7D19-AC12-4ED5-A41F-A08C39EE6D50}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0066 - Audio - s22_cityscape_a2 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="466417963"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0066 - Audio - s22_cityscape_a2 (R)" ID="{1F2A7D19-AC12-4ED5-A41F-A08C39EE6D50}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="gate" ID="{2D41EC79-7D6F-4FDE-B865-6536184C11CE}" ShortID="1009328025">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="s22_gate_a1_buzzing" ID="{B0052F1F-26EB-48CD-A8BC-817C0F8B560B}" ShortID="525095309">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0032 - Audio - s22_a7_buzzing (R)" ID="{BB2FEA0F-1DD3-4251-B275-7B0121F9C9A0}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0032 - Audio - s22_a7_buzzing (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="679013619"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0032 - Audio - s22_a7_buzzing (R)" ID="{BB2FEA0F-1DD3-4251-B275-7B0121F9C9A0}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_gate_a1Rvb" ID="{2F5A3B04-5E5C-4394-B5D2-42FBC721217F}" ShortID="1033674231">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0034 - Audio - reverse3 (R)" ID="{FAE7AA5E-08EB-4C6E-9863-A306864AEFBA}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0034 - Audio - reverse3 (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="514748112"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0034 - Audio - reverse3 (R)" ID="{FAE7AA5E-08EB-4C6E-9863-A306864AEFBA}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="s22_gate_a2_gate" ID="{2CD38F21-1624-46D1-8D04-553092E90EA7}" ShortID="145243611">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2 - 0036 - Audio - s22_a8_gate (R)" ID="{600BB676-9658-4ED9-BE23-E68985DA016A}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2 - 0036 - Audio - s22_a8_gate (R).wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="555475941"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2 - 0036 - Audio - s22_a8_gate (R)" ID="{600BB676-9658-4ED9-BE23-E68985DA016A}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="narrator" ID="{BCC055A6-516B-4650-B5D2-1F606523CC44}" ShortID="271018373">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="s22_ver2_narrator" ID="{3A74C657-A7C4-45D3-8767-3DB96883D168}" ShortID="217876412">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="s22_ver2_narrator" ID="{30E5CE44-5D93-442F-B577-E79A84F788E5}">
+													<Language>SFX</Language>
+													<AudioFile>s22_ver2_narrator.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="701192905"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="s22_ver2_narrator" ID="{30E5CE44-5D93-442F-B577-E79A84F788E5}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="guide" ID="{6FC0725E-A718-4A79-8929-089E28F611A2}" ShortID="722362970">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_Guide" ID="{8E7A5E68-5E9C-4C26-A111-702963587742}" ShortID="375794298">
 											<PropertyList>
-												<Property Name="TrimBegin" Type="Real64" Value="3.78"/>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="661794111"/>
-											</MediaIDList>
-										</AudioFileSource>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Guide" ID="{D815F364-9E11-4C01-A638-AA722937F46E}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="ring" ID="{666261DC-3407-4C43-B61C-249C5A4AF5F4}">
+													<Language>SFX</Language>
+													<AudioFile>ring.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="28037354"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="ring" ID="{666261DC-3407-4C43-B61C-249C5A4AF5F4}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="2_2" ID="{CCF33EDF-DA9A-4C25-BED8-6E6749211BE5}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Narration_2_2_3" ID="{16EAF085-897A-43FE-9217-E99C9065EAAE}" ShortID="272628869">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="2_2" ID="{6EEFF0C6-4CF4-4F4A-85B6-0608CFF649EB}">
-											<PropertyList>
-												<Property Name="TrimBegin" Type="Real64" Value="7.6"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="432886698"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="2_2" ID="{6EEFF0C6-4CF4-4F4A-85B6-0608CFF649EB}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Narration_2_2_4" ID="{1A8C0EEA-EF28-4200-98C7-E4D6269F6F8B}" ShortID="916843949">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="2_2" ID="{10B27DA7-3A37-4E2A-BB10-CB14B3729336}">
-											<PropertyList>
-												<Property Name="TrimBegin" Type="Real64" Value="13.63"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="74213176"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="2_2" ID="{10B27DA7-3A37-4E2A-BB10-CB14B3729336}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Narration_2_2_5" ID="{008D484F-5EBC-4AE9-BE4F-8E84F26666C1}" ShortID="143046508">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="2_2" ID="{3A76FB0B-C3A1-40FD-937C-84F49B6AC034}">
-											<PropertyList>
-												<Property Name="TrimBegin" Type="Real64" Value="17.03"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="1005005877"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="2_2" ID="{3A76FB0B-C3A1-40FD-937C-84F49B6AC034}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Narration_2_2_6" ID="{3D0CC672-F4E5-44A5-BF64-BCD9C9F9B6FB}" ShortID="322490150">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="2_2" ID="{35638260-A3F5-4FCB-94F2-C5732A28CFA8}">
-											<PropertyList>
-												<Property Name="TrimBegin" Type="Real64" Value="20.92"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="987752719"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="2_2" ID="{35638260-A3F5-4FCB-94F2-C5732A28CFA8}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Narration_2_2_7" ID="{52F9AD88-4D39-4AC7-A3BF-0EAE15220AB5}" ShortID="993301294">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="2_2" ID="{B4350E5B-42D2-4063-AD78-5A6583D5DAA3}">
-											<PropertyList>
-												<Property Name="TrimBegin" Type="Real64" Value="44.17"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="363943756"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="2_2" ID="{B4350E5B-42D2-4063-AD78-5A6583D5DAA3}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Narration_2_2_8" ID="{3D581E5C-57A9-49F7-B664-60B88F8023C4}" ShortID="592494623">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="2_2" ID="{62EA9F30-94C9-467D-9BAA-75D3BEC2135A}">
-											<PropertyList>
-												<Property Name="TrimBegin" Type="Real64" Value="26.85"/>
-											</PropertyList>
-											<Language>SFX</Language>
-											<AudioFile>2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="964901742"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="2_2" ID="{62EA9F30-94C9-467D-9BAA-75D3BEC2135A}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Narration_narration_2_2_n7_ending_louder_reverb" ID="{6E705B72-78CB-411B-9E41-2434C09BDFAF}" ShortID="608362000">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="narration_2_2_n7_ending_louder_reverb" ID="{B7FFCFB5-1550-4A27-B380-7A998AEEC4DA}">
-											<Language>SFX</Language>
-											<AudioFile>narration_2_2_n7_ending_louder_reverb.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="1040872296"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="narration_2_2_n7_ending_louder_reverb" ID="{B7FFCFB5-1550-4A27-B380-7A998AEEC4DA}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
+								</ActorMixer>
 							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="CrowdLeft" ID="{A858F985-B749-4400-BDAF-1E4E24222F9F}" ShortID="247991154">
-							<PropertyList>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
+						</Folder>
+						<Folder Name="Original" ID="{5670A262-89EA-4B3F-88D5-DCF899B0D0D9}" ShortID="403123292">
 							<ChildrenList>
-								<Sound Name="S22_CrowdLeft_ambient_walking" ID="{80259978-BA36-4768-8DA6-1B77C403CFD6}" ShortID="484570032">
+								<ActorMixer Name="Phone" ID="{18D6BB7E-569C-4AFF-8CB9-553D3D33ED11}" ShortID="1027938350">
 									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="ambient_walking" ID="{EF766EF1-B568-45FC-A8AA-6D0F68FB94B7}">
-											<Language>SFX</Language>
-											<AudioFile>ambient_walking.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="961299630"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="ambient_walking" ID="{EF766EF1-B568-45FC-A8AA-6D0F68FB94B7}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_CrowdLeft_ambient_walking_muffled" ID="{D86D8807-B02A-4F77-9442-DCF78D8909F3}" ShortID="795334536">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="ambient_walking_muffled" ID="{4BC49A01-E72D-4AE6-9FC5-4B816258770E}">
-											<Language>SFX</Language>
-											<AudioFile>ambient_walking_muffled.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="772464282"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="ambient_walking_muffled" ID="{4BC49A01-E72D-4AE6-9FC5-4B816258770E}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="CrowdRight" ID="{01B3A7AD-E318-4207-9A60-451745FFAE4F}" ShortID="365345800">
-							<PropertyList>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_CrowdRight_ambient_laughing" ID="{0DE91844-6053-4606-913A-98F11A31373B}" ShortID="263400796">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="ambient_laughing" ID="{CBE95024-685A-43E9-B191-61BC08BD3640}">
-											<Language>SFX</Language>
-											<AudioFile>ambient_laughing.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="721786983"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="ambient_laughing" ID="{CBE95024-685A-43E9-B191-61BC08BD3640}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_CrowdRight_ambient_laughing_muffled" ID="{DF0648E0-00E7-44E9-AF38-38912A2E6039}" ShortID="898891402">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="ambient_laughing_muffled" ID="{A1CFE38D-F66D-4C0D-91FC-AF4E49B38F82}">
-											<Language>SFX</Language>
-											<AudioFile>ambient_laughing_muffled.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="995287120"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="ambient_laughing_muffled" ID="{A1CFE38D-F66D-4C0D-91FC-AF4E49B38F82}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="Traffic" ID="{009ED54D-3773-415C-96FC-6F172894A26F}" ShortID="692689191">
-							<PropertyList>
-								<Property Name="EnableAttenuation" Type="bool" Value="False"/>
-								<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_Traffic_traffic_ambient" ID="{292B4889-7D3F-4A60-BFC6-1CE98B974265}" ShortID="433105294">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="traffic_ambient" ID="{63F5EC6A-2FA8-485A-9A59-A3B30B61BC26}">
-											<Language>SFX</Language>
-											<AudioFile>traffic_ambient.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="1060053188"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="traffic_ambient" ID="{63F5EC6A-2FA8-485A-9A59-A3B30B61BC26}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Traffic_traffic_ambient_muffled" ID="{AC05E4FB-5A08-4551-9CC9-B726BFCF081C}" ShortID="40552815">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="traffic_ambient_muffled" ID="{88200269-A859-4B9B-BC00-BE18BB42937D}">
-											<Language>SFX</Language>
-											<AudioFile>traffic_ambient_muffled.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="546867198"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="traffic_ambient_muffled" ID="{88200269-A859-4B9B-BC00-BE18BB42937D}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="Sobbing" ID="{CFDE7678-4FAF-46B7-AF88-9EDAE15EFCF0}" ShortID="173126809">
-							<PropertyList>
-								<Property Name="Highpass" Type="int16">
-									<ValueList>
-										<Value>43</Value>
-									</ValueList>
-								</Property>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_Sobbing_sobbing_1" ID="{969834CF-9CF8-407C-A738-D5C05BD7F57D}" ShortID="410461758">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="sobbing" ID="{0969904A-D511-407A-BFA6-83E4C6DA29C1}">
-											<Language>SFX</Language>
-											<AudioFile>sobbing.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="911896896"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="sobbing" ID="{0969904A-D511-407A-BFA6-83E4C6DA29C1}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Sobbing_sobbing_2" ID="{2ACDB38A-C680-4350-85BF-0A0F7B54187B}" ShortID="718724192">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="sobbing" ID="{32743AE8-0FC6-4541-BE99-05948740921E}">
-											<Language>SFX</Language>
-											<AudioFile>sobbing.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="911896896"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="sobbing" ID="{32743AE8-0FC6-4541-BE99-05948740921E}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-								<Sound Name="S22_Sobbing_sobbing_muffled" ID="{D027FAF5-0CD4-4536-A8E7-E1FA3212E7AD}" ShortID="1027602150">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="sobbing_muffled" ID="{76C284A0-93E8-4044-A46C-877444530815}">
-											<Language>SFX</Language>
-											<AudioFile>sobbing_muffled.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="715168717"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="sobbing_muffled" ID="{76C284A0-93E8-4044-A46C-877444530815}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="RoomTone" ID="{0B6E25C5-2CB3-40A9-ABD5-66039AA19A70}" ShortID="496511444">
-							<PropertyList>
-								<Property Name="EnableAttenuation" Type="bool" Value="False"/>
-								<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_RoomTone" ID="{E8D89BB9-B3B5-4D97-A86F-8CE9C90C9D6A}" ShortID="386661146">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="room_tone_2_2" ID="{4989F4B2-69CE-4382-9729-941BA3B913C8}">
-											<Language>SFX</Language>
-											<AudioFile>room_tone_2_2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="523662430"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="room_tone_2_2" ID="{4989F4B2-69CE-4382-9729-941BA3B913C8}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="PhoneRing" ID="{50F16907-E761-4768-93FC-40F2FF172CD4}" ShortID="837298091">
-							<PropertyList>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_PhoneRing" ID="{927E79D1-590E-4C9E-968B-0093B8DFD033}" ShortID="387433801">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-										<Property Name="Volume" Type="Real64">
+										<Property Name="Highpass" Type="int16">
 											<ValueList>
-												<Value>-6</Value>
+												<Value>43</Value>
 											</ValueList>
 										</Property>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 										</Reference>
 										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+											<ObjectRef Name="SFX" ID="{4BCA2604-656A-4D9C-886A-FEE65423CED3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="ring" ID="{96957A1D-02FF-4799-A495-6DF817EE18BC}">
-											<Language>SFX</Language>
-											<AudioFile>ring.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="28037354"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="S22_Phone_iphoneUIClick" ID="{35F728C6-BA3C-4B44-B255-951BE25D3ECE}" ShortID="822376959">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-10.5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="iphoneUIClick" ID="{D2376EF9-3BD3-40E7-871A-E57876557678}">
+													<Language>SFX</Language>
+													<AudioFile>iphoneUIClick.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="118671009"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="iphoneUIClick" ID="{D2376EF9-3BD3-40E7-871A-E57876557678}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Phone_phone_call_bad_signal" ID="{AF9D8399-AAC5-48B4-B9B3-7E03F39A0F6F}" ShortID="28502942">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-10.5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="phone_call_bad_signal" ID="{828414E6-CF6B-465F-96D0-AF19DD41423C}">
+													<Language>SFX</Language>
+													<AudioFile>phone_call_bad_signal.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="579124425"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="phone_call_bad_signal" ID="{828414E6-CF6B-465F-96D0-AF19DD41423C}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="ring" ID="{96957A1D-02FF-4799-A495-6DF817EE18BC}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-							<ObjectLists>
-								<ObjectList Name="Effects">
-									<Reference>
-										<Local>
-											<EffectSlot Name="" ID="{F282FFE7-F6EC-4F1F-B41A-FABD1BE3E001}" ShortID="113695490">
-												<ReferenceList>
-													<Reference Name="Effect">
-														<Custom>
-															<Effect Name="Steam Audio Spatializer (HRTF + air)" ID="{FF836706-502F-4A6B-80CF-70AE856D3FD3}" ShortID="749670080" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
+								</ActorMixer>
+								<ActorMixer Name="Narration" ID="{4B1F2C9A-8F7B-49BB-8BA3-F24E87107209}" ShortID="665711131">
+									<PropertyList>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Narration" ID="{0A1406FA-952D-4852-8B75-9E33F1B8C96F}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_Narration_2_2_1" ID="{1C080754-0F33-465D-B2E8-97E95DD55D30}" ShortID="1034851144">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2_2" ID="{B8F38F3D-F764-458A-AE06-CEDBB60E46DA}">
+													<Language>SFX</Language>
+													<AudioFile>2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="204131412"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2_2" ID="{B8F38F3D-F764-458A-AE06-CEDBB60E46DA}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Narration_2_2_2" ID="{D33A4F38-C817-4828-8602-B7A50DAB07F5}" ShortID="981760590">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2_2" ID="{CCF33EDF-DA9A-4C25-BED8-6E6749211BE5}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="3.78"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="661794111"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2_2" ID="{CCF33EDF-DA9A-4C25-BED8-6E6749211BE5}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Narration_2_2_3" ID="{16EAF085-897A-43FE-9217-E99C9065EAAE}" ShortID="272628869">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2_2" ID="{6EEFF0C6-4CF4-4F4A-85B6-0608CFF649EB}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="7.6"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="432886698"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2_2" ID="{6EEFF0C6-4CF4-4F4A-85B6-0608CFF649EB}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Narration_2_2_4" ID="{1A8C0EEA-EF28-4200-98C7-E4D6269F6F8B}" ShortID="916843949">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2_2" ID="{10B27DA7-3A37-4E2A-BB10-CB14B3729336}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="13.63"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="74213176"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2_2" ID="{10B27DA7-3A37-4E2A-BB10-CB14B3729336}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Narration_2_2_5" ID="{008D484F-5EBC-4AE9-BE4F-8E84F26666C1}" ShortID="143046508">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2_2" ID="{3A76FB0B-C3A1-40FD-937C-84F49B6AC034}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="17.03"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1005005877"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2_2" ID="{3A76FB0B-C3A1-40FD-937C-84F49B6AC034}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Narration_2_2_6" ID="{3D0CC672-F4E5-44A5-BF64-BCD9C9F9B6FB}" ShortID="322490150">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2_2" ID="{35638260-A3F5-4FCB-94F2-C5732A28CFA8}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="20.92"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="987752719"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2_2" ID="{35638260-A3F5-4FCB-94F2-C5732A28CFA8}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Narration_2_2_7" ID="{52F9AD88-4D39-4AC7-A3BF-0EAE15220AB5}" ShortID="993301294">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2_2" ID="{B4350E5B-42D2-4063-AD78-5A6583D5DAA3}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="44.17"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="363943756"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2_2" ID="{B4350E5B-42D2-4063-AD78-5A6583D5DAA3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Narration_2_2_8" ID="{3D581E5C-57A9-49F7-B664-60B88F8023C4}" ShortID="592494623">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2_2" ID="{62EA9F30-94C9-467D-9BAA-75D3BEC2135A}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="26.85"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="964901742"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2_2" ID="{62EA9F30-94C9-467D-9BAA-75D3BEC2135A}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Narration_narration_2_2_n7_ending_louder_reverb" ID="{6E705B72-78CB-411B-9E41-2434C09BDFAF}" ShortID="608362000">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="narration_2_2_n7_ending_louder_reverb" ID="{B7FFCFB5-1550-4A27-B380-7A998AEEC4DA}">
+													<Language>SFX</Language>
+													<AudioFile>narration_2_2_n7_ending_louder_reverb.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1040872296"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="narration_2_2_n7_ending_louder_reverb" ID="{B7FFCFB5-1550-4A27-B380-7A998AEEC4DA}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="CrowdLeft" ID="{A858F985-B749-4400-BDAF-1E4E24222F9F}" ShortID="247991154">
+									<PropertyList>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_CrowdLeft_ambient_walking" ID="{80259978-BA36-4768-8DA6-1B77C403CFD6}" ShortID="484570032">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="ambient_walking" ID="{EF766EF1-B568-45FC-A8AA-6D0F68FB94B7}">
+													<Language>SFX</Language>
+													<AudioFile>ambient_walking.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="961299630"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="ambient_walking" ID="{EF766EF1-B568-45FC-A8AA-6D0F68FB94B7}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_CrowdLeft_ambient_walking_muffled" ID="{D86D8807-B02A-4F77-9442-DCF78D8909F3}" ShortID="795334536">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="ambient_walking_muffled" ID="{4BC49A01-E72D-4AE6-9FC5-4B816258770E}">
+													<Language>SFX</Language>
+													<AudioFile>ambient_walking_muffled.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="772464282"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="ambient_walking_muffled" ID="{4BC49A01-E72D-4AE6-9FC5-4B816258770E}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="CrowdRight" ID="{01B3A7AD-E318-4207-9A60-451745FFAE4F}" ShortID="365345800">
+									<PropertyList>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_CrowdRight_ambient_laughing" ID="{0DE91844-6053-4606-913A-98F11A31373B}" ShortID="263400796">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="ambient_laughing" ID="{CBE95024-685A-43E9-B191-61BC08BD3640}">
+													<Language>SFX</Language>
+													<AudioFile>ambient_laughing.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="721786983"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="ambient_laughing" ID="{CBE95024-685A-43E9-B191-61BC08BD3640}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_CrowdRight_ambient_laughing_muffled" ID="{DF0648E0-00E7-44E9-AF38-38912A2E6039}" ShortID="898891402">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="ambient_laughing_muffled" ID="{A1CFE38D-F66D-4C0D-91FC-AF4E49B38F82}">
+													<Language>SFX</Language>
+													<AudioFile>ambient_laughing_muffled.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="995287120"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="ambient_laughing_muffled" ID="{A1CFE38D-F66D-4C0D-91FC-AF4E49B38F82}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="Traffic" ID="{009ED54D-3773-415C-96FC-6F172894A26F}" ShortID="692689191">
+									<PropertyList>
+										<Property Name="EnableAttenuation" Type="bool" Value="False"/>
+										<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_Traffic_traffic_ambient" ID="{292B4889-7D3F-4A60-BFC6-1CE98B974265}" ShortID="433105294">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="traffic_ambient" ID="{63F5EC6A-2FA8-485A-9A59-A3B30B61BC26}">
+													<Language>SFX</Language>
+													<AudioFile>traffic_ambient.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1060053188"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="traffic_ambient" ID="{63F5EC6A-2FA8-485A-9A59-A3B30B61BC26}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Traffic_traffic_ambient_muffled" ID="{AC05E4FB-5A08-4551-9CC9-B726BFCF081C}" ShortID="40552815">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="traffic_ambient_muffled" ID="{88200269-A859-4B9B-BC00-BE18BB42937D}">
+													<Language>SFX</Language>
+													<AudioFile>traffic_ambient_muffled.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="546867198"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="traffic_ambient_muffled" ID="{88200269-A859-4B9B-BC00-BE18BB42937D}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="Sobbing" ID="{CFDE7678-4FAF-46B7-AF88-9EDAE15EFCF0}" ShortID="173126809">
+									<PropertyList>
+										<Property Name="Highpass" Type="int16">
+											<ValueList>
+												<Value>43</Value>
+											</ValueList>
+										</Property>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_Sobbing_sobbing_1" ID="{969834CF-9CF8-407C-A738-D5C05BD7F57D}" ShortID="410461758">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sobbing" ID="{0969904A-D511-407A-BFA6-83E4C6DA29C1}">
+													<Language>SFX</Language>
+													<AudioFile>sobbing.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="911896896"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sobbing" ID="{0969904A-D511-407A-BFA6-83E4C6DA29C1}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Sobbing_sobbing_2" ID="{2ACDB38A-C680-4350-85BF-0A0F7B54187B}" ShortID="718724192">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sobbing" ID="{32743AE8-0FC6-4541-BE99-05948740921E}">
+													<Language>SFX</Language>
+													<AudioFile>sobbing.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="911896896"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sobbing" ID="{32743AE8-0FC6-4541-BE99-05948740921E}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="S22_Sobbing_sobbing_muffled" ID="{D027FAF5-0CD4-4536-A8E7-E1FA3212E7AD}" ShortID="1027602150">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="sobbing_muffled" ID="{76C284A0-93E8-4044-A46C-877444530815}">
+													<Language>SFX</Language>
+													<AudioFile>sobbing_muffled.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="715168717"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="sobbing_muffled" ID="{76C284A0-93E8-4044-A46C-877444530815}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="RoomTone" ID="{0B6E25C5-2CB3-40A9-ABD5-66039AA19A70}" ShortID="496511444">
+									<PropertyList>
+										<Property Name="EnableAttenuation" Type="bool" Value="False"/>
+										<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_RoomTone" ID="{E8D89BB9-B3B5-4D97-A86F-8CE9C90C9D6A}" ShortID="386661146">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="room_tone_2_2" ID="{4989F4B2-69CE-4382-9729-941BA3B913C8}">
+													<Language>SFX</Language>
+													<AudioFile>room_tone_2_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="523662430"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="room_tone_2_2" ID="{4989F4B2-69CE-4382-9729-941BA3B913C8}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="PhoneRing" ID="{50F16907-E761-4768-93FC-40F2FF172CD4}" ShortID="837298091">
+									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_PhoneRing" ID="{927E79D1-590E-4C9E-968B-0093B8DFD033}" ShortID="387433801">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-6</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="ring" ID="{96957A1D-02FF-4799-A495-6DF817EE18BC}">
+													<Language>SFX</Language>
+													<AudioFile>ring.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="28037354"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="ring" ID="{96957A1D-02FF-4799-A495-6DF817EE18BC}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{F282FFE7-F6EC-4F1F-B41A-FABD1BE3E001}" ShortID="113695490">
+														<ReferenceList>
+															<Reference Name="Effect">
+																<Custom>
+																	<Effect Name="Steam Audio Spatializer (HRTF + air)" ID="{FF836706-502F-4A6B-80CF-70AE856D3FD3}" ShortID="749670080" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
+																		<PropertyList>
+																			<Property Name="AirAbsorption" Type="bool" Value="True"/>
+																		</PropertyList>
+																	</Effect>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</EffectSlot>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</ActorMixer>
+								<ActorMixer Name="PhoneBeeps" ID="{2217EA36-4540-4C42-9B15-0BF904323D8E}" ShortID="170341790">
+									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_PhoneBeeps" ID="{07E3CF91-A494-4E73-A8EF-21C740874B08}" ShortID="294967084">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="phone_hang_up" ID="{F923717E-CF1E-4DD3-AEEB-C371B617144C}">
+													<Language>SFX</Language>
+													<AudioFile>phone_hang_up.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="442470684"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="phone_hang_up" ID="{F923717E-CF1E-4DD3-AEEB-C371B617144C}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{BB85D41C-5AF4-4D6B-9667-737995C4B0BD}" ShortID="382043975">
+														<ReferenceList>
+															<Reference Name="Effect">
+																<Custom>
+																	<Effect Name="Steam Audio Spatializer (HRTF + air)" ID="{1BE588AB-320F-498E-B522-DD529F691801}" ShortID="117006851" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
+																		<PropertyList>
+																			<Property Name="AirAbsorption" Type="bool" Value="True"/>
+																		</PropertyList>
+																	</Effect>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</EffectSlot>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</ActorMixer>
+								<ActorMixer Name="Gate" ID="{7703CBEA-71CC-477A-BA13-A5CE7B1C1C13}" ShortID="416308554">
+									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_Gate" ID="{A1126B1D-984F-499F-AF0E-769776A2659E}" ShortID="259785606">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="gate_open" ID="{40C4CD5C-5E7A-47FB-9EB0-11BC9C14678C}">
+													<Language>SFX</Language>
+													<AudioFile>gate_open.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1002153660"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="gate_open" ID="{40C4CD5C-5E7A-47FB-9EB0-11BC9C14678C}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{B102EAAA-DFB9-4683-8026-50C4F90909DF}" ShortID="508401341">
+														<ReferenceList>
+															<Reference Name="Effect">
+																<Custom>
+																	<Effect Name="Steam Audio Spatializer (HRTF + air)" ID="{66905F94-D5C0-445C-BDA1-427D065F892C}" ShortID="747834814" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
+																		<PropertyList>
+																			<Property Name="AirAbsorption" Type="bool" Value="True"/>
+																		</PropertyList>
+																	</Effect>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</EffectSlot>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</ActorMixer>
+								<ActorMixer Name="FinalBeep" ID="{91C1DE6E-40F9-4047-ACFA-41263BBA1B18}" ShortID="129590312">
+									<PropertyList>
+										<Property Name="EnableAttenuation" Type="bool" Value="False"/>
+										<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_FinalBeep" ID="{FAE689BD-E32E-4D7E-9C37-DFB9F98D2883}" ShortID="601072433">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-6</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="tinnitus_beep" ID="{3BDBC1D1-B165-4A9C-A940-6AA22BF20D3C}">
+													<Language>SFX</Language>
+													<AudioFile>tinnitus_beep.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="462391715"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="tinnitus_beep" ID="{3BDBC1D1-B165-4A9C-A940-6AA22BF20D3C}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="DistortionEffect" ID="{F99DC9BE-9575-4042-BE20-A601EDD71D3F}" ShortID="265184989">
+									<PropertyList>
+										<Property Name="EnableAttenuation" Type="bool" Value="False"/>
+										<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_DistortionEffect" ID="{4BF270D3-586F-421E-A5FE-5DAC5FEBA8BB}" ShortID="285127458">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="distortion_effect" ID="{C36B875E-6906-4445-A7E8-F944D7D83C5C}">
+													<Language>SFX</Language>
+													<AudioFile>distortion_effect.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="679235210"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="distortion_effect" ID="{C36B875E-6906-4445-A7E8-F944D7D83C5C}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="VoicesSurge" ID="{0A9B79C3-F8DF-42D2-8423-75742F53739B}" ShortID="724727859">
+									<PropertyList>
+										<Property Name="EnableAttenuation" Type="bool" Value="False"/>
+										<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_VoicesSurge" ID="{A5E5D329-B743-46F6-B60C-29720754DE41}" ShortID="137363462">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-1.4</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="crowd2" ID="{F71544E9-4294-4B1C-8A44-CB41BA06051F}">
+													<Language>SFX</Language>
+													<AudioFile>crowd2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="749386765"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="crowd2" ID="{F71544E9-4294-4B1C-8A44-CB41BA06051F}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="Guide" ID="{EA8D2FC7-3886-47B0-977E-E4012F880F31}" ShortID="970165535">
+									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Guide" ID="{D815F364-9E11-4C01-A638-AA722937F46E}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{225A1EF5-7E78-4580-AF37-0FD7A0C6256B}" ShortID="751411455">
+														<ReferenceList>
+															<Reference Name="Effect">
+																<Custom>
+																	<Effect Name="Steam Audio Spatializer (HRTF + air)" ID="{20E6D000-3673-4CBB-B77E-88773EDD3A93}" ShortID="1042526694" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
+																		<PropertyList>
+																			<Property Name="AirAbsorption" Type="bool" Value="True"/>
+																		</PropertyList>
+																	</Effect>
+																</Custom>
+															</Reference>
+														</ReferenceList>
+													</EffectSlot>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
+								</ActorMixer>
+								<ActorMixer Name="Steps" ID="{DB82C91E-29A1-49E0-B7C1-CDDF553ACDE0}" ShortID="506679463">
+									<PropertyList>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="SFX" ID="{4BCA2604-656A-4D9C-886A-FEE65423CED3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="S22_Steps" ID="{B071EB30-00DB-417D-B462-4ED10F367E34}" ShortID="719033817">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Pitch" Type="int32">
+													<ModifierList>
+														<ModifierInfo>
+															<Modifier Name="" ID="{8A5F1D01-017F-4374-B2D8-04D76483307E}">
 																<PropertyList>
-																	<Property Name="AirAbsorption" Type="bool" Value="True"/>
+																	<Property Name="Enabled" Type="bool" Value="True"/>
+																	<Property Name="Max" Type="Real64" Value="84"/>
+																	<Property Name="Min" Type="Real64" Value="-84"/>
 																</PropertyList>
-															</Effect>
-														</Custom>
-													</Reference>
-												</ReferenceList>
-											</EffectSlot>
-										</Local>
-									</Reference>
-								</ObjectList>
-							</ObjectLists>
-						</ActorMixer>
-						<ActorMixer Name="PhoneBeeps" ID="{2217EA36-4540-4C42-9B15-0BF904323D8E}" ShortID="170341790">
-							<PropertyList>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_PhoneBeeps" ID="{07E3CF91-A494-4E73-A8EF-21C740874B08}" ShortID="294967084">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="phone_hang_up" ID="{F923717E-CF1E-4DD3-AEEB-C371B617144C}">
-											<Language>SFX</Language>
-											<AudioFile>phone_hang_up.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="442470684"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="phone_hang_up" ID="{F923717E-CF1E-4DD3-AEEB-C371B617144C}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-							<ObjectLists>
-								<ObjectList Name="Effects">
-									<Reference>
-										<Local>
-											<EffectSlot Name="" ID="{BB85D41C-5AF4-4D6B-9667-737995C4B0BD}" ShortID="382043975">
-												<ReferenceList>
-													<Reference Name="Effect">
-														<Custom>
-															<Effect Name="Steam Audio Spatializer (HRTF + air)" ID="{1BE588AB-320F-498E-B522-DD529F691801}" ShortID="117006851" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
+															</Modifier>
+														</ModifierInfo>
+													</ModifierList>
+												</Property>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-24.4</Value>
+													</ValueList>
+													<ModifierList>
+														<ModifierInfo>
+															<Modifier Name="" ID="{2C3C83AA-4A84-4753-A49A-1DA39CCE0F5E}">
 																<PropertyList>
-																	<Property Name="AirAbsorption" Type="bool" Value="True"/>
+																	<Property Name="Enabled" Type="bool" Value="True"/>
+																	<Property Name="Min" Type="Real64" Value="-0.92"/>
 																</PropertyList>
-															</Effect>
-														</Custom>
-													</Reference>
-												</ReferenceList>
-											</EffectSlot>
-										</Local>
-									</Reference>
-								</ObjectList>
-							</ObjectLists>
-						</ActorMixer>
-						<ActorMixer Name="Gate" ID="{7703CBEA-71CC-477A-BA13-A5CE7B1C1C13}" ShortID="416308554">
-							<PropertyList>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_Gate" ID="{A1126B1D-984F-499F-AF0E-769776A2659E}" ShortID="259785606">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="gate_open" ID="{40C4CD5C-5E7A-47FB-9EB0-11BC9C14678C}">
-											<Language>SFX</Language>
-											<AudioFile>gate_open.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="1002153660"/>
-											</MediaIDList>
-										</AudioFileSource>
+															</Modifier>
+														</ModifierInfo>
+													</ModifierList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="step_on_floor" ID="{8EC071A2-22AF-4D8F-B371-40C731115D0E}">
+													<Language>SFX</Language>
+													<AudioFile>step_on_floor.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1055088710"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="step_on_floor" ID="{8EC071A2-22AF-4D8F-B371-40C731115D0E}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="gate_open" ID="{40C4CD5C-5E7A-47FB-9EB0-11BC9C14678C}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
+								</ActorMixer>
 							</ChildrenList>
-							<ObjectLists>
-								<ObjectList Name="Effects">
-									<Reference>
-										<Local>
-											<EffectSlot Name="" ID="{B102EAAA-DFB9-4683-8026-50C4F90909DF}" ShortID="508401341">
-												<ReferenceList>
-													<Reference Name="Effect">
-														<Custom>
-															<Effect Name="Steam Audio Spatializer (HRTF + air)" ID="{66905F94-D5C0-445C-BDA1-427D065F892C}" ShortID="747834814" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
-																<PropertyList>
-																	<Property Name="AirAbsorption" Type="bool" Value="True"/>
-																</PropertyList>
-															</Effect>
-														</Custom>
-													</Reference>
-												</ReferenceList>
-											</EffectSlot>
-										</Local>
-									</Reference>
-								</ObjectList>
-							</ObjectLists>
-						</ActorMixer>
-						<ActorMixer Name="FinalBeep" ID="{91C1DE6E-40F9-4047-ACFA-41263BBA1B18}" ShortID="129590312">
-							<PropertyList>
-								<Property Name="EnableAttenuation" Type="bool" Value="False"/>
-								<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_FinalBeep" ID="{FAE689BD-E32E-4D7E-9C37-DFB9F98D2883}" ShortID="601072433">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-6</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="tinnitus_beep" ID="{3BDBC1D1-B165-4A9C-A940-6AA22BF20D3C}">
-											<Language>SFX</Language>
-											<AudioFile>tinnitus_beep.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="462391715"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="tinnitus_beep" ID="{3BDBC1D1-B165-4A9C-A940-6AA22BF20D3C}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="DistortionEffect" ID="{F99DC9BE-9575-4042-BE20-A601EDD71D3F}" ShortID="265184989">
-							<PropertyList>
-								<Property Name="EnableAttenuation" Type="bool" Value="False"/>
-								<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_DistortionEffect" ID="{4BF270D3-586F-421E-A5FE-5DAC5FEBA8BB}" ShortID="285127458">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="distortion_effect" ID="{C36B875E-6906-4445-A7E8-F944D7D83C5C}">
-											<Language>SFX</Language>
-											<AudioFile>distortion_effect.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="679235210"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="distortion_effect" ID="{C36B875E-6906-4445-A7E8-F944D7D83C5C}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="VoicesSurge" ID="{0A9B79C3-F8DF-42D2-8423-75742F53739B}" ShortID="724727859">
-							<PropertyList>
-								<Property Name="EnableAttenuation" Type="bool" Value="False"/>
-								<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Ambience" ID="{B0787DC0-4C4A-45CC-984B-9DF1E824483A}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_VoicesSurge" ID="{A5E5D329-B743-46F6-B60C-29720754DE41}" ShortID="137363462">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-1.4</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="crowd2" ID="{F71544E9-4294-4B1C-8A44-CB41BA06051F}">
-											<Language>SFX</Language>
-											<AudioFile>crowd2.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="749386765"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="crowd2" ID="{F71544E9-4294-4B1C-8A44-CB41BA06051F}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="Guide" ID="{EA8D2FC7-3886-47B0-977E-E4012F880F31}" ShortID="970165535">
-							<PropertyList>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Guide" ID="{D815F364-9E11-4C01-A638-AA722937F46E}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_Guide" ID="{8E7A5E68-5E9C-4C26-A111-702963587742}" ShortID="375794298">
-									<PropertyList>
-										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="ring" ID="{666261DC-3407-4C43-B61C-249C5A4AF5F4}">
-											<Language>SFX</Language>
-											<AudioFile>ring.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="28037354"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="ring" ID="{666261DC-3407-4C43-B61C-249C5A4AF5F4}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-							<ObjectLists>
-								<ObjectList Name="Effects">
-									<Reference>
-										<Local>
-											<EffectSlot Name="" ID="{225A1EF5-7E78-4580-AF37-0FD7A0C6256B}" ShortID="751411455">
-												<ReferenceList>
-													<Reference Name="Effect">
-														<Custom>
-															<Effect Name="Steam Audio Spatializer (HRTF + air)" ID="{20E6D000-3673-4CBB-B77E-88773EDD3A93}" ShortID="1042526694" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
-																<PropertyList>
-																	<Property Name="AirAbsorption" Type="bool" Value="True"/>
-																</PropertyList>
-															</Effect>
-														</Custom>
-													</Reference>
-												</ReferenceList>
-											</EffectSlot>
-										</Local>
-									</Reference>
-								</ObjectList>
-							</ObjectLists>
-						</ActorMixer>
-						<ActorMixer Name="Steps" ID="{DB82C91E-29A1-49E0-B7C1-CDDF553ACDE0}" ShortID="506679463">
-							<PropertyList>
-								<Property Name="OverrideOutput" Type="bool" Value="True"/>
-								<Property Name="OverridePositioning" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="SFX" ID="{4BCA2604-656A-4D9C-886A-FEE65423CED3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="S22_Steps" ID="{B071EB30-00DB-417D-B462-4ED10F367E34}" ShortID="719033817">
-									<PropertyList>
-										<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
-										<Property Name="Pitch" Type="int32">
-											<ModifierList>
-												<ModifierInfo>
-													<Modifier Name="" ID="{8A5F1D01-017F-4374-B2D8-04D76483307E}">
-														<PropertyList>
-															<Property Name="Enabled" Type="bool" Value="True"/>
-															<Property Name="Max" Type="Real64" Value="84"/>
-															<Property Name="Min" Type="Real64" Value="-84"/>
-														</PropertyList>
-													</Modifier>
-												</ModifierInfo>
-											</ModifierList>
-										</Property>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-24.4</Value>
-											</ValueList>
-											<ModifierList>
-												<ModifierInfo>
-													<Modifier Name="" ID="{2C3C83AA-4A84-4753-A49A-1DA39CCE0F5E}">
-														<PropertyList>
-															<Property Name="Enabled" Type="bool" Value="True"/>
-															<Property Name="Min" Type="Real64" Value="-0.92"/>
-														</PropertyList>
-													</Modifier>
-												</ModifierInfo>
-											</ModifierList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="step_on_floor" ID="{8EC071A2-22AF-4D8F-B371-40C731115D0E}">
-											<Language>SFX</Language>
-											<AudioFile>step_on_floor.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="1055088710"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="step_on_floor" ID="{8EC071A2-22AF-4D8F-B371-40C731115D0E}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
+						</Folder>
 					</ChildrenList>
 					<ObjectLists>
 						<ObjectList Name="Effects">
