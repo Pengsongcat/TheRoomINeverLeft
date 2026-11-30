@@ -8,6 +8,8 @@ public class FreeFlyMover : MonoBehaviour
     public float verticalSpeed = 3f;
 
     [Header("Rotation")]
+    [Tooltip("Turn with the left/right arrow keys. Turn off when another source (e.g. head tracking) drives rotation.")]
+    public bool rotateWithArrowKeys = true;
     public float rotationSpeed = 120f;
 
     [Header("Height Clamp")]
@@ -17,7 +19,8 @@ public class FreeFlyMover : MonoBehaviour
     void Update()
     {
         Move();
-        Rotate();
+        if (rotateWithArrowKeys)
+            Rotate();
     }
 
     void Move()

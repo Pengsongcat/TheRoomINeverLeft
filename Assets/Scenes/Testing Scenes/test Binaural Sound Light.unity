@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 77705589}
   - component: {fileID: 77705588}
   - component: {fileID: 77705590}
+  - component: {fileID: 77705591}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -146,7 +147,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 77705586}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.25881907, y: 0, z: 0, w: 0.9659259}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -256,6 +257,27 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &77705591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 77705586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6eb5cb869f561f46ae292bc14da2131, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeadTrackingReceiver
+  port: 4242
+  smoothing: 20
+  invertYaw: 0
+  invertPitch: 0
+  invertRoll: 0
+  yaw: 0
+  pitch: 0
+  roll: 0
+  receiving: 0
 --- !u!1 &253983931
 GameObject:
   m_ObjectHideFlags: 0
@@ -525,6 +547,7 @@ GameObject:
   - component: {fileID: 1024013394}
   - component: {fileID: 1024013393}
   - component: {fileID: 1024013395}
+  - component: {fileID: 1024013396}
   m_Layer: 0
   m_Name: Projection Camera
   m_TagString: Untagged
@@ -642,6 +665,51 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1024013396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024013392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56745d1eb345b1d4aa580c3c06b13670, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectionDisplay
+  width: 1920
+  height: 1080
+--- !u!1 &1043579411
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1043579412}
+  m_Layer: 0
+  m_Name: LiDAR Origin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1043579412
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1043579411}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1228049317
 GameObject:
   m_ObjectHideFlags: 0
@@ -816,6 +884,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1494447704}
   - component: {fileID: 1494447703}
+  - component: {fileID: 1494447705}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -837,6 +906,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FreeFlyMover
   moveSpeed: 1
   verticalSpeed: 3
+  rotateWithArrowKeys: 0
   rotationSpeed: 120
   minHeight: 1.6
   maxHeight: 1.6
@@ -856,6 +926,32 @@ Transform:
   - {fileID: 77705587}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1494447705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1494447702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba180b29bc43f8745b3115a0fad73dd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LidarReceiver
+  port: 5005
+  lidarOrigin: {fileID: 1043579412}
+  positionScale: 1
+  invertX: 0
+  invertZ: 0
+  useFixedHeight: 1
+  cameraHeight: 1.6
+  smoothing: 8
+  trackingTimeout: 2
+  isDetected: 0
+  humanId: -1
+  rawLidarPosition: {x: 0, y: 0, z: 0}
+  targetPosition: {x: 0, y: 0, z: 0}
+  humanVelocity: 0
 --- !u!1 &1517417467
 GameObject:
   m_ObjectHideFlags: 0
@@ -1277,3 +1373,4 @@ SceneRoots:
   - {fileID: 1431783189}
   - {fileID: 1517417469}
   - {fileID: 1024013394}
+  - {fileID: 1043579412}
