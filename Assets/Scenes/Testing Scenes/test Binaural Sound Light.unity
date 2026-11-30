@@ -1518,6 +1518,7 @@ GameObject:
   - component: {fileID: 1024013393}
   - component: {fileID: 1024013395}
   - component: {fileID: 1024013396}
+  - component: {fileID: 1024013397}
   m_Layer: 0
   m_Name: Projection Camera
   m_TagString: Untagged
@@ -1566,7 +1567,7 @@ Camera:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
+  m_TargetTexture: {fileID: 8400000, guid: a397958b1e681c948b7fec20c42c3c48, type: 2}
   m_TargetDisplay: 1
   m_TargetEye: 3
   m_HDR: 1
@@ -1642,13 +1643,31 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1024013392}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56745d1eb345b1d4aa580c3c06b13670, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectionDisplay
   width: 1920
   height: 1080
+--- !u!114 &1024013397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024013392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45099d624c1e6c14e9514f4e5ea1ed9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Klak.Spout.Runtime::Klak.Spout.SpoutSender
+  _spoutName: TRINL Projection
+  _keepAlpha: 0
+  _captureMethod: 2
+  _sourceCamera: {fileID: 0}
+  _sourceTexture: {fileID: 8400000, guid: a397958b1e681c948b7fec20c42c3c48, type: 2}
+  _resources: {fileID: 11400000, guid: f449ebbe2051c2e4d993eaa773a410de, type: 2}
 --- !u!1 &1043579411
 GameObject:
   m_ObjectHideFlags: 0
