@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.XR;
 
 public class HintedLightSequence : MonoBehaviour
@@ -10,6 +11,12 @@ public class HintedLightSequence : MonoBehaviour
     {
         public Renderer hintedLight;
         public AudioSource narration;
+        [Tooltip("Start position in the narration recording, in seconds.")]
+        [Min(0f)] public float narrationStart;
+        [Tooltip("End position in the recording, in seconds. Zero plays to the end.")]
+        [Min(0f)] public float narrationEnd;
+        [Tooltip("Optional local soundscape timeline. Starts on arrival and plays through its last cue.")]
+        public PlayableDirector soundscapeTimeline;
         public AudioSource[] soundscape;
         public Renderer[] soundLights;
     }
@@ -19,6 +26,10 @@ public class HintedLightSequence : MonoBehaviour
     [SerializeField] bool placeAtHeadsetStart;
     [SerializeField] AudioSource guidingSound;
     [SerializeField] AudioSource ambience;
+    [Tooltip("Seconds of ambience after reaching the guide before the first light begins to appear.")]
+    [SerializeField, Min(0f)] float firstLightDelay;
+    [Tooltip("Seconds to listen to the local soundscape after reaching each light before narration starts.")]
+    [SerializeField, Min(0f)] float narrationDelay;
     [SerializeField] Segment[] segments;
     [Tooltip("Ground distance in metres from the guiding sound or current light centre that counts as arrival.")]
     [SerializeField, Min(0.05f)] float arrivalRadius = 0.39f;
@@ -54,6 +65,7 @@ public class HintedLightSequence : MonoBehaviour
         yield return new WaitUntil(() => Arrived(guidingSound.transform));
         StartCoroutine(FadeAudio(guidingSound, 0f));
         FadeInAudio(ambience);
+        if (firstLightDelay > 0f) yield return new WaitForSeconds(firstLightDelay);
 
         for (int i = 0; i < segments.Length; i++)
         {
@@ -65,10 +77,17 @@ public class HintedLightSequence : MonoBehaviour
             StartCoroutine(FadeLight(segment.hintedLight, 0f));
             foreach (var source in segment.soundscape) FadeInAudio(source);
             foreach (var light in segment.soundLights) StartCoroutine(FadeLight(light, 1f));
+            if (segment.soundscapeTimeline) segment.soundscapeTimeline.Play();
+            if (narrationDelay > 0f) yield return new WaitForSeconds(narrationDelay);
+            segment.narration.time = segment.narrationStart;
             segment.narration.Play();
             Debug.Log($"[Hinted Light] Segment {i + 1} started.");
             yield return null;
-            yield return new WaitWhile(() => segment.narration.isPlaying);
+            yield return new WaitWhile(() => segment.narration.isPlaying &&
+                (segment.narrationEnd <= 0f || segment.narration.time < segment.narrationEnd));
+            segment.narration.Stop();
+            if (segment.soundscapeTimeline)
+                yield return new WaitWhile(() => segment.soundscapeTimeline.state == PlayState.Playing);
 
             foreach (var light in segment.soundLights) StartCoroutine(FadeLight(light, 0f));
             if (!keepSoundscapeBetweenSegments)
