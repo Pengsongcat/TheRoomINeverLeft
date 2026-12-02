@@ -1,0 +1,70 @@
+.spotlight-panel {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: 320px;
+    max-width: 52%;
+    padding: 12px;
+    background-color: rgb(31, 34, 39);
+    color: rgb(235, 234, 228);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    font-size: 13px;
+}
+
+.panel-title {
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-bottom: 9px;
+}
+
+.spotlight-panel .unity-base-field__label {
+    min-width: 100px;
+}
+
+.spotlight-panel .unity-base-field {
+    flex-shrink: 0;
+}
+
+.actions {
+    flex-direction: row;
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+.actions > .unity-button {
+    flex-grow: 1;
+    min-height: 25px;
+}
+
+.spotlight-panel .unity-button,
+.spotlight-panel .unity-base-popup-field__input,
+.spotlight-panel .unity-base-text-field__input {
+    background-color: rgb(47, 52, 61);
+    border-color: rgb(81, 88, 100);
+    color: rgb(245, 244, 238);
+}
+
+.spotlight-panel .unity-button:hover,
+.spotlight-panel .unity-base-popup-field__input:hover {
+    background-color: rgb(62, 70, 82);
+}
+
+.spotlight-panel .unity-base-popup-field__arrow,
+.spotlight-panel .unity-foldout__checkmark {
+    -unity-background-image-tint-color: rgb(220, 221, 224);
+}
+
+.spotlight-panel .unity-scroll-view {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.spotlight-panel .unity-foldout__toggle {
+    margin-top: 5px;
+    -unity-font-style: bold;
+}
