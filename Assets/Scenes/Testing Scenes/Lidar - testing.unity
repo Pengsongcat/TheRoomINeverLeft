@@ -521,6 +521,7 @@ GameObject:
   - component: {fileID: 907159288}
   - component: {fileID: 907159289}
   - component: {fileID: 907159290}
+  - component: {fileID: 907159291}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -679,7 +680,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 907159284}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b6eb5cb869f561f46ae292bc14da2131, type: 3}
   m_Name: 
@@ -693,6 +694,32 @@ MonoBehaviour:
   pitch: 0
   roll: 0
   receiving: 0
+--- !u!114 &907159291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907159284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50a0aea88acfb401a954cee7f22fa805, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IMUHeadTracker
+  source: 2
+  serialPort: /dev/cu.usbmodem2101
+  espAddress: 
+  espPort: 4210
+  zigSimPort: 50000
+  mountOffsetEuler: {x: 0, y: 90, z: -90}
+  invertX: 0
+  invertY: 0
+  invertZ: 0
+  recenterYawOnly: 1
+  smoothing: 0
+  logMessages: 1
+  recenterKey: 32
+  logStats: 1
 --- !u!1001 &985688898
 PrefabInstance:
   m_ObjectHideFlags: 0
