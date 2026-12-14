@@ -9,7 +9,8 @@ public class HintedLightSequence : MonoBehaviour
     [Serializable]
     class Segment
     {
-        public Renderer hintedLight;
+        [Tooltip("Light to walk to before this segment: a FloorSpotLight or a renderer with a _Level material. Leave empty to start the segment right away.")]
+        public Component hintedLight;
         public AudioSource narration;
         [Tooltip("Start position in the narration recording, in seconds.")]
         [Min(0f)] public float narrationStart;
@@ -18,7 +19,8 @@ public class HintedLightSequence : MonoBehaviour
         [Tooltip("Optional local soundscape timeline. Starts on arrival and plays through its last cue.")]
         public PlayableDirector soundscapeTimeline;
         public AudioSource[] soundscape;
-        public Renderer[] soundLights;
+        [Tooltip("Lights shown while the segment plays: FloorSpotLights or renderers with a _Level material.")]
+        public Component[] soundLights;
     }
 
     [SerializeField] Transform visitor;
@@ -37,6 +39,10 @@ public class HintedLightSequence : MonoBehaviour
     [SerializeField, Min(0f)] float fadeSeconds = 0.75f;
     [Tooltip("Keep each segment's soundscape playing while its light fades. All segment audio fades at the end of the scene.")]
     [SerializeField] bool keepSoundscapeBetweenSegments;
+    [Tooltip("Stage mode: the hinted light appears at Hint Level, rises to full on arrival and stays lit until its segment ends. Off = it dissolves on arrival.")]
+    [SerializeField] bool keepLightDuringSegment;
+    [Tooltip("Stage mode only: brightness of a light still waiting to be reached, as a fraction of full. 0 = invisible until arrival.")]
+    [SerializeField, Range(0f, 1f)] float hintLevel = 0.35f;
 
     static readonly int Level = Shader.PropertyToID("_Level");
     MaterialPropertyBlock block;
@@ -46,7 +52,7 @@ public class HintedLightSequence : MonoBehaviour
         block = new MaterialPropertyBlock();
         foreach (var segment in segments)
         {
-            SetLight(segment.hintedLight, 0f);
+            if (segment.hintedLight) SetLight(segment.hintedLight, 0f);
             foreach (var light in segment.soundLights) SetLight(light, 0f);
         }
 
@@ -70,11 +76,14 @@ public class HintedLightSequence : MonoBehaviour
         for (int i = 0; i < segments.Length; i++)
         {
             Segment segment = segments[i];
-            Debug.Log($"[Hinted Light] Find light {i + 1}.");
-            Coroutine reveal = StartCoroutine(FadeLight(segment.hintedLight, 1f));
-            yield return new WaitUntil(() => Arrived(segment.hintedLight.transform));
-            StopCoroutine(reveal);
-            StartCoroutine(FadeLight(segment.hintedLight, 0f));
+            if (segment.hintedLight)
+            {
+                Debug.Log($"[Hinted Light] Find light {i + 1}.");
+                Coroutine reveal = StartCoroutine(FadeLight(segment.hintedLight, keepLightDuringSegment ? hintLevel : 1f));
+                yield return new WaitUntil(() => Arrived(Destination(segment.hintedLight)));
+                StopCoroutine(reveal);
+                StartCoroutine(FadeLight(segment.hintedLight, keepLightDuringSegment ? 1f : 0f));
+            }
             foreach (var source in segment.soundscape) FadeInAudio(source);
             foreach (var light in segment.soundLights) StartCoroutine(FadeLight(light, 1f));
             if (segment.soundscapeTimeline) segment.soundscapeTimeline.Play();
@@ -90,6 +99,7 @@ public class HintedLightSequence : MonoBehaviour
                 yield return new WaitWhile(() => segment.soundscapeTimeline.state == PlayState.Playing);
 
             foreach (var light in segment.soundLights) StartCoroutine(FadeLight(light, 0f));
+            if (keepLightDuringSegment && segment.hintedLight) StartCoroutine(FadeLight(segment.hintedLight, 0f));
             if (!keepSoundscapeBetweenSegments)
                 foreach (var source in segment.soundscape) StartCoroutine(FadeAudio(source, 0f));
         }
@@ -129,17 +139,38 @@ public class HintedLightSequence : MonoBehaviour
         if (target == 0f) source.Stop();
     }
 
-    IEnumerator FadeLight(Renderer light, float target)
+    // A floor spot light is reached at its aim point, not under the lamp.
+    static Transform Destination(Component light) =>
+        light is FloorSpotLight lamp && lamp.aimTarget ? lamp.aimTarget : light.transform;
+
+    IEnumerator FadeLight(Component light, float target)
     {
-        light.GetPropertyBlock(block);
-        float start = block.GetFloat(Level);
-        yield return Fade(start, target * light.sharedMaterial.GetFloat(Level), value => SetLight(light, value));
+        float start, full;
+        if (light is FloorSpotLight lamp)
+        {
+            start = lamp.level;
+            full = 1f;
+        }
+        else
+        {
+            var renderer = (Renderer)light;
+            renderer.GetPropertyBlock(block);
+            start = block.GetFloat(Level);
+            full = renderer.sharedMaterial.GetFloat(Level);
+        }
+        yield return Fade(start, target * full, value => SetLight(light, value));
     }
 
-    void SetLight(Renderer light, float value)
+    void SetLight(Component light, float value)
     {
+        if (light is FloorSpotLight lamp)
+        {
+            lamp.level = value;
+            return;
+        }
+        var renderer = (Renderer)light;
         block.SetFloat(Level, value);
-        light.SetPropertyBlock(block);
+        renderer.SetPropertyBlock(block);
     }
 
     IEnumerator Fade(float start, float target, Action<float> apply)

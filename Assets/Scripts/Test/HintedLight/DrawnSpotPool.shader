@@ -3,7 +3,11 @@
 // Spread, irregularity and patches turn the outlined pool into an uneven, edgeless spill of light.
 Shader "TRINL/Drawn Spot Pool"
 {
-    Properties { }
+    Properties
+    {
+        // Overall fade, driven per renderer (e.g. by HintedLightSequence). 1 = full pool.
+        _Level ("Level", Float) = 1
+    }
     SubShader
     {
         Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent" }
@@ -21,6 +25,7 @@ Shader "TRINL/Drawn Spot Pool"
             TEXTURE2D(_ShadowTex);
             SAMPLER(sampler_ShadowTex);
             float4 _Color;
+            float _Level;
             // xy = pool centre (world xz), zw = direction the light travels (unit, world xz)
             float4 _Target;
             // x = radius (m), y = edge softness, z = outline wobble, w = seed
@@ -154,7 +159,7 @@ Shader "TRINL/Drawn Spot Pool"
                 if (_Tone.w > 0.5)
                     shadow = SAMPLE_TEXTURE2D(_ShadowTex, sampler_ShadowTex, 0.5 + 0.5 * 0.8 * q / radius).r;
 
-                return half4(_Color.rgb * tint * level * shadow, 1.0);
+                return half4(_Color.rgb * tint * level * shadow * _Level, 1.0);
             }
             ENDHLSL
         }

@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 static class HintedLightPlayMode
 {
     const string RestoreXR = "TRINL.HintedLight.RestoreXR";
-    const string TestScenes = "Assets/Scenes/Testing Scenes/";
+    const string TestScenes = "Assets/Scenes/Light Experience Tests/";
 
     static HintedLightPlayMode() => EditorApplication.playModeStateChanged += OnPlayModeChanged;
 
@@ -15,9 +15,10 @@ static class HintedLightPlayMode
         if (state == PlayModeStateChange.ExitingEditMode)
         {
             string path = SceneManager.GetActiveScene().path;
-            if (path != TestScenes + "test Hinted Light Sequence Desktop.unity" &&
-                path != TestScenes + "test Projected Spotlights.unity" &&
-                path != TestScenes + "test Projected Spot Shadow.unity")
+            if (path != TestScenes + "Archive/test Hinted Light Sequence Desktop.unity" &&
+                !path.StartsWith(TestScenes + "test Light Flow ") &&
+                path != TestScenes + "Archive/test Projected Spotlights.unity" &&
+                path != TestScenes + "Archive/test Projected Spot Shadow.unity")
                 return;
 
             var settings = XRGeneralSettingsPerBuildTarget.XRGeneralSettingsForBuildTarget(BuildTargetGroup.Standalone);

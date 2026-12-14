@@ -7,19 +7,28 @@ public class HintedLightDesktopInput : MonoBehaviour
     [SerializeField] Transform view;
     [SerializeField, Min(0f)] float moveSpeed = 1.35f;
     [SerializeField, Min(0f)] float mouseSensitivity = 0.13f;
+    [Tooltip("Show the sound-reactive floor lights. Press L during playback to toggle them.")]
+    [SerializeField] bool showSoundLights = true;
 
     CharacterController controller;
+    SoundscapeFloorLight[] soundLights;
+    bool appliedVisibility;
     float pitch;
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
         pitch = Mathf.DeltaAngle(0f, view.localEulerAngles.x);
+        soundLights = FindObjectsByType<SoundscapeFloorLight>(FindObjectsSortMode.None);
+        ApplySoundLightVisibility();
     }
 
     void Update()
     {
         var keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.lKey.wasPressedThisFrame)
+            showSoundLights = !showSoundLights;
+        if (showSoundLights != appliedVisibility) ApplySoundLightVisibility();
         var mouse = Mouse.current;
         if (keyboard == null || mouse == null) return;
 
@@ -40,6 +49,12 @@ public class HintedLightDesktopInput : MonoBehaviour
     }
 
     void OnDisable() => Cursor.lockState = CursorLockMode.None;
+
+    void ApplySoundLightVisibility()
+    {
+        foreach (var light in soundLights) light.gameObject.SetActive(showSoundLights);
+        appliedVisibility = showSoundLights;
+    }
 
     static int Axis(bool positive, bool negative) => (positive ? 1 : 0) - (negative ? 1 : 0);
 }
