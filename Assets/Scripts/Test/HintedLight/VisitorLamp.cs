@@ -21,6 +21,12 @@ public class VisitorLamp : MonoBehaviour
     [SerializeField, Range(5f, 150f)] float aheadCone = 70f;
     [Tooltip("How far ahead on the floor the cone is aimed at Direction 1 (m). Farther = flatter, longer beam.")]
     [SerializeField, Min(0.05f)] float aheadDistance = 1f;
+    [Tooltip("Optional: the light only works around this point. Leave empty for no limit.")]
+    [SerializeField] Transform area;
+    [Tooltip("Floor distance from Area (m) within which the light is at full strength.")]
+    [SerializeField, Min(0f)] float areaRadius = 1f;
+    [Tooltip("Extra distance (m) beyond Area Radius over which the light fades out completely.")]
+    [SerializeField, Min(0.01f)] float areaFade = 0.5f;
 
     FloorSpotLight lamp;
     float floorY;
@@ -38,5 +44,10 @@ public class VisitorLamp : MonoBehaviour
         Vector3 facing = Vector3.ProjectOnPlane(heading.forward, Vector3.up).normalized;
         lamp.aimTarget.position = feet + facing * (aheadDistance * direction);
         lamp.coneAngle = Mathf.Lerp(aroundCone, aheadCone, direction);
+        if (area)
+        {
+            Vector3 offset = feet - area.position; offset.y = 0f;
+            lamp.dim = 1f - Mathf.SmoothStep(0f, 1f, (offset.magnitude - areaRadius) / areaFade);
+        }
     }
 }

@@ -1275,6 +1275,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2004125582}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &497724595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 497724596}
+  m_Layer: 0
+  m_Name: Carried Light 3 Aim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &497724596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497724595}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &535610315
 GameObject:
   m_ObjectHideFlags: 0
@@ -1377,7 +1408,7 @@ GameObject:
   - component: {fileID: 537132495}
   - component: {fileID: 537132494}
   m_Layer: 0
-  m_Name: Carried Light
+  m_Name: Carried Light 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1402,6 +1433,9 @@ MonoBehaviour:
   aroundCone: 103.1
   aheadCone: 35.5
   aheadDistance: 1.63
+  area: {fileID: 1869089382}
+  areaRadius: 1
+  areaFade: 0.5
 --- !u!114 &537132495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1456,7 +1490,7 @@ MonoBehaviour:
   - {fileID: 775538557}
   - {fileID: 1442878847}
   - {fileID: 36267522}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!4 &537132496
@@ -1792,7 +1826,7 @@ MonoBehaviour:
   edgeSoftness: 1
   range: 1.6
   occluders: []
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!1 &714111618
@@ -2911,6 +2945,118 @@ Transform:
   - {fileID: 1031519167}
   - {fileID: 717704722}
   m_Father: {fileID: 951641184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &916209960
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 916209963}
+  - component: {fileID: 916209962}
+  - component: {fileID: 916209961}
+  m_Layer: 0
+  m_Name: Carried Light 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &916209961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 916209960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7328e7399f7cb094595a26e149e1f6aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisitorLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  direction: 0.267
+  aroundCone: 103.1
+  aheadCone: 35.5
+  aheadDistance: 1.63
+  area: {fileID: 1768066943}
+  areaRadius: 1
+  areaFade: 0.5
+--- !u!114 &916209962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 916209960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d85e3a2c2a0946439d0a8a67859361f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorSpotLight
+  aimTarget: {fileID: 1446385042}
+  depthShader: {fileID: 4800000, guid: 265f2954ac43cb24ea20e63625b2f105, type: 3}
+  color: {r: 1, g: 0.911, b: 0.777, a: 1}
+  intensity: 0.44
+  level: 0
+  coneAngle: 85
+  edgeSoftness: 1
+  range: 1.6
+  occluders:
+  - {fileID: 849688961}
+  - {fileID: 1282897749}
+  - {fileID: 535610316}
+  - {fileID: 491896902}
+  - {fileID: 1936049185}
+  - {fileID: 809585261}
+  - {fileID: 801230780}
+  - {fileID: 835738941}
+  - {fileID: 1800652385}
+  - {fileID: 1713381190}
+  - {fileID: 1196374143}
+  - {fileID: 1860605930}
+  - {fileID: 1031519165}
+  - {fileID: 717704720}
+  - {fileID: 1611029935}
+  - {fileID: 868193165}
+  - {fileID: 1722918688}
+  - {fileID: 564925156}
+  - {fileID: 1044228838}
+  - {fileID: 1111679797}
+  - {fileID: 2080865187}
+  - {fileID: 1356176092}
+  - {fileID: 2115509357}
+  - {fileID: 1993100300}
+  - {fileID: 1145778715}
+  - {fileID: 1933729358}
+  - {fileID: 1424552237}
+  - {fileID: 873128649}
+  - {fileID: 1718820868}
+  - {fileID: 790839949}
+  - {fileID: 775538557}
+  - {fileID: 1442878847}
+  - {fileID: 36267522}
+  lampSize: 0.15
+  shadowStrength: 1
+  shadowResolution: 1024
+--- !u!4 &916209963
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 916209960}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: -1.1500001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &933227256
 GameObject:
@@ -4140,7 +4286,7 @@ MonoBehaviour:
   edgeSoftness: 1
   range: 1.6
   occluders: []
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!1 &1424552234
@@ -4323,6 +4469,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1446385041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1446385042}
+  m_Layer: 0
+  m_Name: Carried Light 2 Aim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1446385042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1446385041}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1453967162
 GameObject:
   m_ObjectHideFlags: 0
@@ -5543,6 +5720,118 @@ Transform:
   m_Children: []
   m_Father: {fileID: 266477489}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1824702589
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1824702592}
+  - component: {fileID: 1824702591}
+  - component: {fileID: 1824702590}
+  m_Layer: 0
+  m_Name: Carried Light 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1824702590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824702589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7328e7399f7cb094595a26e149e1f6aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisitorLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  direction: 0.267
+  aroundCone: 103.1
+  aheadCone: 35.5
+  aheadDistance: 1.63
+  area: {fileID: 1548068781}
+  areaRadius: 1
+  areaFade: 0.5
+--- !u!114 &1824702591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824702589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d85e3a2c2a0946439d0a8a67859361f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorSpotLight
+  aimTarget: {fileID: 497724596}
+  depthShader: {fileID: 4800000, guid: 265f2954ac43cb24ea20e63625b2f105, type: 3}
+  color: {r: 1, g: 0.911, b: 0.777, a: 1}
+  intensity: 0.44
+  level: 0
+  coneAngle: 85
+  edgeSoftness: 1
+  range: 1.6
+  occluders:
+  - {fileID: 849688961}
+  - {fileID: 1282897749}
+  - {fileID: 535610316}
+  - {fileID: 491896902}
+  - {fileID: 1936049185}
+  - {fileID: 809585261}
+  - {fileID: 801230780}
+  - {fileID: 835738941}
+  - {fileID: 1800652385}
+  - {fileID: 1713381190}
+  - {fileID: 1196374143}
+  - {fileID: 1860605930}
+  - {fileID: 1031519165}
+  - {fileID: 717704720}
+  - {fileID: 1611029935}
+  - {fileID: 868193165}
+  - {fileID: 1722918688}
+  - {fileID: 564925156}
+  - {fileID: 1044228838}
+  - {fileID: 1111679797}
+  - {fileID: 2080865187}
+  - {fileID: 1356176092}
+  - {fileID: 2115509357}
+  - {fileID: 1993100300}
+  - {fileID: 1145778715}
+  - {fileID: 1933729358}
+  - {fileID: 1424552237}
+  - {fileID: 873128649}
+  - {fileID: 1718820868}
+  - {fileID: 790839949}
+  - {fileID: 775538557}
+  - {fileID: 1442878847}
+  - {fileID: 36267522}
+  lampSize: 0.15
+  shadowStrength: 1
+  shadowResolution: 1024
+--- !u!4 &1824702592
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824702589}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: -1.1500001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1860605929
 GameObject:
   m_ObjectHideFlags: 0
@@ -5829,7 +6118,7 @@ MonoBehaviour:
   edgeSoftness: 1
   range: 1.6
   occluders: []
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!1 &1933729357
@@ -7270,7 +7559,7 @@ MonoBehaviour:
     soundscapeTimeline: {fileID: 7301779221048004833}
     soundscape: []
     soundLights:
-    - {fileID: 537132495}
+    - {fileID: 916209962}
   - hintedLight: {fileID: 684701513}
     narration: {fileID: 100949496}
     narrationStart: 46.7
@@ -7278,7 +7567,7 @@ MonoBehaviour:
     soundscapeTimeline: {fileID: 1348866427}
     soundscape: []
     soundLights:
-    - {fileID: 537132495}
+    - {fileID: 1824702591}
   arrivalRadius: 0.39
   fadeSeconds: 0.75
   keepSoundscapeBetweenSegments: 0
@@ -7476,3 +7765,7 @@ SceneRoots:
   - {fileID: 2116358304}
   - {fileID: 537132496}
   - {fileID: 2009571813}
+  - {fileID: 916209963}
+  - {fileID: 1446385042}
+  - {fileID: 1824702592}
+  - {fileID: 497724596}

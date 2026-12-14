@@ -370,6 +370,7 @@ GameObject:
   m_Component:
   - component: {fileID: 99769138}
   - component: {fileID: 99769137}
+  - component: {fileID: 99769139}
   m_Layer: 0
   m_Name: Duck Light
   m_TagString: Untagged
@@ -395,7 +396,7 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 1611029935}
@@ -405,7 +406,7 @@ MonoBehaviour:
   - {fileID: 1044228838}
   - {fileID: 1111679797}
   - {fileID: 2080865187}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!4 &99769138
@@ -423,6 +424,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 477618635}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &99769139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99769136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &100949494
 GameObject:
   m_ObjectHideFlags: 0
@@ -864,6 +882,7 @@ GameObject:
   m_Component:
   - component: {fileID: 212625908}
   - component: {fileID: 212625909}
+  - component: {fileID: 212625910}
   m_Layer: 0
   m_Name: Footsteps Light
   m_TagString: Untagged
@@ -904,15 +923,32 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 849688961}
   - {fileID: 1282897749}
   - {fileID: 535610316}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
+--- !u!114 &212625910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 212625907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &237009866
 GameObject:
   m_ObjectHideFlags: 0
@@ -923,6 +959,7 @@ GameObject:
   m_Component:
   - component: {fileID: 237009867}
   - component: {fileID: 237009868}
+  - component: {fileID: 237009869}
   m_Layer: 0
   m_Name: Dog Light
   m_TagString: Untagged
@@ -963,7 +1000,7 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 835738941}
@@ -971,9 +1008,26 @@ MonoBehaviour:
   - {fileID: 1713381190}
   - {fileID: 1196374143}
   - {fileID: 1860605930}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
+--- !u!114 &237009869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237009866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &266477488
 GameObject:
   m_ObjectHideFlags: 0
@@ -1165,6 +1219,7 @@ GameObject:
   m_Component:
   - component: {fileID: 360165738}
   - component: {fileID: 360165739}
+  - component: {fileID: 360165740}
   m_Layer: 0
   m_Name: Farm and bird Light
   m_TagString: Untagged
@@ -1205,14 +1260,31 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 1031519165}
   - {fileID: 717704720}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
+--- !u!114 &360165740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 360165737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &381098654
 GameObject:
   m_ObjectHideFlags: 0
@@ -1369,6 +1441,7 @@ GameObject:
   m_Component:
   - component: {fileID: 474699956}
   - component: {fileID: 474699957}
+  - component: {fileID: 474699958}
   m_Layer: 0
   m_Name: Rural music Light
   m_TagString: Untagged
@@ -1409,14 +1482,31 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 809585261}
   - {fileID: 801230780}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
+--- !u!114 &474699958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 474699955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &477618634
 GameObject:
   m_ObjectHideFlags: 0
@@ -2128,7 +2218,7 @@ MonoBehaviour:
   edgeSoftness: 1
   range: 1.6
   occluders: []
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!1 &714111618
@@ -3971,6 +4061,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1238234464}
   - component: {fileID: 1238234465}
+  - component: {fileID: 1238234466}
   m_Layer: 0
   m_Name: Rural music Light
   m_TagString: Untagged
@@ -4011,14 +4102,31 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 491896902}
   - {fileID: 1936049185}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
+--- !u!114 &1238234466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238234463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &1243436897
 GameObject:
   m_ObjectHideFlags: 0
@@ -4638,7 +4746,7 @@ MonoBehaviour:
   edgeSoftness: 1
   range: 1.6
   occluders: []
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!1 &1424552234
@@ -5237,6 +5345,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1506225056}
   - component: {fileID: 1506225057}
+  - component: {fileID: 1506225058}
   m_Layer: 0
   m_Name: Farm and bird Light
   m_TagString: Untagged
@@ -5277,15 +5386,32 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 1993100300}
   - {fileID: 1145778715}
   - {fileID: 1933729358}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
+--- !u!114 &1506225058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1506225055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &1541086961
 GameObject:
   m_ObjectHideFlags: 0
@@ -5494,14 +5620,14 @@ Transform:
   m_GameObject: {fileID: 1571372502}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.2780306, z: -0, w: 0.96057224}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.46000004, y: 0.55, z: 2.2789936}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 849688963}
   - {fileID: 1282897751}
   - {fileID: 535610318}
-  m_Father: {fileID: 2143613704}
+  m_Father: {fileID: 1092252939223650376}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1611029932
 GameObject:
@@ -5901,6 +6027,61 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1733513238
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1733513240}
+  - component: {fileID: 1733513239}
+  m_Layer: 0
+  m_Name: Footsteps Walk
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!95 &1733513239
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733513238}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!4 &1733513240
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733513238}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2143613704}
+  m_Father: {fileID: 1092252939223650376}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1734698776
 GameObject:
   m_ObjectHideFlags: 0
@@ -6155,6 +6336,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1780529464}
   - component: {fileID: 1780529465}
+  - component: {fileID: 1780529466}
   m_Layer: 0
   m_Name: Rural music Light
   m_TagString: Untagged
@@ -6195,14 +6377,31 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 1356176092}
   - {fileID: 2115509357}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
+--- !u!114 &1780529466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780529463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &1800652384
 GameObject:
   m_ObjectHideFlags: 0
@@ -6610,7 +6809,7 @@ MonoBehaviour:
   edgeSoftness: 1
   range: 1.6
   occluders: []
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!1 &1933729357
@@ -7176,6 +7375,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2098812149}
   - component: {fileID: 2098812148}
+  - component: {fileID: 2098812150}
   m_Layer: 0
   m_Name: Duck Light
   m_TagString: Untagged
@@ -7201,7 +7401,7 @@ MonoBehaviour:
   intensity: 0.44
   level: 0
   coneAngle: 45
-  edgeSoftness: 1
+  edgeSoftness: 0.4
   range: 1.6
   occluders:
   - {fileID: 1424552237}
@@ -7211,7 +7411,7 @@ MonoBehaviour:
   - {fileID: 775538557}
   - {fileID: 1442878847}
   - {fileID: 36267522}
-  lampSize: 0.05
+  lampSize: 0.15
   shadowStrength: 1
   shadowResolution: 1024
 --- !u!4 &2098812149
@@ -7229,6 +7429,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 69708391}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2098812150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2098812147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4dc7f43cb007994698819704283e0ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FacingLamp
+  visitor: {fileID: 2123488943}
+  heading: {fileID: 541500256}
+  height: 1
+  frontAngle: 40
+  backLevel: 0.3
 --- !u!1 &2115509356
 GameObject:
   m_ObjectHideFlags: 0
@@ -7477,15 +7694,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2143613703}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.46000004, y: 0.55, z: 2.2789936}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.14, y: 0.55, z: 3.21}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1571372503}
   - {fileID: 212625908}
   - {fileID: 1362486066}
-  m_Father: {fileID: 1092252939223650376}
+  m_Father: {fileID: 1733513240}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &2143613705
 AudioSource:
@@ -7728,11 +7944,12 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5797639338313535959}
-  - {fileID: 2143613704}
   - {fileID: 1453967163}
   - {fileID: 1982800066}
   - {fileID: 1912252039}
   - {fileID: 1869089382}
+  - {fileID: 1571372503}
+  - {fileID: 1733513240}
   m_Father: {fileID: 7004400562516559990}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &1173501920382380989
@@ -8084,6 +8301,8 @@ PlayableDirector:
     value: {fileID: 1453967164}
   - key: {fileID: 560778103243273515, guid: 3323686ded19f154aac46e508e613132, type: 2}
     value: {fileID: 1982800067}
+  - key: {fileID: -8627338536313698109, guid: 3323686ded19f154aac46e508e613132, type: 2}
+    value: {fileID: 1733513239}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &5797639338313535959

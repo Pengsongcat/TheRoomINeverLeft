@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -24,6 +25,8 @@ public class FloorSpotLight : MonoBehaviour
     [Range(0f, 4f)] public float intensity = .7f;
     [Tooltip("Fade multiplier on Intensity, driven by scripts for fade in and out. 0 = off and not rendered at all.")]
     [Range(0f, 1f)] public float level = 1f;
+    // Second fade multiplier, set every frame by another script than the one driving Level (e.g. VisitorLamp's area limit). Not saved.
+    [System.NonSerialized] public float dim = 1f;
     [Tooltip("Full width of the light cone (degrees).")]
     [Range(5f, 150f)] public float coneAngle = 40f;
     [Tooltip("Width of the soft rim of the pool, as a fraction of the cone. 0 = hard edge.")]
@@ -85,7 +88,14 @@ public class FloorSpotLight : MonoBehaviour
         Shader.SetGlobalInt(CountId, 0);
     }
 
-    bool Lit => intensity * level > 0f;
+    // Below this a lamp is invisible; treating it as off frees its slot (smoothed fades never reach exactly 0).
+    const float Invisible = 1e-3f;
+
+    float Brightness => intensity * level * dim;
+    bool Lit => Brightness > Invisible;
+
+    // Brightest first, so lamps fading out never take a slot from one fading in.
+    static readonly Comparison<FloorSpotLight> ByBrightness = (a, b) => b.Brightness.CompareTo(a.Brightness);
 
     Vector3 Forward => aimTarget && aimTarget.position != transform.position
         ? (aimTarget.position - transform.position).normalized
@@ -93,6 +103,7 @@ public class FloorSpotLight : MonoBehaviour
 
     static void Render(ScriptableRenderContext context, List<Camera> cameras)
     {
+        lamps.Sort(ByBrightness);
         int count = 0;
         int resolution = 128;
         Shader shader = null;
@@ -154,7 +165,7 @@ public class FloorSpotLight : MonoBehaviour
         viewProjections[slot] = projection * view;
         float aimDistance = aimTarget ? Vector3.Distance(aimTarget.position, position) : 1f;
         var c = color.linear;
-        lights[slot] = new Vector4(c.r, c.g, c.b, intensity * level * aimDistance * aimDistance);
+        lights[slot] = new Vector4(c.r, c.g, c.b, intensity * level * dim * aimDistance * aimDistance);
         float outer = Mathf.Cos(coneAngle * .5f * Mathf.Deg2Rad);
         float inner = Mathf.Cos(coneAngle * .5f * (1f - edgeSoftness) * Mathf.Deg2Rad);
         cones[slot] = new Vector4(outer, Mathf.Max(inner, outer + 1e-4f), Mathf.Tan(fov * .5f * Mathf.Deg2Rad), range);

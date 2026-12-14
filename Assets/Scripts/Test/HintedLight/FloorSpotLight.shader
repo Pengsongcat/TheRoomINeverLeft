@@ -6,6 +6,9 @@ Shader "TRINL/Floor Spot Light"
     {
         // Floor colour under the light. White = the light colour itself.
         _BaseColor("Floor Colour", Color) = (1, 1, 1, 1)
+        // Alpha written with the light. 1 = opaque floor (desktop, projector output). 0 = the light is added
+        // on top of passthrough in a headset, so unlit floor shows the real room.
+        _Alpha("Output Alpha", Range(0, 1)) = 1
     }
     SubShader
     {
@@ -19,10 +22,11 @@ Shader "TRINL/Floor Spot Light"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             #define BLOCKER_SAMPLES 16
-            #define FILTER_SAMPLES 32
+            #define FILTER_SAMPLES 48
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseColor;
+                float _Alpha;
             CBUFFER_END
 
             #define MAX_LAMPS 6
@@ -44,17 +48,21 @@ Shader "TRINL/Floor Spot Light"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
+                UNITY_VERTEX_OUTPUT_STEREO
             };
 
             Varyings Vert(Attributes input)
             {
                 Varyings output;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
@@ -82,9 +90,10 @@ Shader "TRINL/Floor Spot Light"
                 float uvPerMetre = .5 / _FSL_ConeArray[k].z;
 
                 // 1. Blocker search: how far from the lamp are the occluders between this point and the lamp disc?
-                // The search assumes occluders no closer to the lamp than 35% of the way, then is capped.
-                float nearest = max(receiver * .35, shadow.w);
-                float search = clamp(lamp * (receiver - nearest) / receiver * uvPerMetre / nearest, 2 * texel, .1);
+                // The search assumes occluders no closer to the lamp than 10% of the way (low lamps sit close
+                // to the objects), then is capped; a smaller search would cut off the outer penumbra.
+                float nearest = max(receiver * .1, shadow.w);
+                float search = clamp(lamp * (receiver - nearest) / receiver * uvPerMetre / nearest, 2 * texel, .25);
                 float blockerSum = 0;
                 float blockers = 0;
                 [unroll] for (int i = 0; i < BLOCKER_SAMPLES; i++)
@@ -108,6 +117,7 @@ Shader "TRINL/Floor Spot Light"
 
             half4 Frag(Varyings input) : SV_Target
             {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 float3 normal = normalize(input.normalWS);
                 float turn = InterleavedGradientNoise(input.positionCS.xy, 0) * 6.2831853;
                 float3 total = 0;
@@ -134,7 +144,7 @@ Shader "TRINL/Floor Spot Light"
                     light *= lerp(1, Visibility(k, uv, receiver, turn), _FSL_ShadowArray[k].y);
                     total += _FSL_LightArray[k].rgb * light;
                 }
-                return half4(_BaseColor.rgb * total, 1);
+                return half4(_BaseColor.rgb * total, _Alpha);
             }
             ENDHLSL
         }

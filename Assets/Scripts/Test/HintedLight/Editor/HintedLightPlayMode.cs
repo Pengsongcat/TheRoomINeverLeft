@@ -16,7 +16,7 @@ static class HintedLightPlayMode
         {
             string path = SceneManager.GetActiveScene().path;
             if (path != TestScenes + "Archive/test Hinted Light Sequence Desktop.unity" &&
-                !path.StartsWith(TestScenes + "test Light Flow ") &&
+                !(path.StartsWith(TestScenes + "test Light Flow ") && !path.EndsWith(" Headset.unity")) &&
                 path != TestScenes + "Archive/test Projected Spotlights.unity" &&
                 path != TestScenes + "Archive/test Projected Spot Shadow.unity")
                 return;
