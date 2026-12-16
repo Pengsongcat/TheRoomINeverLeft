@@ -48,6 +48,9 @@
 					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_Amb1" ID="{03E83A9E-6D9A-4AC1-AE81-D17915138ADE}">
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 					<ChildrenList>
 						<Action Name="" ID="{0B92C59E-BF4B-4DA4-89A1-20E1259520E8}" ShortID="474057443">
 							<ReferenceList>
@@ -59,6 +62,9 @@
 					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_Amb2" ID="{11A2D5A4-2F97-4AE7-94AD-6BB900B3F8FA}">
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 					<ChildrenList>
 						<Action Name="" ID="{7243A815-ADCE-4DB8-87C7-31B5CADB621F}" ShortID="172347417">
 							<ReferenceList>
@@ -70,6 +76,9 @@
 					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_Amb3" ID="{B9C28921-062B-4E10-A459-629024AC9E5B}">
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 					<ChildrenList>
 						<Action Name="" ID="{9CC083D1-C100-4D4B-B9E0-8E04C94B0C3D}" ShortID="678858439">
 							<ReferenceList>
@@ -93,6 +102,9 @@
 					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_Amb4" ID="{590C7748-3E16-4C35-BFBD-94D450434CC9}">
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 					<ChildrenList>
 						<Action Name="" ID="{BE08E41E-C913-45DE-8D54-79EFC827939F}" ShortID="781414457">
 							<ReferenceList>
@@ -104,6 +116,9 @@
 					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_Amb5" ID="{41C11B2E-B8DC-479B-9B78-7F483D6338A2}">
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 					<ChildrenList>
 						<Action Name="" ID="{C4FCB2DA-BFB1-4B5C-B585-4CC2FA34FBFC}" ShortID="844631028">
 							<ReferenceList>
@@ -115,6 +130,9 @@
 					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_Broadcast" ID="{1AC7BFCF-6C84-419D-8712-0FB7304DA9A4}">
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 					<ChildrenList>
 						<Action Name="" ID="{BD99E068-58C5-4BFE-B036-711CE53734A1}" ShortID="626802989">
 							<ReferenceList>
@@ -138,27 +156,102 @@
 				</Event>
 				<Event Name="Play_S13_New_Ambience" ID="{D14E1758-EFCD-4167-A428-0715C92AC3C9}">
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.3 Sound prefab.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{C1F2ECBE-8D75-4F5D-9A6B-9EDC98715BF1}" ShortID="534156767">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr13 - 0002 - Audio - wind" ID="{E49E2F22-E4AF-4C86-8501-102A67F4AC8F}" WorkUnitID="{FC8FEC0A-1D81-49B9-8EA4-692472CC4491}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{46F35C56-9F73-4DC5-9FBD-19C019089458}" ShortID="608276528">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr13 - 0008 - Audio - crackle" ID="{7309EA65-D983-42B6-BB6B-DDDDA419B45F}" WorkUnitID="{FC8FEC0A-1D81-49B9-8EA4-692472CC4491}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_New_Trees" ID="{60065AFC-2F47-4A84-9E78-2075C334D06D}">
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.3 Sound prefab.</Comment>
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 				</Event>
 				<Event Name="Play_S13_New_Insects" ID="{65F0AA17-4D37-47C1-8AFE-BF4AB557C008}">
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.3 Sound prefab.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{DBD304AA-50F9-4CA3-9BED-3579E0E4C049}" ShortID="855700048">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr13 - 0007 - Audio - S4_insects" ID="{D0DF2419-D84F-41CC-8AF6-65E391029C01}" WorkUnitID="{FC8FEC0A-1D81-49B9-8EA4-692472CC4491}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_New_Birds" ID="{541E263F-21C5-4A25-9FFC-C514284449AD}">
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.3 Sound prefab.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{C617E177-D21E-42FE-9FF9-DFCA0F6C5106}" ShortID="153710783">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr13 - 0009 - Audio - S5_crow" ID="{F7D6F40A-E708-4B96-BA66-FB5C1AC64B98}" WorkUnitID="{FC8FEC0A-1D81-49B9-8EA4-692472CC4491}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_New_RadioSpatialized" ID="{4DA1FA5F-1D14-40BE-B09F-C1EC88A6F8D0}">
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.3 Sound prefab.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{A3BA1EBC-E606-4417-863E-8635A5E50B1A}" ShortID="469243025">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr13 - 0003 - Audio - buzz" ID="{DF77E557-2327-4E0D-8706-C25C15E4CB63}" WorkUnitID="{FC8FEC0A-1D81-49B9-8EA4-692472CC4491}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{F84F3D01-DD4B-4284-B746-9586CDFD545C}" ShortID="27115391">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr13 - 0004 - Audio - S_tvStatic" ID="{D54079D0-C3D6-4F21-BB52-ECE97EB775C9}" WorkUnitID="{FC8FEC0A-1D81-49B9-8EA4-692472CC4491}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{C5377E31-4F27-4AF8-BC4C-231158700520}" ShortID="538833241">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr13 - 0005 - Audio - radio" ID="{E7780268-3803-4967-B016-A22F100B90C0}" WorkUnitID="{FC8FEC0A-1D81-49B9-8EA4-692472CC4491}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_New_RadioNotSpatialized" ID="{2715D118-6210-4DF4-A9FE-7641753A8022}">
 					<Comment>Placeholder for the sound team: add audio here. Not spatialized.</Comment>
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 				</Event>
 				<Event Name="Play_S13_New_Song" ID="{AB47BAC0-9E15-467D-8ABE-54304969C816}">
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.3 Sound prefab.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{4455CA69-6E71-4625-9E34-4902CA721722}" ShortID="1072865293">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr13 - 0006 - Audio - radio (D)" ID="{CC55C952-F34A-4067-9DAB-20AFBAC7B20C}" WorkUnitID="{FC8FEC0A-1D81-49B9-8EA4-692472CC4491}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
 				</Event>
 				<Event Name="Play_S13_New_Snore" ID="{9DBFDF64-5247-43C7-B355-5F7333B57CD4}">
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.3 Sound prefab.</Comment>
+					<PropertyList>
+						<Property Name="Inclusion" Type="bool" Value="False"/>
+					</PropertyList>
 				</Event>
 				<Event Name="Play_S13_New_Distorts" ID="{2A97F305-A6CA-47DC-B4CF-38179DA285C7}">
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.3 Sound prefab.</Comment>

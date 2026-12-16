@@ -10,24 +10,83 @@
     "Type": "Event",
     "GUID": "{4DA1FA5F-1D14-40BE-B09F-C1EC88A6F8D0}",
     "Language": "SFX",
-    "Hash": "{BFE193FE-C25F-A734-B664-14C7BAD98371}",
+    "Hash": "{C264E755-68D7-9A13-5B7E-17DA9AF6686C}",
     "ObjectPath": "Play_S13_New_RadioSpatialized",
     "ShortName": "Play_S13_New_RadioSpatialized",
     "Path": "Event/Play_S13_New_RadioSpatialized.bnk",
+    "Media": [
+     {
+      "Id": "325475282",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "vr13 - 0004 - Audio - S_tvStatic.wav",
+      "Path": "Media/325475282.wem",
+      "CachePath": "54/{54B2143F-E2CC-3ECA-7645-A2EFB2328201}.wem"
+     },
+     {
+      "Id": "337927935",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "vr13 - 0003 - Audio - buzz.wav",
+      "Path": "Media/337927935.wem",
+      "CachePath": "22/{221B7F40-A28E-D82D-1250-8B3B4314625E}.wem"
+     },
+     {
+      "Id": "347057101",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "vr13 - 0005 - Audio - radio.wav",
+      "Path": "Media/347057101.wem",
+      "CachePath": "99/{994D4078-F7E7-2586-576D-A32389E36530}.wem"
+     }
+    ],
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "942886362",
+       "Name": "Steam_HRTF",
+       "ObjectPath": "\\Effects\\Shared\\Steam_HRTF",
+       "GUID": "{876E804C-3C6A-4599-9975-E1176A8C1BBE}",
+       "LibName": "Steam Audio Spatializer",
+       "LibId": "1987253171"
+      }
+     ]
+    },
     "Events": [
      {
       "Id": "3380638088",
       "Name": "Play_S13_New_RadioSpatialized",
       "ObjectPath": "\\Events\\Scene 1_3\\Play_S13_New_RadioSpatialized",
       "GUID": "{4DA1FA5F-1D14-40BE-B09F-C1EC88A6F8D0}",
-      "MaxAttenuation": "0",
+      "MaxAttenuation": "100",
       "DurationType": "OneShot",
-      "DurationMin": "0",
-      "DurationMax": "0"
+      "DurationMin": "88",
+      "DurationMax": "88",
+      "MediaRefs": [
+       {
+        "Id": "325475282"
+       },
+       {
+        "Id": "337927935"
+       },
+       {
+        "Id": "347057101"
+       }
+      ],
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "942886362"
+        }
+       ]
+      }
      }
     ]
    }
   ],
-  "FileHash": "{0F45BFF8-7591-8705-5B3D-2D4B69C0ABCA}"
+  "FileHash": "{4786CBB7-A6AF-8243-DCA2-FE320A5C360A}"
  }
 }

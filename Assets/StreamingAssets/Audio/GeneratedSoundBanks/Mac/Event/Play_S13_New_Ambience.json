@@ -10,24 +10,64 @@
     "Type": "Event",
     "GUID": "{D14E1758-EFCD-4167-A428-0715C92AC3C9}",
     "Language": "SFX",
-    "Hash": "{90659CDF-4321-D976-6102-2941CA9062BD}",
+    "Hash": "{25FF8E36-F89B-57AB-31F6-E5B6D160222F}",
     "ObjectPath": "Play_S13_New_Ambience",
     "ShortName": "Play_S13_New_Ambience",
     "Path": "Event/Play_S13_New_Ambience.bnk",
+    "Media": [
+     {
+      "Id": "48753508",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "vr13 - 0002 - Audio - wind.wav",
+      "Path": "Media/48753508.wem",
+      "CachePath": "B3/{B3830FEB-20F4-B703-19E6-3BAACE10D72F}.wem"
+     },
+     {
+      "Id": "225875533",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "vr13 - 0008 - Audio - crackle.wav",
+      "Path": "Media/225875533.wem",
+      "CachePath": "9E/{9E9ED9E5-4932-17FB-605C-FA09B107E89D}.wem"
+     }
+    ],
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "942886362",
+       "Name": "Steam_HRTF",
+       "ObjectPath": "\\Effects\\Shared\\Steam_HRTF",
+       "GUID": "{876E804C-3C6A-4599-9975-E1176A8C1BBE}",
+       "LibName": "Steam Audio Spatializer",
+       "LibId": "1987253171"
+      }
+     ]
+    },
     "Events": [
      {
       "Id": "1157668969",
       "Name": "Play_S13_New_Ambience",
       "ObjectPath": "\\Events\\Scene 1_3\\Play_S13_New_Ambience",
       "GUID": "{D14E1758-EFCD-4167-A428-0715C92AC3C9}",
-      "MaxAttenuation": "0",
+      "MaxAttenuation": "100",
       "DurationType": "OneShot",
-      "DurationMin": "0",
-      "DurationMax": "0"
+      "DurationMin": "88",
+      "DurationMax": "88",
+      "MediaRefs": [
+       {
+        "Id": "48753508"
+       },
+       {
+        "Id": "225875533"
+       }
+      ]
      }
     ]
    }
   ],
-  "FileHash": "{4D2E789E-E268-FB8A-A829-872A024667F1}"
+  "FileHash": "{55ED2FFF-995D-0F11-16F7-2D1EC3118DAB}"
  }
 }

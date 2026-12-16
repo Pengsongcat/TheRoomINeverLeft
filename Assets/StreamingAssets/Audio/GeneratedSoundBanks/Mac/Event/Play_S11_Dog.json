@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{AB7CF6A4-CF0B-46D9-B3C6-6D5324D3F69A}",
     "Language": "SFX",
-    "Hash": "{12A96930-3D4A-F7CA-3561-784D357FAD31}",
+    "Hash": "{EE32C1D2-A653-145F-F302-AA70606992B4}",
     "ObjectPath": "Play_S11_Dog",
     "ShortName": "Play_S11_Dog",
     "Path": "Event/Play_S11_Dog.bnk",
@@ -25,6 +25,18 @@
       "CachePath": "DC/{DCE1126E-7C68-8322-7166-D51B3A51C96B}.wem"
      }
     ],
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "942886362",
+       "Name": "Steam_HRTF",
+       "ObjectPath": "\\Effects\\Shared\\Steam_HRTF",
+       "GUID": "{876E804C-3C6A-4599-9975-E1176A8C1BBE}",
+       "LibName": "Steam Audio Spatializer",
+       "LibId": "1987253171"
+      }
+     ]
+    },
     "Events": [
      {
       "Id": "648623912",
@@ -38,11 +50,18 @@
        {
         "Id": "806223487"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "942886362"
+        }
+       ]
+      }
      }
     ]
    }
   ],
-  "FileHash": "{76E5D9EF-B2BE-EF9C-7D4E-C50E55CD15B7}"
+  "FileHash": "{66D69B17-914A-EE2F-E539-BA32726A5A1B}"
  }
 }

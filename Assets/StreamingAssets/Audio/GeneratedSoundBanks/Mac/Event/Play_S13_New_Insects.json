@@ -10,24 +10,59 @@
     "Type": "Event",
     "GUID": "{65F0AA17-4D37-47C1-8AFE-BF4AB557C008}",
     "Language": "SFX",
-    "Hash": "{1320A614-DCF3-6988-93A4-AFA6C848DDCF}",
+    "Hash": "{5B6B2EF6-75AE-AF4D-1DE5-AFD82CACF3B0}",
     "ObjectPath": "Play_S13_New_Insects",
     "ShortName": "Play_S13_New_Insects",
     "Path": "Event/Play_S13_New_Insects.bnk",
+    "Media": [
+     {
+      "Id": "736467464",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "vr13 - 0007 - Audio - S4_insects.wav",
+      "Path": "Media/736467464.wem",
+      "CachePath": "C0/{C09295DB-80FF-E14A-6FDB-7339E467CF52}.wem"
+     }
+    ],
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "942886362",
+       "Name": "Steam_HRTF",
+       "ObjectPath": "\\Effects\\Shared\\Steam_HRTF",
+       "GUID": "{876E804C-3C6A-4599-9975-E1176A8C1BBE}",
+       "LibName": "Steam Audio Spatializer",
+       "LibId": "1987253171"
+      }
+     ]
+    },
     "Events": [
      {
       "Id": "1492226532",
       "Name": "Play_S13_New_Insects",
       "ObjectPath": "\\Events\\Scene 1_3\\Play_S13_New_Insects",
       "GUID": "{65F0AA17-4D37-47C1-8AFE-BF4AB557C008}",
-      "MaxAttenuation": "0",
+      "MaxAttenuation": "100",
       "DurationType": "OneShot",
-      "DurationMin": "0",
-      "DurationMax": "0"
+      "DurationMin": "88",
+      "DurationMax": "88",
+      "MediaRefs": [
+       {
+        "Id": "736467464"
+       }
+      ],
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "942886362"
+        }
+       ]
+      }
      }
     ]
    }
   ],
-  "FileHash": "{71DC427D-D76E-06AC-4A0A-CE2B2C4DAFEB}"
+  "FileHash": "{890D43A6-1199-8DC3-63AF-F5C71DCA2783}"
  }
 }

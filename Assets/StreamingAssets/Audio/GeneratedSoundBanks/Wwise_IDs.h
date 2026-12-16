@@ -64,12 +64,6 @@ namespace AK
         static const AkUniqueID PLAY_S12_NEW_STOVE = 832372789U;
         static const AkUniqueID PLAY_S12_NEW_TV = 2832384316U;
         static const AkUniqueID PLAY_S12_NEW_UNCLE = 526902419U;
-        static const AkUniqueID PLAY_S13_AMB1 = 3378833013U;
-        static const AkUniqueID PLAY_S13_AMB2 = 3378833014U;
-        static const AkUniqueID PLAY_S13_AMB3 = 3378833015U;
-        static const AkUniqueID PLAY_S13_AMB4 = 3378833008U;
-        static const AkUniqueID PLAY_S13_AMB5 = 3378833009U;
-        static const AkUniqueID PLAY_S13_BROADCAST = 513860829U;
         static const AkUniqueID PLAY_S13_GUIDE = 1475334244U;
         static const AkUniqueID PLAY_S13_NARRATION_1 = 4267531826U;
         static const AkUniqueID PLAY_S13_NARRATION_2 = 4267531825U;
@@ -79,11 +73,8 @@ namespace AK
         static const AkUniqueID PLAY_S13_NEW_BIRDS = 149549959U;
         static const AkUniqueID PLAY_S13_NEW_DISTORTS = 2418849749U;
         static const AkUniqueID PLAY_S13_NEW_INSECTS = 1492226532U;
-        static const AkUniqueID PLAY_S13_NEW_RADIONOTSPATIALIZED = 3858026249U;
         static const AkUniqueID PLAY_S13_NEW_RADIOSPATIALIZED = 3380638088U;
-        static const AkUniqueID PLAY_S13_NEW_SNORE = 307014454U;
         static const AkUniqueID PLAY_S13_NEW_SONG = 142870330U;
-        static const AkUniqueID PLAY_S13_NEW_TREES = 1679357632U;
         static const AkUniqueID PLAY_S21_NARRATION_1 = 34355301U;
         static const AkUniqueID PLAY_S21_NARRATION_2 = 34355302U;
         static const AkUniqueID PLAY_S21_NARRATION_3 = 34355303U;

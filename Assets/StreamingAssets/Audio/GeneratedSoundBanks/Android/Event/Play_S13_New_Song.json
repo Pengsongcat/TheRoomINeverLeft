@@ -10,24 +10,59 @@
     "Type": "Event",
     "GUID": "{AB47BAC0-9E15-467D-8ABE-54304969C816}",
     "Language": "SFX",
-    "Hash": "{0D582839-6DD2-3E8F-037E-12B3A3279752}",
+    "Hash": "{A3AD8DF3-B463-CA43-5093-7B97B35111CB}",
     "ObjectPath": "Play_S13_New_Song",
     "ShortName": "Play_S13_New_Song",
     "Path": "Event/Play_S13_New_Song.bnk",
+    "Media": [
+     {
+      "Id": "760003771",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "vr13 - 0006 - Audio - radio (D).wav",
+      "Path": "Media/760003771.wem",
+      "CachePath": "21/{217DE10A-8BBC-141D-C247-EE93117DC785}.wem"
+     }
+    ],
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "942886362",
+       "Name": "Steam_HRTF",
+       "ObjectPath": "\\Effects\\Shared\\Steam_HRTF",
+       "GUID": "{876E804C-3C6A-4599-9975-E1176A8C1BBE}",
+       "LibName": "Steam Audio Spatializer",
+       "LibId": "1987253171"
+      }
+     ]
+    },
     "Events": [
      {
       "Id": "142870330",
       "Name": "Play_S13_New_Song",
       "ObjectPath": "\\Events\\Scene 1_3\\Play_S13_New_Song",
       "GUID": "{AB47BAC0-9E15-467D-8ABE-54304969C816}",
-      "MaxAttenuation": "0",
+      "MaxAttenuation": "100",
       "DurationType": "OneShot",
-      "DurationMin": "0",
-      "DurationMax": "0"
+      "DurationMin": "88",
+      "DurationMax": "88",
+      "MediaRefs": [
+       {
+        "Id": "760003771"
+       }
+      ],
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "942886362"
+        }
+       ]
+      }
      }
     ]
    }
   ],
-  "FileHash": "{43377466-6A92-14E0-45BA-5D3C3EEE3AE8}"
+  "FileHash": "{BA91DA93-7366-7557-3923-2A182836A2D9}"
  }
 }

@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{F4301DBC-6529-4ACD-88BE-D00D26DAD0BF}",
     "Language": "SFX",
-    "Hash": "{DD1A425A-A66A-81C0-6BDF-2239041AD4FB}",
+    "Hash": "{0EF44B5F-6232-2329-BAD8-84EB51A30CD0}",
     "ObjectPath": "Play_S11_Guide",
     "ShortName": "Play_S11_Guide",
     "Path": "Event/Play_S11_Guide.bnk",
@@ -25,6 +25,18 @@
       "CachePath": "A8/{A884D9E6-BB66-2C09-B507-38053604B8C8}.wem"
      }
     ],
+    "Plugins": {
+     "ShareSets": [
+      {
+       "Id": "942886362",
+       "Name": "Steam_HRTF",
+       "ObjectPath": "\\Effects\\Shared\\Steam_HRTF",
+       "GUID": "{876E804C-3C6A-4599-9975-E1176A8C1BBE}",
+       "LibName": "Steam Audio Spatializer",
+       "LibId": "1987253171"
+      }
+     ]
+    },
     "Events": [
      {
       "Id": "2040783566",
@@ -37,11 +49,18 @@
        {
         "Id": "739091366"
        }
-      ]
+      ],
+      "PluginRefs": {
+       "ShareSets": [
+        {
+         "Id": "942886362"
+        }
+       ]
+      }
      }
     ]
    }
   ],
-  "FileHash": "{6ACD58D2-FAAD-E820-F73C-76239BC24FC5}"
+  "FileHash": "{0383EA1A-9E87-8D28-9210-925C342223E2}"
  }
 }
