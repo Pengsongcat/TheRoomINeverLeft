@@ -117,6 +117,17 @@ namespace AK
         static const AkUniqueID PLAY_S22_NARRATION_2_2_7 = 3125748644U;
         static const AkUniqueID PLAY_S22_NARRATION_2_2_8 = 3125748651U;
         static const AkUniqueID PLAY_S22_NARRATION_NARRATION_2_2_N7_ENDING_LOUDER_REVERB = 781636224U;
+        static const AkUniqueID PLAY_S22_NEW_ABSTRACTAMBIENCE = 1483801979U;
+        static const AkUniqueID PLAY_S22_NEW_BREATH1 = 1542143596U;
+        static const AkUniqueID PLAY_S22_NEW_BREATH2 = 1542143599U;
+        static const AkUniqueID PLAY_S22_NEW_BREATH3 = 1542143598U;
+        static const AkUniqueID PLAY_S22_NEW_CAMPUSAMBIENCE = 1712984350U;
+        static const AkUniqueID PLAY_S22_NEW_CITYSCAPEAMBIENCE = 4070788194U;
+        static const AkUniqueID PLAY_S22_NEW_CROWDAMBIENCE = 2818020432U;
+        static const AkUniqueID PLAY_S22_NEW_FEAR = 196789791U;
+        static const AkUniqueID PLAY_S22_NEW_GATE = 2088791692U;
+        static const AkUniqueID PLAY_S22_NEW_PHONE = 3747575803U;
+        static const AkUniqueID PLAY_S22_NEW_SOBBING = 1431810097U;
         static const AkUniqueID PLAY_S22_PHONE_IPHONEUICLICK = 3019889442U;
         static const AkUniqueID PLAY_S22_PHONE_PHONE_CALL_BAD_SIGNAL = 3951355439U;
         static const AkUniqueID PLAY_S22_PHONEBEEPS = 929886155U;
