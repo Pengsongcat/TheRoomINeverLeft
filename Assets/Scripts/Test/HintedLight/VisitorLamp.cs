@@ -21,7 +21,11 @@ public class VisitorLamp : MonoBehaviour
     [SerializeField, Range(5f, 150f)] float aheadCone = 70f;
     [Tooltip("How far ahead on the floor the cone is aimed at Direction 1 (m). Farther = flatter, longer beam.")]
     [SerializeField, Min(0.05f)] float aheadDistance = 1f;
-    [Tooltip("Optional: the light only works around this point. Leave empty for no limit.")]
+    [Tooltip("Cone width (degrees) the pool starts from each time the light turns on. Match it to the hinted light so it seems to grow out of it.")]
+    [SerializeField, Range(5f, 150f)] float startCone = 30f;
+    [Tooltip("Seconds the pool takes, after the light turns on, to grow from Start Cone to full size, slide from Area to the feet and lean forward. 0 = at once.")]
+    [SerializeField, Min(0f)] float growSeconds = 4f;
+    [Tooltip("Optional: the light only works around this point, and grows out of it when it turns on. Leave empty for no limit.")]
     [SerializeField] Transform area;
     [Tooltip("Floor distance from Area (m) within which the light is at full strength.")]
     [SerializeField, Min(0f)] float areaRadius = 1f;
@@ -30,20 +34,31 @@ public class VisitorLamp : MonoBehaviour
 
     FloorSpotLight lamp;
     float floorY;
+    float grown; // 0 = Start Cone, 1 = full size
 
     void Awake()
     {
         lamp = GetComponent<FloorSpotLight>();
         floorY = lamp.aimTarget.position.y;
+        // A lamp already lit at start (always-on visitor lamp) begins at full size.
+        grown = lamp.level > 0f ? 1f : 0f;
     }
 
     void LateUpdate()
     {
         var feet = new Vector3(visitor.position.x, floorY, visitor.position.z);
-        transform.position = feet + Vector3.up * height;
         Vector3 facing = Vector3.ProjectOnPlane(heading.forward, Vector3.up).normalized;
-        lamp.aimTarget.position = feet + facing * (aheadDistance * direction);
-        lamp.coneAngle = Mathf.Lerp(aroundCone, aheadCone, direction);
+        if (lamp.level <= 0f) grown = 0f;
+        else grown = growSeconds > 0f ? Mathf.Min(1f, grown + Time.deltaTime / growSeconds) : 1f;
+        float grow = Mathf.SmoothStep(0f, 1f, grown);
+        // While growing, the light slides from Area's centre (where the hinted light was) to the feet,
+        // and its forward lean grows in, so it does not jump on arrival.
+        Vector3 centre = feet;
+        if (area) centre = Vector3.Lerp(new Vector3(area.position.x, floorY, area.position.z), feet, grow);
+        transform.position = centre + Vector3.up * height;
+        lamp.aimTarget.position = centre + facing * (aheadDistance * direction * grow);
+        float fullCone = Mathf.Lerp(aroundCone, aheadCone, direction);
+        lamp.coneAngle = Mathf.Lerp(startCone, fullCone, grow);
         if (area)
         {
             Vector3 offset = feet - area.position; offset.y = 0f;
