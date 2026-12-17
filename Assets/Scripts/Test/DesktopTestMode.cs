@@ -84,6 +84,8 @@ public sealed class DesktopTestMode : MonoBehaviour
     {
         view.AddComponent<AkAudioListener>();
         view.AddComponent<AkSpatialAudioListener>();
+        // Steam Audio looks for the listener only when the scene loads, before this one exists.
+        SteamAudio.SteamAudioManager.NotifyAudioListenerChanged();
         if (!usePC) return;
         // Start runs after StoryDirector.Awake has hidden and registered its parts.
         if (story != null) story.Begin();
