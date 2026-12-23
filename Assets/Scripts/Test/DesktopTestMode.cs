@@ -8,7 +8,8 @@ public sealed class DesktopTestMode : MonoBehaviour
 {
     [SerializeField] Vector3 spawnPosition = new Vector3(0, 0, -2);
     [SerializeField] float eyeHeight = 1.65f;
-    [SerializeField] float moveSpeed = 1.5f;
+    [Tooltip("Walking speed in metres per second. Zero disables walking.")]
+    [SerializeField, Min(0)] float moveSpeed = 1.5f;
     [SerializeField] float mouseSensitivity = 0.12f;
     StoryDirector story;
     bool usePC;
@@ -77,7 +78,13 @@ public sealed class DesktopTestMode : MonoBehaviour
         view.AddComponent<AudioListener>();
         var controls = player.AddComponent<DesktopTestFirstPerson>();
         controls.Configure(view.transform, rigidbody, moveSpeed, mouseSensitivity);
-        Debug.Log("[Main Test] PC mode: WASD move, mouse look, Shift faster, Escape release cursor, click to capture. Story starts automatically.", this);
+        if (TryGetComponent<DesktopStoryPanel>(out var panel))
+        {
+            pcCamera.nearClipPlane = Mathf.Min(pcCamera.nearClipPlane, 0.05f);
+            panel.Configure(story, controls);
+        }
+        else
+            Debug.Log("[Main Test] PC mode: WASD move, mouse look, Shift faster, Escape release cursor, click to capture. Story starts automatically.", this);
     }
 
     void Start()
@@ -87,6 +94,7 @@ public sealed class DesktopTestMode : MonoBehaviour
         // Steam Audio looks for the listener only when the scene loads, before this one exists.
         SteamAudio.SteamAudioManager.NotifyAudioListenerChanged();
         if (!usePC) return;
+        if (GetComponent<DesktopStoryPanel>() != null) return;
         // Start runs after StoryDirector.Awake has hidden and registered its parts.
         if (story != null) story.Begin();
         else Debug.LogError("[Main Test] No StoryDirector in this scene.", this);

@@ -61,6 +61,7 @@ public class StoryChapter : StoryPart
 
     StoryScene[] _scenes;
     StoryScene _activeScene;
+    public StoryScene ActiveScene => _activeScene;
     int _pendingOtherGuides;
     bool _activeTimelineStarted;
     bool _activeTimelineFinished;
@@ -95,7 +96,7 @@ public class StoryChapter : StoryPart
     }
 
     // A scene missing from the list (added since the list last filled) takes part.
-    bool IsIncluded(StoryScene scene)
+    public bool IsIncluded(StoryScene scene)
     {
         foreach (var toggle in _sceneToggles)
             if (toggle.scene == scene) return toggle.included;
@@ -133,6 +134,7 @@ public class StoryChapter : StoryPart
 
     public override void Begin()
     {
+        CancelSceneEndDelay();
         _activeScene = null;
         if (_end != null) _end.SetActive(false);
         if (_scenes.Length == 0)
@@ -295,6 +297,26 @@ public class StoryChapter : StoryPart
             if (scene.gameObject.activeSelf) scene.ResumeWaiting();
             else scene.gameObject.SetActive(true);
         }
+    }
+
+    // Desktop testing can skip during the guide fade as well as during the Timeline.
+    public void SkipScene()
+    {
+        var scene = _activeScene;
+        if (scene == null) return;
+        if (!scene.Ended) scene.Skip();
+        if (_activeScene != scene) return;
+        _activeGuideFaded = true;
+        _activeEndDelayElapsed = true;
+        TryCompleteScene(scene);
+    }
+
+    public void SkipChapter()
+    {
+        CancelSceneEndDelay();
+        _activeScene = null;
+        foreach (var scene in _scenes) scene.gameObject.SetActive(false);
+        Finish();
     }
 
     // Shows the End object (if any) before handing back to the Story Director.

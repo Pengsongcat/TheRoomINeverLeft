@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Horizontal rehearsal movement, with a trigger body; deliberately no wall collision or gravity.
+// Horizontal rehearsal movement with a trigger body and optional desktop room bounds.
 public sealed class DesktopTestFirstPerson : MonoBehaviour
 {
     Transform view;
@@ -11,6 +11,22 @@ public sealed class DesktopTestFirstPerson : MonoBehaviour
     bool captured;
     CursorLockMode previousLock;
     bool previousVisible;
+    public float RoomLimit { get; set; }
+
+    public void Capture()
+    {
+        captured = true;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    public void Teleport(Vector3 spot)
+    {
+        movement = Vector2.zero;
+        spot.y = body.position.y;
+        body.position = spot;
+        transform.position = spot;
+    }
 
     public void Configure(Transform cameraTransform, Rigidbody playerBody, float moveSpeed, float mouseSensitivity)
     {
@@ -31,14 +47,12 @@ public sealed class DesktopTestFirstPerson : MonoBehaviour
         if (keyboard.escapeKey.wasPressedThisFrame) ReleaseCursor();
         else if (mouse != null && mouse.leftButton.wasPressedThisFrame)
         {
-            captured = true;
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            Capture();
         }
         if (!captured || Cursor.lockState != CursorLockMode.Locked) return;
         movement = new Vector2((keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0),
             (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0));
-        movement = Vector2.ClampMagnitude(movement, 1) * (keyboard.leftShiftKey.isPressed ? 2 : 1);
+        movement = Vector2.ClampMagnitude(movement, 1) * (RoomLimit <= 0 && keyboard.leftShiftKey.isPressed ? 2 : 1);
         if (mouse == null) return;
         var delta = mouse.delta.ReadValue() * sensitivity;
         transform.Rotate(0, delta.x, 0);
@@ -50,7 +64,13 @@ public sealed class DesktopTestFirstPerson : MonoBehaviour
     {
         if (body == null) return;
         var delta = transform.right * movement.x + transform.forward * movement.y;
-        body.MovePosition(body.position + delta * (speed * Time.fixedDeltaTime));
+        var next = body.position + delta * (speed * Time.fixedDeltaTime);
+        if (RoomLimit > 0)
+        {
+            next.x = Mathf.Clamp(next.x, -RoomLimit, RoomLimit);
+            next.z = Mathf.Clamp(next.z, -RoomLimit, RoomLimit);
+        }
+        body.MovePosition(next);
     }
 
     void OnApplicationFocus(bool focused) { if (!focused) ReleaseCursor(); }

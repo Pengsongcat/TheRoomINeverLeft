@@ -125,7 +125,7 @@ public class StoryScene : MonoBehaviour
     public void StartTimeline()
     {
         if (!_triggered || _playing || _ended || !isActiveAndEnabled) return;
-        if (Done) StopWwiseEvents(); // a replay: silence what the earlier run left sounding (tails, unstopped clips)
+        if (Done) StopWwiseEvents(this); // a replay: silence what the earlier run left sounding (tails, unstopped clips)
         _playing = true;
         _timeline.time = 0;
         _timeline.Play();
@@ -133,10 +133,10 @@ public class StoryScene : MonoBehaviour
 
     // Stops every Wwise event on the objects this scene's Timelines post to: each director under the scene (the scene
     // Timeline and the Sound / Visual directors it controls) and each of their track bindings. The guide is left alone.
-    void StopWwiseEvents()
+    public static void StopWwiseEvents(Component root)
     {
         var emitters = new System.Collections.Generic.HashSet<GameObject>();
-        foreach (var director in GetComponentsInChildren<PlayableDirector>(includeInactive: true))
+        foreach (var director in root.GetComponentsInChildren<PlayableDirector>(includeInactive: true))
         {
             emitters.Add(director.gameObject);
             if (director.playableAsset == null) continue;
@@ -148,7 +148,8 @@ public class StoryScene : MonoBehaviour
                 else if (binding is Component c) emitters.Add(c.gameObject);
             }
         }
-        foreach (var emitter in emitters) AkUnitySoundEngine.StopAll(emitter);
+        foreach (var emitter in emitters)
+            if (AkUnitySoundEngine.IsGameObjectRegistered(emitter)) AkUnitySoundEngine.StopAll(emitter);
     }
 
     // Development shortcut: ends a triggered scene as if its Timeline had run to its end, starting it first if the
