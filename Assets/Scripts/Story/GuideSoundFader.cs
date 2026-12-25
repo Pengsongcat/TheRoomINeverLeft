@@ -53,9 +53,17 @@ public sealed class GuideSoundFader : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
+    public bool SkipGuideInRehearsal { get; set; }
+    public AK.Wwise.Event GuideEvent => _wwiseEvent;
+#endif
+
     void Play()
     {
         if (!_usesWwise) { _source.Play(); return; }
+#if UNITY_EDITOR
+        if (SkipGuideInRehearsal) return;
+#endif
         _wwisePlayingId = _wwiseEvent.Post(gameObject, (uint)AkCallbackType.AK_EndOfEvent, OnWwiseEventEnd);
     }
 

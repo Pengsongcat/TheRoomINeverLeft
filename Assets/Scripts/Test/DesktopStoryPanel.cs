@@ -1,7 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+#if UNITY_EDITOR
+using System.IO;
+using System.Xml.Linq;
+using System.Xml.XPath;
+using UnityEngine.Playables;
+#endif
 
+// Handle a restore click before the first-person controller can lock the cursor.
+[DefaultExecutionOrder(-1)]
 public sealed class DesktopStoryPanel : MonoBehaviour
 {
     [SerializeField] Shader roomShader;
@@ -10,6 +18,7 @@ public sealed class DesktopStoryPanel : MonoBehaviour
     DesktopTestFirstPerson player;
     readonly Dictionary<StoryChapter, List<StoryScene>> scenes = new();
     bool open, started;
+    static readonly Rect RestoreButton = new(16, 16, 185, 36);
     GUIStyle label;
 
     public void Configure(StoryDirector director, DesktopTestFirstPerson controls)
@@ -26,10 +35,76 @@ public sealed class DesktopStoryPanel : MonoBehaviour
         roomMaterial = new Material(roomShader);
         room.GetComponent<Renderer>().sharedMaterial = roomMaterial;
         player.RoomLimit = room.transform.localScale.x / 2 - player.GetComponent<CapsuleCollider>().radius;
+#if UNITY_EDITOR
+        ConfigureRehearsalAudio();
+#endif
         SetOpen(true);
     }
 
-    void OnDestroy() => Destroy(roomMaterial);
+#if UNITY_EDITOR
+    // Wwise retries an excluded Timeline event every frame. Only filter explicit
+    // project exclusions, so a missing bank for an included event still reports an error.
+    readonly List<PlayableDirector> directors = new();
+    readonly HashSet<string> excluded = new();
+    readonly HashSet<string> reported = new();
+
+    void ConfigureRehearsalAudio()
+    {
+        var folder = Path.Combine(AkBasePathGetter.GetWwiseProjectDirectory(), "Events");
+        if (!Directory.Exists(folder)) return;
+        foreach (var file in Directory.EnumerateFiles(folder, "*.wwu", SearchOption.AllDirectories))
+        {
+            const string disabled = "//Event[PropertyList/Property[@Name='Inclusion' and @Value='False']]";
+            foreach (var item in XDocument.Load(file).XPathSelectElements(disabled))
+                excluded.Add((string)item.Attribute("Name"));
+        }
+        foreach (var root in gameObject.scene.GetRootGameObjects())
+        {
+            foreach (var guide in root.GetComponentsInChildren<GuideSoundFader>(true))
+                guide.SkipGuideInRehearsal = IsExcluded(guide.GuideEvent);
+            foreach (var director in root.GetComponentsInChildren<PlayableDirector>(true))
+            {
+                director.played += FilterTimeline;
+                directors.Add(director);
+            }
+        }
+    }
+
+    bool IsExcluded(AK.Wwise.Event sound)
+    {
+        if (sound == null || !excluded.Contains(sound.Name)) return false;
+        if (reported.Add(sound.Name)) Debug.LogWarning($"[Desktop Test] Skipping {sound.Name} (excluded in Wwise).", this);
+        return true;
+    }
+
+    void FilterTimeline(PlayableDirector director)
+    {
+        var graph = director.playableGraph;
+        for (int i = 0; i < graph.GetRootPlayableCount(); i++)
+            FilterClips(graph.GetRootPlayable(i));
+    }
+
+    // Change only the running graph, never the shared Timeline asset.
+    void FilterClips(Playable node)
+    {
+        if (!node.IsValid()) return;
+        if (node.GetPlayableType() == typeof(AkTimelineEventPlayableBehavior))
+        {
+            var clip = ((ScriptPlayable<AkTimelineEventPlayableBehavior>)node).GetBehaviour();
+            if (IsExcluded(clip.akEvent)) clip.akEvent = null;
+        }
+        for (int i = 0; i < node.GetInputCount(); i++) FilterClips(node.GetInput(i));
+    }
+#endif
+
+    void OnDestroy()
+    {
+#if UNITY_EDITOR
+        foreach (var director in directors)
+            if (director != null) director.played -= FilterTimeline;
+#endif
+        Destroy(roomMaterial);
+    }
 
     void Start()
     {
@@ -59,24 +134,43 @@ public sealed class DesktopStoryPanel : MonoBehaviour
     void Update()
     {
         var keys = Keyboard.current;
-        if (keys == null || !Application.isFocused) return;
+        if (!Application.isFocused) return;
+        var mouse = Mouse.current;
+        if (!open && mouse != null && mouse.leftButton.wasPressedThisFrame)
+        {
+            var pointer = mouse.position.ReadValue();
+            pointer.y = Screen.height - pointer.y;
+            if (Cursor.lockState == CursorLockMode.Locked || RestoreButton.Contains(pointer))
+                SetOpen(true);
+        }
+        if (keys == null) return;
         if (keys.tabKey.wasPressedThisFrame) SetOpen(!open);
         if (!started && keys.spaceKey.wasPressedThisFrame) SelectPart(0);
-        else if (keys.nKey.wasPressedThisFrame && story.Current is StoryChapter chapter)
+        else if (keys.nKey.wasPressedThisFrame) Skip(keys.shiftKey.isPressed);
+    }
+
+    void Skip(bool wholeChapter)
+    {
+        if (story.Current is TimelinePart timeline)
         {
-            if (keys.shiftKey.isPressed)
-            {
-                StoryScene.StopWwiseEvents(chapter);
-                chapter.SkipChapter();
-            }
-            else if (chapter.ActiveScene != null)
-            {
-                var scene = chapter.ActiveScene;
-                chapter.SkipScene();
-                if (scene.AllowRetrigger && scene.Trigger.isActiveAndEnabled)
-                    scene.Trigger.WaitForExitIfInside(player.GetComponent<Collider>());
-                StoryScene.StopWwiseEvents(scene);
-            }
+            StoryScene.StopWwiseEvents(timeline);
+            story.SkipCurrent();
+            return;
+        }
+        if (story.Current is not StoryChapter chapter) return;
+        if (wholeChapter)
+        {
+            StoryScene.StopWwiseEvents(chapter);
+            chapter.SkipChapter();
+            story.RestartChapterThemeForRehearsal();
+        }
+        else if (chapter.ActiveScene != null)
+        {
+            var scene = chapter.ActiveScene;
+            chapter.SkipScene();
+            if (scene.AllowRetrigger && scene.Trigger.isActiveAndEnabled)
+                scene.Trigger.WaitForExitIfInside(player.GetComponent<Collider>());
+            StoryScene.StopWwiseEvents(scene);
         }
     }
 
@@ -85,6 +179,7 @@ public sealed class DesktopStoryPanel : MonoBehaviour
         if (story.Current != null) StoryScene.StopWwiseEvents(story.Current);
         started = true;
         story.JumpToPart(index);
+        if (scene == null) story.RestartChapterThemeForRehearsal();
         if (scene != null)
         {
             player.Teleport(scene.Trigger.transform.position);
@@ -131,14 +226,25 @@ public sealed class DesktopStoryPanel : MonoBehaviour
 
     void OnGUI()
     {
-        if (!open) return;
         label ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, padding = new RectOffset() };
+        if (!open)
+        {
+            bool locked = Cursor.lockState == CursorLockMode.Locked;
+            bool hover = !locked && RestoreButton.Contains(Event.current.mousePosition);
+            Fill(RestoreButton, hover ? Mint : Ink);
+            Text(new Rect(26, 21, 170, 26), locked ? "+  Click for controls" : "+  Controls   /   Tab",
+                hover ? Ink : Mint, 13, true);
+            return;
+        }
         var previous = GUI.matrix;
         float height = 270 + story.PartCount * 40;
-        float scale = Mathf.Min(1.2f, Screen.height / (height + 32), Screen.width / 408f);
+        float scale = Mathf.Min(1f, Screen.height / (height + 32), Screen.width / 408f);
         GUI.matrix = Matrix4x4.TRS(new Vector3(16, 16, 0) * scale, Quaternion.identity, Vector3.one * scale);
         Fill(new Rect(0, 0, 376, height), Ink);
         Text(new Rect(22, 14, 330, 24), "TRINL    /    DESKTOP TEST", Mint, 12, true);
+        if (Button(new Rect(322, 14, 32, 30), ""))
+            SetOpen(false);
+        Fill(new Rect(331, 28, 14, 2), Mint);
         var active = (story.Current as StoryChapter)?.ActiveScene;
         string status = active != null ? active.name : story.Current != null ? story.Current.name : started ? "Completed" : "Ready";
         Text(new Rect(22, 38, 334, 34), status, Color.white, 22, true);
@@ -162,8 +268,9 @@ public sealed class DesktopStoryPanel : MonoBehaviour
             }
         }
         Fill(new Rect(22, y + 3, 332, 1), new Color(1, 1, 1, 0.18f));
-        Hint(y + 12, "N", "Skip Scene");
-        Hint(y + 37, "Shift + N", "Skip Chapter");
+        string timelineSkip = story.Current is TimelinePart ? "Skip " + story.Current.name : null;
+        Hint(y + 12, "N", timelineSkip ?? "Skip Scene");
+        Hint(y + 37, "Shift + N", timelineSkip ?? "Skip Chapter");
         Hint(y + 62, "WASD", "Move   /   Mouse to look");
         Hint(y + 87, "Tab", "Toggle panel");
         GUI.matrix = previous;

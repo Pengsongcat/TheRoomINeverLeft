@@ -62,6 +62,7 @@ public class StoryChapter : StoryPart
     StoryScene[] _scenes;
     StoryScene _activeScene;
     public StoryScene ActiveScene => _activeScene;
+    public bool HasOpeningTheme => _themeAfterScenesDone.Count > 0 && _themeAfterScenesDone[0]?.IsValid() == true;
     int _pendingOtherGuides;
     bool _activeTimelineStarted;
     bool _activeTimelineFinished;

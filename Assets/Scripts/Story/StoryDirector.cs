@@ -55,6 +55,14 @@ public class StoryDirector : MonoBehaviour
         Enter(index);
     }
 
+    // Manual rehearsal jumps bypass the wait for the old music segment to finish.
+    public void RestartChapterThemeForRehearsal()
+    {
+        if (Current is not StoryChapter chapter || !playMusic || _themeMusic == null || !_themeMusic.IsValid()) return;
+        _themeMusic.Stop(gameObject);
+        if (chapter.HasOpeningTheme) _themeMusic.Post(gameObject);
+    }
+
     public bool playMusic = true;
 
     void Awake()
