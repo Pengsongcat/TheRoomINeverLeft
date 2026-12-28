@@ -690,6 +690,54 @@ MonoBehaviour:
     m_DisplayName: Play_S11_New_InsectsBirdsRiver
   m_Markers:
     m_Objects: []
+--- !u!114 &-4207718836402157002
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdd1ca842ee4c4620804779b2d29095e, type: 3}
+  m_Name: AkTimelineEventPlayable
+  m_EditorClassIdentifier: AK.Wwise.Unity.Timeline::AkTimelineEventPlayable
+  akEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 2dfdf975085645ee9785805b77987c0a, type: 2}
+  blendInCurve: 4
+  blendOutCurve: 4
+  eventDurationMax: 19.4
+  eventDurationMin: 19.4
+  retriggerEvent: 0
+  UseWwiseEventDuration: 0
+  PrintDebugInformation: 0
+  StopEventAtClipEnd: 1
+--- !u!114 &-4207718836402157001
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdd1ca842ee4c4620804779b2d29095e, type: 3}
+  m_Name: AkTimelineEventPlayable
+  m_EditorClassIdentifier: AK.Wwise.Unity.Timeline::AkTimelineEventPlayable
+  akEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 2f4413c0ddb440d7a19e41520b1dbd66, type: 2}
+  blendInCurve: 4
+  blendOutCurve: 4
+  eventDurationMax: 29.7
+  eventDurationMin: 29.7
+  retriggerEvent: 0
+  UseWwiseEventDuration: 0
+  PrintDebugInformation: 0
+  StopEventAtClipEnd: 1
 --- !u!114 &-4204989136012736123
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1033,11 +1081,11 @@ MonoBehaviour:
   akEvent:
     idInternal: 0
     valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 77da979a9f77d40b1acb89f73083ac48, type: 2}
+    WwiseObjectReference: {fileID: 11400000, guid: 4e0c6a69f46b42db96fdbca06d5d547c, type: 2}
   blendInCurve: 4
   blendOutCurve: 4
-  eventDurationMax: 67.120125
-  eventDurationMin: 67.120125
+  eventDurationMax: 10.9
+  eventDurationMin: 10.9
   retriggerEvent: 0
   UseWwiseEventDuration: 0
   PrintDebugInformation: 0
@@ -1196,7 +1244,7 @@ MonoBehaviour:
     m_Start: 10.083333333333334
     m_ClipIn: 0
     m_Asset: {fileID: -2132901030565426574}
-    m_Duration: 69.86666666666667
+    m_Duration: 10.9
     m_TimeScale: 1
     m_ParentTrack: {fileID: -1539536941037351024}
     m_EaseInDuration: 0
@@ -1260,7 +1308,145 @@ MonoBehaviour:
     m_PreExtrapolationMode: 0
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
-    m_DisplayName: Play_S11_Narration
+    m_DisplayName: Play_S11_Narration_1
+  - m_Version: 1
+    m_Start: 23.633333333333333
+    m_ClipIn: 0
+    m_Asset: {fileID: -4207718836402157001}
+    m_Duration: 29.7
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -1539536941037351024}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Play_S11_Narration_2
+  - m_Version: 1
+    m_Start: 60.54999999999899
+    m_ClipIn: 0
+    m_Asset: {fileID: -4207718836402157002}
+    m_Duration: 19.4
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -1539536941037351024}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Play_S11_Narration_3
   m_Markers:
     m_Objects: []
 --- !u!114 &-962922781096355322

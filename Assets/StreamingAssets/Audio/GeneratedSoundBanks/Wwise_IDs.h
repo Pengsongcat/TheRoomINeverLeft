@@ -21,6 +21,9 @@ namespace AK
         static const AkUniqueID PLAY_S11_FARM = 1078094730U;
         static const AkUniqueID PLAY_S11_GUIDE = 2040783566U;
         static const AkUniqueID PLAY_S11_NARRATION = 4052039844U;
+        static const AkUniqueID PLAY_S11_NARRATION_1 = 2632635192U;
+        static const AkUniqueID PLAY_S11_NARRATION_2 = 2632635195U;
+        static const AkUniqueID PLAY_S11_NARRATION_3 = 2632635194U;
         static const AkUniqueID PLAY_S11_NARRATORSTEPS = 3347888462U;
         static const AkUniqueID PLAY_S11_NEW_BREEZE = 2864213206U;
         static const AkUniqueID PLAY_S11_NEW_CAR = 1117389079U;
@@ -42,6 +45,7 @@ namespace AK
         static const AkUniqueID PLAY_S12_KITCHEN_STOVE = 3542739375U;
         static const AkUniqueID PLAY_S12_NARRATION_1 = 1828353475U;
         static const AkUniqueID PLAY_S12_NARRATION_2 = 1828353472U;
+        static const AkUniqueID PLAY_S12_NARRATION_3 = 1828353473U;
         static const AkUniqueID PLAY_S12_NEW_ANCESTORTABLE = 316782835U;
         static const AkUniqueID PLAY_S12_NEW_AUNTIE1 = 3573594201U;
         static const AkUniqueID PLAY_S12_NEW_AUNTIE2 = 3573594202U;
@@ -167,6 +171,11 @@ namespace AK
         static const AkUniqueID PLAY_S24_NARRATION_2_4_3 = 3671297444U;
         static const AkUniqueID PLAY_S24_NARRATION_2_4_4 = 3671297443U;
         static const AkUniqueID PLAY_S24_NARRATION_2_4_5 = 3671297442U;
+        static const AkUniqueID PLAY_S24_NARRATION_2_4_6 = 3671297441U;
+        static const AkUniqueID PLAY_S24_NARRATION_2_4_7 = 3671297440U;
+        static const AkUniqueID PLAY_S24_NARRATION_2_4_8 = 3671297455U;
+        static const AkUniqueID PLAY_S24_NARRATION_2_4_9 = 3671297454U;
+        static const AkUniqueID PLAY_S24_NARRATION_2_4_10 = 554171490U;
         static const AkUniqueID PLAY_S24_NARRATION_2_4_N9_RISING = 1344578835U;
         static const AkUniqueID PLAY_S24_NARRATION_2_4_UNDERWATER_1 = 1424794774U;
         static const AkUniqueID PLAY_S24_NARRATION_2_4_UNDERWATER_2 = 1424794773U;
