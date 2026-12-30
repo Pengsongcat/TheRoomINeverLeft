@@ -170,15 +170,8 @@
 					</ChildrenList>
 				</Event>
 				<Event Name="Play_S11_New_InsectsBirdsRiver" ID="{8920F7A1-B603-408F-9DD7-1DC7CE71750F}">
-					<Comment>Placeholder for the sound team: add audio here. Loop, not spatialized.</Comment>
+					<Comment>Birds and insects. The river has its own event, Play_S11_New_River. Loop, not spatialized.</Comment>
 					<ChildrenList>
-						<Action Name="" ID="{807327A3-B086-438C-A89D-E4A4D97326B8}" ShortID="16733826">
-							<ReferenceList>
-								<Reference Name="Target">
-									<ObjectRef Name="vr_s11_river" ID="{D4969FCC-4436-4211-B46C-96362ABA6AE7}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
-								</Reference>
-							</ReferenceList>
-						</Action>
 						<Action Name="" ID="{E17DA5F0-D9AE-42DF-97EF-C8B5D1B15365}" ShortID="143767156">
 							<ReferenceList>
 								<Reference Name="Target">
@@ -247,12 +240,9 @@
 					<Comment>Placeholder for the sound team: add audio here. Spatialized; the object is in the Scene1.1 Sound prefab.</Comment>
 					<ChildrenList>
 						<Action Name="" ID="{FB09074A-0152-426F-B556-0B8306FC090B}" ShortID="861561514">
-							<PropertyList>
-								<Property Name="ActionType" Type="int16" Value="2"/>
-							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="RunningField" ID="{08270291-1A31-4D9B-82CD-9C1FA9AAB44C}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+									<ObjectRef Name="vr_s11_runningField" ID="{7A65FB28-98B6-4609-8BA9-99674D8190B8}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -260,6 +250,111 @@
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="vr_s11_breath" ID="{1FC8B89E-9DB8-4AD4-AEF9-C690D8867A45}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_S11_New_River" ID="{BFDA04D2-F1F5-41AA-A536-CD89F7B4F253}">
+					<Comment>River, split from Play_S11_New_InsectsBirdsRiver so it has its own position. Starts at 35.5 s, just before "a narrow stone bridge"; the source is trimmed to match. Spatialized; the object is in the Scene1.1 Sound prefab.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{9AB52078-83F4-40CC-9651-BFCB7CB5564E}" ShortID="422234372">
+							<PropertyList>
+								<Property Name="FadeInCurve" Type="int16" Value="6"/>
+								<Property Name="FadeTime" Type="Real64" Value="6"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr_s11_river" ID="{D4969FCC-4436-4211-B46C-96362ABA6AE7}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_S11_New_Traffic" ID="{936C045B-BF89-476D-A472-5A163A4CC9E9}">
+					<Comment>Distant traffic beyond the front wall, through the whole scene. Spatialized; the object is in the Scene1.1 Sound prefab.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{95333B16-7F5F-4F9F-9108-472402951A83}" ShortID="447553869">
+							<PropertyList>
+								<Property Name="FadeTime" Type="Real64" Value="3"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr_s11_traffic" ID="{DC5762E1-7367-4E50-9C48-2BEF604F6A64}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_S11_New_Birds" ID="{487894BB-FB82-4C25-BDD8-7C11E58649AD}">
+					<Comment>Birdsong only, split from Play_S11_New_InsectsBirdsRiver so visitors can follow it to the tree shadows. Object in the Scene1.1 Sound prefab.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{6AE7A3FD-48CD-4C1C-967F-7A7B9A70E656}" ShortID="539362829">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr_s11_birds" ID="{B0A38D8C-887F-4F38-B8BD-C7949729292D}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_S11_New_BirdCentre" ID="{4ACE85AD-5105-4E5A-9108-5B0C59487570}">
+					<Comment>One bird in the middle of the room, 0:20.8 and 0:30.8 only, silent before the rocky bank appears.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{26CE115D-392B-45B1-AD58-99E53576CED6}" ShortID="760017773">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr_s11_bird_centre" ID="{182F23FB-D79D-47D8-8315-549949EF9AC5}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_S11_New_NarratorGrass" ID="{065B14B0-A05D-4292-A2F2-43D0B7308629}">
+					<Comment>Flowers brushing past the narrator as she walks. Cut to her route on the Audio Timeline.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{7BA17DAF-0514-41B6-9BA6-65F7DCDBD2D8}" ShortID="919896023">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr_s11_narrator_grass" ID="{7EBC7E73-9696-48F8-A615-448374700C8F}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_S11_New_NarratorRocks" ID="{EB952D2A-C794-43A2-A7EE-14F07D93AAF4}">
+					<Comment>Her steps on the rocky bank (Freesound 118045, G.Lamont, CC0). Cut to her route on the Audio Timeline.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{587A3E79-0F4C-49B4-8040-A66D7B10F7F6}" ShortID="25332448">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr_s11_narrator_rocks" ID="{4FECCE70-A36D-4227-8618-6A84B219A460}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_S11_New_NatureEnd" ID="{572A4259-7CFD-49AB-B9E6-1A58BD28CAF9}">
+					<Comment>Insects and breeze going on after the stems end. Started and faded out by FlowerFieldNature once the last flower is gone.</Comment>
+					<ChildrenList>
+						<Action Name="" ID="{41F31F70-8C15-41FB-8B17-07ACA5C63CA4}" ShortID="952662908">
+							<PropertyList>
+								<Property Name="FadeTime" Type="Real64" Value="2.5"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr_s11_insects_loop" ID="{2DED2E72-21CB-4580-BFFA-0B65D7565874}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{21C5F8CB-4862-4AFE-829A-3C49CDB13C76}" ShortID="89355334">
+							<PropertyList>
+								<Property Name="Delay" Type="Real64" Value="2.5"/>
+								<Property Name="FadeTime" Type="Real64" Value="1.5"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="vr_s11_breeze_loop" ID="{DE90E359-93B6-4C2E-B651-F5C2B26DC4EB}" WorkUnitID="{C6BFF224-D63F-4F7E-B239-57F9F2A1A0F0}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
