@@ -5,7 +5,6 @@
 			<ChildrenList>
 				<ActorMixer Name="Scene 1_1" ID="{930ABDA0-025F-415C-A949-22435E936E88}" ShortID="56668162">
 					<PropertyList>
-						<Property Name="3DSpatialization" Type="int16" Value="2"/>
 						<Property Name="OverrideEffect" Type="bool" Value="True"/>
 					</PropertyList>
 					<ReferenceList>
@@ -24,6 +23,7 @@
 							<ChildrenList>
 								<Sound Name="S11_Bird" ID="{60CD2B74-8AE8-45FF-8869-A859A05B8994}" ShortID="85580963">
 									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
 										<Property Name="OverrideOutput" Type="bool" Value="True"/>
 										<Property Name="OverridePositioning" Type="bool" Value="True"/>
 										<Property Name="Volume" Type="Real64">
@@ -49,6 +49,21 @@
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{85739CEC-3A48-4496-95CC-0CE3B58A41DC}" ShortID="507122741">
+														<ReferenceList>
+															<Reference Name="Effect" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
+																<ObjectRef Name="Steam_HRTF" ID="{876E804C-3C6A-4599-9975-E1176A8C1BBE}" WorkUnitID="{D09A4589-8A95-4EB4-82BB-56AA7D3C7C16}"/>
+															</Reference>
+														</ReferenceList>
+													</EffectSlot>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
 									<ActiveSourceList>
 										<ActiveSource Name="S11_Bird" ID="{F732AD93-E820-41FA-930E-A2662DAEA869}" Platform="Linked"/>
 									</ActiveSourceList>
@@ -152,11 +167,18 @@
 								<Sound Name="S11_Guide" ID="{118797E5-D8C0-4B39-AAC7-18470A39CBBC}" ShortID="895181958">
 									<PropertyList>
 										<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
-										<Property Name="OverrideEffect" Type="bool" Value="True"/>
 										<Property Name="OverrideOutput" Type="bool" Value="True"/>
 										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6</Value>
+											</ValueList>
+										</Property>
 									</PropertyList>
 									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Guiding Sound Attenuation" ID="{454B9194-6FF2-4B65-8269-C5D98AF73D7B}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 										</Reference>
@@ -202,13 +224,11 @@
 									<PropertyList>
 										<Property Name="OverrideOutput" Type="bool" Value="True"/>
 										<Property Name="OverridePositioning" Type="bool" Value="True"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>-3.1</Value>
-											</ValueList>
-										</Property>
 									</PropertyList>
 									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Narrator" ID="{611D464E-553A-495A-8925-605A59D0922F}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 										</Reference>
@@ -224,9 +244,120 @@
 												<MediaID ID="610761145"/>
 											</MediaIDList>
 										</AudioFileSource>
+										<AudioFileSource Name="S11_Narration_LongPause" ID="{20B3BD7C-4506-46A0-8932-30EEFA88F9BD}">
+											<Language>SFX</Language>
+											<AudioFile>S11_Narration_LongPause.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="388539253"/>
+											</MediaIDList>
+										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="S11_Narration" ID="{3F802947-F762-4B78-A51D-17BF0239D84F}" Platform="Linked"/>
+										<ActiveSource Name="S11_Narration_LongPause" ID="{20B3BD7C-4506-46A0-8932-30EEFA88F9BD}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="S11_Narration_1" ID="{C19E95AD-EAE0-516D-8874-827F1E40D1B5}" ShortID="1066760138">
+									<PropertyList>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-3.1</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Narration" ID="{0A1406FA-952D-4852-8B75-9E33F1B8C96F}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="S11_Narration" ID="{6DF29AE0-8D07-5EA3-BF4D-3140D184EDF0}">
+											<PropertyList>
+												<Property Name="TrimEnd" Type="Real64" Value="10.9"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>S11_Narration.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="257764499"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="S11_Narration" ID="{6DF29AE0-8D07-5EA3-BF4D-3140D184EDF0}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="S11_Narration_2" ID="{700704AC-C726-5EB8-8AA0-F6E3730EAC08}" ShortID="835315693">
+									<PropertyList>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-3.1</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Narration" ID="{0A1406FA-952D-4852-8B75-9E33F1B8C96F}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="S11_Narration" ID="{1C8C9DBD-EBDD-598F-A68C-EBA730AED199}">
+											<PropertyList>
+												<Property Name="TrimBegin" Type="Real64" Value="13.55"/>
+												<Property Name="TrimEnd" Type="Real64" Value="43.25"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>S11_Narration.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="592027746"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="S11_Narration" ID="{1C8C9DBD-EBDD-598F-A68C-EBA730AED199}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="S11_Narration_3" ID="{28AF253C-381A-5E22-BD15-68C33A92EA06}" ShortID="521421552">
+									<PropertyList>
+										<Property Name="OverrideOutput" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-3.1</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Narration" ID="{0A1406FA-952D-4852-8B75-9E33F1B8C96F}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="S11_Narration" ID="{2DE82B2C-7393-5787-B59A-D12F399D0AAA}">
+											<PropertyList>
+												<Property Name="TrimBegin" Type="Real64" Value="46.5"/>
+												<Property Name="TrimEnd" Type="Real64" Value="65.9"/>
+											</PropertyList>
+											<Language>SFX</Language>
+											<AudioFile>S11_Narration.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="351619504"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="S11_Narration" ID="{2DE82B2C-7393-5787-B59A-D12F399D0AAA}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 								<Sound Name="S11_NarratorSteps" ID="{B5843392-3B08-4765-8FF5-4AF3CC36F0E7}" ShortID="953153844">
@@ -352,26 +483,300 @@
 								</Sound>
 							</ChildrenList>
 						</Folder>
-						<ActorMixer Name="ambienceBirds" ID="{7A3C9440-BEFF-4E8F-814C-51D0166CACDA}" ShortID="1029188984">
-							<PropertyList>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
+						<Folder Name="New" ID="{4C021A98-607A-4492-A7E1-378E2A92EC90}" ShortID="128013609">
 							<ChildrenList>
-								<Sound Name="vr_s11_q2_ambienceBirds" ID="{BD7B5A64-7799-4F4E-BEBF-2AE3FEB2388D}" ShortID="403056630">
+								<ActorMixer Name="ambienceBirds" ID="{7A3C9440-BEFF-4E8F-814C-51D0166CACDA}" ShortID="1029188984">
 									<PropertyList>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>7</Value>
-											</ValueList>
-										</Property>
+										<Property Name="3DSpatialization" Type="int16" Value="2"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1" ID="{F79A1AF8-7788-4A7D-A564-61C79317C517}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_q2_ambienceBirds" ID="{BD7B5A64-7799-4F4E-BEBF-2AE3FEB2388D}" ShortID="403056630">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>7</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_q2_ambienceBirds" ID="{2C238A3E-DC1F-4CED-AFE6-E9BFE010DB55}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_q2_ambienceBirds.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="312976744"/>
+													</MediaIDList>
+												</AudioFileSource>
+												<AudioFileSource Name="vr_s11_q2_ambienceBirds_LongPause" ID="{F9E7D15A-4A64-4B49-AAD3-5A049C40B9EA}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_q2_ambienceBirds_LongPause.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="934059973"/>
+													</MediaIDList>
+												</AudioFileSource>
+												<AudioFileSource Name="vr_s11_insects" ID="{1E61A7C2-DADF-4C49-A02F-DF4562778079}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_insects.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="826233033"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_insects" ID="{1E61A7C2-DADF-4C49-A02F-DF4562778079}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="vr_s11_insects_loop" ID="{2DED2E72-21CB-4580-BFFA-0B65D7565874}" ShortID="637415455">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>7</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_insects_loop" ID="{EE2C97FE-45C6-44DB-B753-AB8B85848173}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_insects_loop.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="157569159"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_insects_loop" ID="{EE2C97FE-45C6-44DB-B753-AB8B85848173}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="RunningField" ID="{08270291-1A31-4D9B-82CD-9C1FA9AAB44C}" ShortID="615365478">
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Run" ID="{63D516E9-1626-4DF2-96CA-DED7EA0BDE8F}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_runningField" ID="{7A65FB28-98B6-4609-8BA9-99674D8190B8}" ShortID="575640051">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>2</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_runningField" ID="{A6F93F04-CE46-442A-B57A-E56BFFA62649}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_runningField.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1037562736"/>
+													</MediaIDList>
+												</AudioFileSource>
+												<AudioFileSource Name="vr_s11_runningField_oneperson" ID="{8F00AFAF-4289-40C1-A669-F406CDB54129}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_runningField_oneperson.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1038349705"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_runningField_oneperson" ID="{8F00AFAF-4289-40C1-A669-F406CDB54129}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="car" ID="{8ADB74B0-C760-4968-AFDE-A9227D0F1704}" ShortID="196976758">
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Far" ID="{E976E8A2-F37E-4249-9AC2-1C8E44DF2929}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_car" ID="{0A5458A3-7B37-4B59-88AF-64994633FBA2}" ShortID="185196300">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>6</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_car" ID="{602603C0-04C6-4577-B112-3BDBC6E219E0}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_car.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="251915374"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_car" ID="{602603C0-04C6-4577-B112-3BDBC6E219E0}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="dog" ID="{1E860248-47FA-4499-9BFE-7EC8570F7F8B}" ShortID="674973196">
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Far" ID="{E976E8A2-F37E-4249-9AC2-1C8E44DF2929}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_dogs" ID="{B2E3A5D9-D3EC-4F82-8BCF-7959ABD4AEDF}" ShortID="962332745">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-3.5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_dogs" ID="{DCA38FF4-EF49-4BD4-83C2-9FE37D089682}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_dogs.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="890940054"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_dogs" ID="{DCA38FF4-EF49-4BD4-83C2-9FE37D089682}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="stonebridge" ID="{EB71131C-1C3A-4774-9B33-4F99E5BF1A09}" ShortID="614523385">
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Bridge" ID="{E0AFE57F-A4CD-4F3E-83BD-25281A093CA8}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_q4_stonebridge" ID="{627FA7A8-7918-4554-9455-571CC15775D1}" ShortID="520312338">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_q4_stonebridge" ID="{2658A73C-A65A-4F8D-ADFD-D7DD952B09C3}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_q4_stonebridge.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="932362763"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_q4_stonebridge" ID="{2658A73C-A65A-4F8D-ADFD-D7DD952B09C3}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="ambienceBreeze" ID="{64BDC550-79F0-4EE3-BA1F-A1480140C559}" ShortID="265425003">
+									<PropertyList>
+										<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
@@ -382,32 +787,82 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="vr_s11_q2_ambienceBirds" ID="{2C238A3E-DC1F-4CED-AFE6-E9BFE010DB55}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_q2_ambienceBirds.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="312976744"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="vr_s11_breeze" ID="{E89895EF-7C26-4181-B806-7128FE9FC5B9}" ShortID="730208871">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_breeze" ID="{FF616F1C-FBB3-41B8-8453-264D938A57E8}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_breeze.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="316217139"/>
+													</MediaIDList>
+												</AudioFileSource>
+												<AudioFileSource Name="vr_s11_breeze_LongPause" ID="{AAA3B472-101F-4251-8658-7E0D489279D0}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_breeze_LongPause.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="423084851"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_breeze_LongPause" ID="{AAA3B472-101F-4251-8658-7E0D489279D0}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="vr_s11_breeze_loop" ID="{DE90E359-93B6-4C2E-B651-F5C2B26DC4EB}" ShortID="490671566">
+											<PropertyList>
+												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>1</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_breeze_loop" ID="{DE2B5240-AA20-4EA0-80C3-B847827B54CF}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_breeze_loop.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="809392339"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_breeze_loop" ID="{DE2B5240-AA20-4EA0-80C3-B847827B54CF}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_q2_ambienceBirds" ID="{2C238A3E-DC1F-4CED-AFE6-E9BFE010DB55}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="RunningField" ID="{08270291-1A31-4D9B-82CD-9C1FA9AAB44C}" ShortID="615365478">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_runningField" ID="{7A65FB28-98B6-4609-8BA9-99674D8190B8}" ShortID="575640051">
+								</ActorMixer>
+								<ActorMixer Name="breath" ID="{FEA3C80D-7A98-44E8-B679-E6DF066549D3}" ShortID="148648909">
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Run" ID="{63D516E9-1626-4DF2-96CA-DED7EA0BDE8F}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 										</Reference>
@@ -416,32 +871,45 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="vr_s11_runningField" ID="{A6F93F04-CE46-442A-B57A-E56BFFA62649}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_runningField.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="1037562736"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="vr_s11_breath" ID="{1FC8B89E-9DB8-4AD4-AEF9-C690D8867A45}" ShortID="397069566">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>14</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_breath" ID="{10756706-1076-49E2-9E46-2139E460E3ED}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_breath.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="843569735"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_breath" ID="{10756706-1076-49E2-9E46-2139E460E3ED}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_runningField" ID="{A6F93F04-CE46-442A-B57A-E56BFFA62649}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="car" ID="{8ADB74B0-C760-4968-AFDE-A9227D0F1704}" ShortID="196976758">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_car" ID="{0A5458A3-7B37-4B59-88AF-64994633FBA2}" ShortID="185196300">
+								</ActorMixer>
+								<ActorMixer Name="duck" ID="{7966F392-AA18-4712-BA39-C99F33F1D57A}" ShortID="863295425">
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Bridge" ID="{E0AFE57F-A4CD-4F3E-83BD-25281A093CA8}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 										</Reference>
@@ -450,32 +918,46 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="vr_s11_car" ID="{602603C0-04C6-4577-B112-3BDBC6E219E0}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_car.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="251915374"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="vr_s11_duck" ID="{870E7E39-0CB2-4FD4-9DEB-FEBA81D6EA21}" ShortID="1021200252">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>5</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_duck" ID="{8A744335-A215-4AB3-AEFA-9D0298C0B50B}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_duck.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="937258345"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_duck" ID="{8A744335-A215-4AB3-AEFA-9D0298C0B50B}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_car" ID="{602603C0-04C6-4577-B112-3BDBC6E219E0}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="dog" ID="{1E860248-47FA-4499-9BFE-7EC8570F7F8B}" ShortID="674973196">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_dogs" ID="{B2E3A5D9-D3EC-4F82-8BCF-7959ABD4AEDF}" ShortID="962332745">
+								</ActorMixer>
+								<ActorMixer Name="narratorsteps" ID="{C5D2B595-F044-4B2D-80D8-F25A6F88000A}" ShortID="422034804">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="2"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1" ID="{F79A1AF8-7788-4A7D-A564-61C79317C517}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 										</Reference>
@@ -484,32 +966,38 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="vr_s11_dogs" ID="{DCA38FF4-EF49-4BD4-83C2-9FE37D089682}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_dogs.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="890940054"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="vr_s11_q1_narratorsteps" ID="{FB0CCE42-41C6-4ADA-8C33-A6FA0B94A9B3}" ShortID="657435808">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_q1_narratorsteps" ID="{22FCC3C1-FDC0-4365-A097-AF084F1D76EA}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_q1_narratorsteps.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="659376665"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_q1_narratorsteps" ID="{22FCC3C1-FDC0-4365-A097-AF084F1D76EA}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_dogs" ID="{DCA38FF4-EF49-4BD4-83C2-9FE37D089682}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="stonebridge" ID="{EB71131C-1C3A-4774-9B33-4F99E5BF1A09}" ShortID="614523385">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_q4_stonebridge" ID="{627FA7A8-7918-4554-9455-571CC15775D1}" ShortID="520312338">
+								</ActorMixer>
+								<ActorMixer Name="river" ID="{BC573C1A-96B8-470D-9B04-8D4B6D3F132C}" ShortID="949571750">
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
 									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_River" ID="{6EF6B0B0-230A-4C79-9EE3-0F00E739943D}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 										</Reference>
@@ -518,27 +1006,275 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="vr_s11_q4_stonebridge" ID="{2658A73C-A65A-4F8D-ADFD-D7DD952B09C3}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_q4_stonebridge.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="932362763"/>
-											</MediaIDList>
-										</AudioFileSource>
+										<Sound Name="vr_s11_river" ID="{D4969FCC-4436-4211-B46C-96362ABA6AE7}" ShortID="667350876">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>15</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_river" ID="{B11979DE-B47B-409E-8F1E-A9C42F3D36D7}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="35.5"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_river.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1007513905"/>
+													</MediaIDList>
+												</AudioFileSource>
+												<AudioFileSource Name="vr_s11_river_clean" ID="{55ADD700-F29A-4696-B7DB-70D59CC469D5}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="35.5"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_river_clean.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="295172891"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_river_clean" ID="{55ADD700-F29A-4696-B7DB-70D59CC469D5}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_q4_stonebridge" ID="{2658A73C-A65A-4F8D-ADFD-D7DD952B09C3}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
+								</ActorMixer>
+								<ActorMixer Name="guidingsound" ID="{0E3F3CDD-CF21-4D42-8562-C5E469880B33}" ShortID="29311935">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="2"/>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1" ID="{F79A1AF8-7788-4A7D-A564-61C79317C517}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_guidingsound" ID="{AD2D85E7-555E-4AC3-86D4-6FD8B642914A}" ShortID="382972804">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_guidingsound" ID="{5F848B56-64D8-435D-80B4-A778D500E649}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_guidingsound.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="707923306"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_guidingsound" ID="{5F848B56-64D8-435D-80B4-A778D500E649}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="birds" ID="{9D598E70-D2BE-4D55-AD07-4AC9F3B392E3}" ShortID="124977376">
+									<Comment>Birdsong from the trees on the left, the guide toward the tree shadows. The insects stay in ambienceBirds.</Comment>
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Birds" ID="{F2E7A021-E5BD-47EA-8D79-37C45765B22E}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_birds" ID="{B0A38D8C-887F-4F38-B8BD-C7949729292D}" ShortID="1049466232">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>10</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_birds" ID="{DE51300B-B11B-4AB9-B8AF-B1A2EB8A11FA}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_birds.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="1052696233"/>
+													</MediaIDList>
+												</AudioFileSource>
+												<AudioFileSource Name="vr_s11_birds_trees" ID="{D33F50B0-205D-4A7B-AEE6-6D75EC96CCA6}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_birds_trees.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="397472487"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_birds_trees" ID="{D33F50B0-205D-4A7B-AEE6-6D75EC96CCA6}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="vr_s11_bird_centre" ID="{182F23FB-D79D-47D8-8315-549949EF9AC5}" ShortID="718130584">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>10</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_bird_centre" ID="{83F8A1F4-38EF-4E55-8C21-B5C5703D702E}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_bird_centre.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="719272078"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_bird_centre" ID="{83F8A1F4-38EF-4E55-8C21-B5C5703D702E}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="narratorgrass" ID="{24DBF0FA-B6A9-453F-9C2C-25D45DD77EF0}" ShortID="806052019">
+									<Comment>Flowers brushing past the narrator as she walks. Cut to her route on the Audio Timeline.</Comment>
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Bridge" ID="{E0AFE57F-A4CD-4F3E-83BD-25281A093CA8}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_narrator_grass" ID="{7EBC7E73-9696-48F8-A615-448374700C8F}" ShortID="23804402">
+											<PropertyList>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-10</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_narrator_grass" ID="{2855589A-79D5-479E-901F-AB88D72AB659}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_narrator_grass.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="286541672"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_narrator_grass" ID="{2855589A-79D5-479E-901F-AB88D72AB659}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
+								<ActorMixer Name="narratorrocks" ID="{C12418A1-33A7-476D-8B9C-699610ADE395}" ShortID="302629218">
+									<Comment>Her steps on the rocky bank (Freesound 118045, G.Lamont, CC0). Cut to her route on the Audio Timeline.</Comment>
+									<PropertyList>
+										<Property Name="OverridePositioning" Type="bool" Value="True"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="Scene1_1_Bridge" ID="{E0AFE57F-A4CD-4F3E-83BD-25281A093CA8}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="vr_s11_narrator_rocks" ID="{4FECCE70-A36D-4227-8618-6A84B219A460}" ShortID="901386252">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="vr_s11_narrator_rocks" ID="{1F48DB9F-FDC4-4AEC-9B67-F79E585FFCE0}">
+													<Language>SFX</Language>
+													<AudioFile>vr_s11_narrator_rocks.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="331679384"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="vr_s11_narrator_rocks" ID="{1F48DB9F-FDC4-4AEC-9B67-F79E585FFCE0}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</ActorMixer>
 							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="ambienceBreeze" ID="{64BDC550-79F0-4EE3-BA1F-A1480140C559}" ShortID="265425003">
+						</Folder>
+						<ActorMixer Name="traffic" ID="{7DECA9D3-D467-49CF-BECD-E64A1614F827}" ShortID="441579641">
+							<Comment>Distant road beyond the front wall. Always there, clearer as the visitor walks toward that wall.</Comment>
 							<PropertyList>
-								<Property Name="ListenerRelativeRouting" Type="bool" Value="False"/>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
 								<Property Name="OverridePositioning" Type="bool" Value="True"/>
 							</PropertyList>
 							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Scene1_1_Far" ID="{E976E8A2-F37E-4249-9AC2-1C8E44DF2929}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+								</Reference>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 								</Reference>
@@ -547,11 +1283,11 @@
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<Sound Name="vr_s11_breeze" ID="{E89895EF-7C26-4181-B806-7128FE9FC5B9}" ShortID="730208871">
+								<Sound Name="vr_s11_traffic" ID="{DC5762E1-7367-4E50-9C48-2BEF604F6A64}" ShortID="453100238">
 									<PropertyList>
 										<Property Name="Volume" Type="Real64">
 											<ValueList>
-												<Value>1</Value>
+												<Value>20</Value>
 											</ValueList>
 										</Property>
 									</PropertyList>
@@ -564,200 +1300,16 @@
 										</Reference>
 									</ReferenceList>
 									<ChildrenList>
-										<AudioFileSource Name="vr_s11_breeze" ID="{FF616F1C-FBB3-41B8-8453-264D938A57E8}">
+										<AudioFileSource Name="vr_s11_traffic" ID="{F7CF5EDB-9FB6-4ED2-8D46-ABF9779FFE18}">
 											<Language>SFX</Language>
-											<AudioFile>vr_s11_breeze.wav</AudioFile>
+											<AudioFile>vr_s11_traffic.wav</AudioFile>
 											<MediaIDList>
-												<MediaID ID="316217139"/>
+												<MediaID ID="1029497426"/>
 											</MediaIDList>
 										</AudioFileSource>
 									</ChildrenList>
 									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_breeze" ID="{FF616F1C-FBB3-41B8-8453-264D938A57E8}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="breath" ID="{FEA3C80D-7A98-44E8-B679-E6DF066549D3}" ShortID="148648909">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_breath" ID="{1FC8B89E-9DB8-4AD4-AEF9-C690D8867A45}" ShortID="397069566">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="vr_s11_breath" ID="{10756706-1076-49E2-9E46-2139E460E3ED}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_breath.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="843569735"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_breath" ID="{10756706-1076-49E2-9E46-2139E460E3ED}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="duck" ID="{7966F392-AA18-4712-BA39-C99F33F1D57A}" ShortID="863295425">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_duck" ID="{870E7E39-0CB2-4FD4-9DEB-FEBA81D6EA21}" ShortID="1021200252">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="vr_s11_duck" ID="{8A744335-A215-4AB3-AEFA-9D0298C0B50B}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_duck.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="937258345"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_duck" ID="{8A744335-A215-4AB3-AEFA-9D0298C0B50B}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="narratorsteps" ID="{C5D2B595-F044-4B2D-80D8-F25A6F88000A}" ShortID="422034804">
-							<PropertyList>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_q1_narratorsteps" ID="{FB0CCE42-41C6-4ADA-8C33-A6FA0B94A9B3}" ShortID="657435808">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="vr_s11_q1_narratorsteps" ID="{22FCC3C1-FDC0-4365-A097-AF084F1D76EA}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_q1_narratorsteps.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="659376665"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_q1_narratorsteps" ID="{22FCC3C1-FDC0-4365-A097-AF084F1D76EA}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="river" ID="{BC573C1A-96B8-470D-9B04-8D4B6D3F132C}" ShortID="949571750">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_river" ID="{D4969FCC-4436-4211-B46C-96362ABA6AE7}" ShortID="667350876">
-									<PropertyList>
-										<Property Name="OverrideEffect" Type="bool" Value="True"/>
-										<Property Name="Volume" Type="Real64">
-											<ValueList>
-												<Value>8</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="vr_s11_river" ID="{B11979DE-B47B-409E-8F1E-A9C42F3D36D7}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_river.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="1007513905"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_river" ID="{B11979DE-B47B-409E-8F1E-A9C42F3D36D7}" Platform="Linked"/>
-									</ActiveSourceList>
-								</Sound>
-							</ChildrenList>
-						</ActorMixer>
-						<ActorMixer Name="guidingsound" ID="{0E3F3CDD-CF21-4D42-8562-C5E469880B33}" ShortID="29311935">
-							<PropertyList>
-								<Property Name="OverrideEffect" Type="bool" Value="True"/>
-							</PropertyList>
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<Sound Name="vr_s11_guidingsound" ID="{AD2D85E7-555E-4AC3-86D4-6FD8B642914A}" ShortID="382972804">
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<AudioFileSource Name="vr_s11_guidingsound" ID="{5F848B56-64D8-435D-80B4-A778D500E649}">
-											<Language>SFX</Language>
-											<AudioFile>vr_s11_guidingsound.wav</AudioFile>
-											<MediaIDList>
-												<MediaID ID="707923306"/>
-											</MediaIDList>
-										</AudioFileSource>
-									</ChildrenList>
-									<ActiveSourceList>
-										<ActiveSource Name="vr_s11_guidingsound" ID="{5F848B56-64D8-435D-80B4-A778D500E649}" Platform="Linked"/>
+										<ActiveSource Name="vr_s11_traffic" ID="{F7CF5EDB-9FB6-4ED2-8D46-ABF9779FFE18}" Platform="Linked"/>
 									</ActiveSourceList>
 								</Sound>
 							</ChildrenList>
@@ -767,7 +1319,7 @@
 						<ObjectList Name="Effects">
 							<Reference>
 								<Local>
-									<EffectSlot Name="" ID="{3D40BED8-F251-4D08-86B2-3B7C17D501AF}" ShortID="529080215">
+									<EffectSlot Name="" ID="{0213CC91-43E9-48BD-831B-13562B4C15AF}" ShortID="323729401">
 										<ReferenceList>
 											<Reference Name="Effect" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
 												<ObjectRef Name="Steam_HRTF" ID="{876E804C-3C6A-4599-9975-E1176A8C1BBE}" WorkUnitID="{D09A4589-8A95-4EB4-82BB-56AA7D3C7C16}"/>

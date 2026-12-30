@@ -22,9 +22,9 @@ public class EndRoomFadeIn : MonoBehaviour
 
     IEnumerator FadeIn()
     {
-        var passthrough = XRPlatformServices.Instance.PassthroughService;
-        bool crossfade = passthrough.IsActive;
-        float startOpacity = passthrough.Opacity;
+        var passthrough = XRPlatformServices.Instance != null ? XRPlatformServices.Instance.PassthroughService : null;
+        bool crossfade = passthrough != null && passthrough.IsActive;
+        float startOpacity = crossfade ? passthrough.Opacity : 0f;
         if (crossfade) passthrough.OnTop = true;
 
         for (float t = 0f; ; t += Time.deltaTime)

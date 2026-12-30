@@ -13,6 +13,15 @@ public class SceneTrigger : MonoBehaviour
 
     public event Action Entered;
 
+    // Skipping while standing on a replayable trigger should not start it again immediately.
+    public void WaitForExitIfInside(Collider player)
+    {
+        var zone = GetComponent<Collider>();
+        if (Physics.ComputePenetration(zone, transform.position, transform.rotation,
+                player, player.transform.position, player.transform.rotation, out _, out _))
+            _fired = true;
+    }
+
     bool  _inside;
     bool  _fired;
     float _stayed;
@@ -31,7 +40,9 @@ public class SceneTrigger : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag(_playerTag)) _inside = false;
+        if (!other.CompareTag(_playerTag)) return;
+        _inside = false;
+        _fired = false;
     }
 
     void Update()

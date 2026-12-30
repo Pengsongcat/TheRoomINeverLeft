@@ -46,21 +46,31 @@ public sealed class GuideSoundFader : MonoBehaviour
         {
             if (!_usesWwise) { _source.volume = value; return; }
             _wwiseVolume = value;
+            // A chapter jump can disable the AkGameObj before this guide finishes cleaning up.
+            if (!AkUnitySoundEngine.IsGameObjectRegistered(gameObject)) return;
             foreach (var listener in AkAudioListener.DefaultListeners.ListenerList)
                 AkUnitySoundEngine.SetGameObjectOutputBusVolume(gameObject, listener.gameObject, value);
         }
     }
 
+#if UNITY_EDITOR
+    public bool SkipGuideInRehearsal { get; set; }
+    public AK.Wwise.Event GuideEvent => _wwiseEvent;
+#endif
+
     void Play()
     {
         if (!_usesWwise) { _source.Play(); return; }
+#if UNITY_EDITOR
+        if (SkipGuideInRehearsal) return;
+#endif
         _wwisePlayingId = _wwiseEvent.Post(gameObject, (uint)AkCallbackType.AK_EndOfEvent, OnWwiseEventEnd);
     }
 
     void Stop()
     {
         if (!_usesWwise) { _source.Stop(); return; }
-        if (IsPlaying) _wwiseEvent.Stop(gameObject);
+        if (IsPlaying) AkUnitySoundEngine.StopPlayingID(_wwisePlayingId);
         _wwisePlayingId = AkUnitySoundEngine.AK_INVALID_PLAYING_ID;
     }
 

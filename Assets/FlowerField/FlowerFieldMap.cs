@@ -1,0 +1,196 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using System.Collections.Generic;
+using UnityEngine.InputSystem;
+using UnityEngine.Timeline;
+#endif
+using UnityEngine;
+
+namespace TRINL.Lighting
+{
+    /// Debug view for testing: the floor from above in the top right corner, with the light and shadows just as they
+    /// would be projected on it. M shows or hides it, G switches to a plan of what the ground is, also in the dark.
+    /// It is never part of a release build.
+    public sealed class FlowerFieldMap : MonoBehaviour
+    {
+        public FlowerField field;
+        public FlowerFieldVisitor visitor;
+        public bool show = true;
+        [Tooltip("Side of the physical room (metres).")]
+        public float room = 5;
+        [Tooltip("Part of the screen height the map takes.")]
+        [Range(.2f, .8f)] public float size = .62f;
+        [Tooltip("How solid the background and the ground plan are. The projected floor, dots and text stay solid.")]
+        [Range(0, 1)] public float opacity = .5f;
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        const float Half = 2.95f; // metres from the middle to the edge of the map
+        const int Cells = 60;
+        readonly Color32[] colours = new Color32[Cells * Cells];
+        Texture2D ground, dot, arrow;
+        RenderTexture floor;
+        Material copy;
+        Camera top;
+        bool plan;
+        GUIStyle small, title;
+        readonly List<Transform> sounds = new();
+        readonly List<Rect> taken = new(); // labels already drawn
+        Rect map;
+
+        void OnEnable()
+        {
+            floor = new RenderTexture(1024, 1024, 16, RenderTextureFormat.ARGBHalf, RenderTextureReadWrite.Linear) { hideFlags = HideFlags.DontSave };
+            copy = new Material(Shader.Find("Hidden/BlitCopy")) { hideFlags = HideFlags.DontSave };
+            top = new GameObject("Floor From Above") { hideFlags = HideFlags.DontSave }.AddComponent<Camera>();
+            top.transform.SetPositionAndRotation(new Vector3(0, 5, 0), Quaternion.Euler(90, 0, 0)); // front is up
+            top.orthographic = true;
+            top.orthographicSize = room * .5f;
+            top.aspect = 1;
+            top.nearClipPlane = .1f;
+            top.farClipPlane = 10;
+            top.clearFlags = CameraClearFlags.SolidColor;
+            top.backgroundColor = Color.black;
+            top.allowHDR = false;
+            top.depth = -10;
+            top.targetTexture = floor;
+            ground = new Texture2D(Cells, Cells, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, hideFlags = HideFlags.DontSave };
+            dot = new Texture2D(32, 32, TextureFormat.RGBA32, false) { hideFlags = HideFlags.DontSave };
+            for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
+                dot.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(15.5f - new Vector2(x - 15.5f, y - 15.5f).magnitude)));
+            dot.Apply();
+            arrow = new Texture2D(64, 64, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) // points up, with smooth edges
+                arrow.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(Mathf.Min((60 - y) * .5f - Mathf.Abs(x - 31.5f), y - 2) + .5f)));
+            arrow.Apply();
+            sounds.Clear(); // only what the timeline really plays
+            if (visitor && visitor.sound && visitor.sound.playableAsset is TimelineAsset timeline)
+                foreach (var track in timeline.GetOutputTracks())
+                    if (!track.muted && track is AkTimelineEventTrack && visitor.sound.GetGenericBinding(track) is GameObject g && g && !sounds.Contains(g.transform)) sounds.Add(g.transform);
+        }
+
+        void OnDisable() { if (top) Destroy(top.gameObject); floor.Release(); Destroy(floor); Destroy(copy); Destroy(ground); Destroy(dot); Destroy(arrow); }
+
+        void Update()
+        {
+            if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame) show = !show;
+            if (Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame) plan = !plan;
+            top.enabled = show && !plan;
+        }
+
+        void OnGUI()
+        {
+            if (!show || !field || !visitor || Event.current.type != EventType.Repaint) return;
+            float side = Screen.height * size, line = side * .055f, gap = side * .04f;
+            map = new Rect(Screen.width - side - gap, gap + line, side, side);
+            small ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Overflow };
+            title ??= new GUIStyle(small);
+            small.fontSize = Mathf.Max(9, (int)(side * .032f));
+            title.fontSize = Mathf.Max(10, (int)(side * .037f));
+
+            Fill(new Rect(map.x - 4, map.y - line - 4, side + 8, side + line * 3 + 8), new Color(0, 0, 0, opacity * .5f));
+            float wall = room * .5f;
+            if (plan) Ground();
+            else Graphics.DrawTexture(new Rect(At(new Vector2(-wall, wall)), Vector2.one * (side * wall / Half)), floor, copy); // GUI.DrawTexture would make it brighter than it is
+            Line(new(-wall, -wall), new(-wall, wall), Grey(.6f), 2); Line(new(-wall, wall), new(wall, wall), Grey(.6f), 2);
+            Line(new(wall, wall), new(wall, -wall), Grey(.6f), 2); Line(new(wall, -wall), new(-wall, -wall), Grey(.6f), 2);
+            Text(new Vector2(map.center.x, map.y - line * .5f), "FRONT", title, Color.white);
+
+            if (plan) for (int i = 0; i < FlowerField.MostTrees; i++)
+                if (field.TreeAt(i) is { } tree && Inside(tree)) Dot(At(tree), side * .045f, Grey(.08f));
+            taken.Clear();
+            foreach (var s in sounds) if (s) Sound(s);
+            You();
+
+            Vector3 p = visitor.transform.position;
+            float yaw = Mathf.DeltaAngle(0, visitor.eyes.eulerAngles.y);
+            double t = visitor.sound ? visitor.sound.time : 0;
+            Text(new Vector2(map.center.x, map.yMax + line * .6f), $"You: {Side(p.x, "right", "left")}, {Side(p.z, "front", "back")} of centre   facing {yaw:0}°   {(int)t / 60}:{(int)t % 60:00}", title, Color.white);
+            Text(new Vector2(map.center.x, map.yMax + line * 1.6f), $"Nearest wall {wall - Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.z)):0.0} m   M: hide   G: {(plan ? "projected floor" : "ground plan")}", title, new Color(1, 1, 1, .6f));
+        }
+
+        static string Side(float v, string plus, string minus) => $"{Mathf.Abs(v):0.0} m {(v >= 0 ? plus : minus)}";
+
+        // Flowers, rocks or bare ground, brighter where the flashlight points
+        void Ground()
+        {
+            Vector3 lamp = field.flashlight.position, dir = field.flashlight.forward;
+            float cos = Mathf.Cos(field.beamHalfAngle * Mathf.Deg2Rad);
+            for (int z = 0; z < Cells; z++) for (int x = 0; x < Cells; x++)
+            {
+                var at = new Vector3(((x + .5f) / Cells * 2 - 1) * Half, 0, ((z + .5f) / Cells * 2 - 1) * Half);
+                var c = field.GroundAt(at.x, at.z) switch
+                {
+                    FlowerField.Ground.Rocks => Grey(.58f),
+                    FlowerField.Ground.Flowers => Grey(.34f),
+                    _ => Grey(.14f)
+                };
+                var to = at - lamp;
+                if (to.magnitude < field.reach && Vector3.Dot(to.normalized, dir) > cos) c = Color.Lerp(c, Color.white, .3f);
+                colours[z * Cells + x] = Screened(c);
+            }
+            ground.SetPixels32(colours);
+            ground.Apply(false);
+            GUI.color = new Color(1, 1, 1, opacity);
+            GUI.DrawTexture(map, ground);
+        }
+
+        void You()
+        {
+            var p = visitor.transform.position;
+            var at = At(new Vector2(p.x, p.z));
+            float r = map.width * .036f;
+            var look = visitor.eyes.forward;
+            var to = new Vector2(look.x, -look.z).normalized;
+            Dot(at, r * 1.15f, Color.black); Dot(at, r, Color.white);
+            var before = GUI.matrix; // a small triangle just ahead of the dot, on the side the visitor looks to
+            GUIUtility.RotateAroundPivot(Mathf.Atan2(to.x, -to.y) * Mathf.Rad2Deg, at);
+            GUI.color = Color.white;
+            GUI.DrawTexture(new Rect(at.x - r * .36f, at.y - r * 1.28f, r * .72f, r * .66f), arrow);
+            GUI.matrix = before;
+            Text(at + new Vector2(0, r * .95f), "you", small, Color.white);
+        }
+
+        // Sounds off the map sit on its border, on the side they come from
+        void Sound(Transform s)
+        {
+            if (s.position == Vector3.zero || s.name == "Narrator Footsteps") return; // plays all around, without a direction; her feet are where she is
+            var p = new Vector2(s.position.x, s.position.z);
+            float most = Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.y)), edge = Half * .95f;
+            bool far = most > edge;
+            var at = At(far ? p * (edge / most) : p);
+            var name = s.name.Replace("Wwise - ", "").Replace(" Audio", "").Replace("Running Grass and Breath", "Runner").Replace("Footsteps", "Bridge steps");
+            if (far) name += $" {p.magnitude:0} m";
+            Dot(at, map.width * .022f, Grey(.68f));
+            if (far && !plan) return; // keeps the projected floor free
+            float half = small.CalcSize(new GUIContent(name)).x * .5f + 3;
+            float high = small.fontSize * 1.15f, way = at.y > map.yMax - 30 ? -1 : 1;
+            var label = new Rect(Mathf.Clamp(at.x, map.x + half, map.xMax - half) - half, at.y + map.width * .032f * way - high * .5f, half * 2, high);
+            for (int tries = 0; tries < 8 && taken.Exists(t => t.Overlaps(label)); tries++) label.y += high * way;
+            taken.Add(label);
+            Text(label.center, name, small, Grey(.78f));
+        }
+
+        bool Inside(Vector2 p) => Mathf.Abs(p.x) < Half && Mathf.Abs(p.y) < Half;
+        Vector2 At(Vector2 p) => new(map.center.x + p.x / Half * map.width * .5f, map.center.y - p.y / Half * map.height * .5f);
+        void Line(Vector2 a, Vector2 b, Color c, float w) => LineOnScreen(At(a), At(b), c, w);
+        void Dot(Vector2 at, float d, Color c) { GUI.color = Screened(c); GUI.DrawTexture(new Rect(at.x - d * .5f, at.y - d * .5f, d, d), dot); }
+        static Color Grey(float v) => new(v, v, v);
+        static Color Screened(Color c) => QualitySettings.activeColorSpace == ColorSpace.Linear ? c.linear : c;
+        static void Fill(Rect r, Color c) { GUI.color = Screened(c); GUI.DrawTexture(r, Texture2D.whiteTexture); }
+
+        static void LineOnScreen(Vector2 a, Vector2 b, Color c, float w)
+        {
+            var before = GUI.matrix;
+            GUIUtility.RotateAroundPivot(Mathf.Atan2(b.y - a.y, b.x - a.x) * Mathf.Rad2Deg, a);
+            Fill(new Rect(a.x, a.y - w * .5f, (b - a).magnitude, w), c);
+            GUI.matrix = before;
+        }
+
+        static void Text(Vector2 at, string text, GUIStyle style, Color c)
+        {
+            var r = new Rect(at.x - 200, at.y - 15, 400, 30);
+            GUI.color = new Color(0, 0, 0, .8f); GUI.Label(new Rect(r.x + 1, r.y + 1, r.width, r.height), text, style);
+            GUI.color = c; GUI.Label(r, text, style);
+        }
+#endif
+    }
+}

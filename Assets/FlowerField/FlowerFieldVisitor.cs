@@ -14,12 +14,16 @@ namespace TRINL.Lighting
         [Tooltip("Size of the real walking area in metres.")]
         public float room = 5;
         public float eyeHeight = 1.62f, handHeight = 1.05f, walkSpeed = .9f;
+        [Tooltip("How far to the right of and in front of the body the hand holds the flashlight (metres).")]
+        public float handRight = .22f, handForward = .30f;
         [Tooltip("Degrees below level at the start.")]
         public float eyesDown = 27, flashlightDown = 19;
 
         float yaw, pitch, handYaw, handPitch, step, moving, frame;
         bool help = true, above;
         Vector3 startAt;
+        /// Set while the mouse is on a panel, so a click there does not start looking around.
+        [System.NonSerialized] public bool mouseTaken;
 
         void Start()
         {
@@ -33,8 +37,26 @@ namespace TRINL.Lighting
             if (!sound) return;
             sound.Stop();
             AkUnitySoundEngine.StopAll();
+            BackToStart();
             sound.time = 0;
             sound.Play();
+        }
+
+        // A Move Track starts its object from wherever it is, so on a replay the runner would set off from where the
+        // last run ended. The first call notes where everything the Timeline moves stands; later calls put it back.
+        System.Collections.Generic.Dictionary<Transform, Vector3> starts;
+
+        void BackToStart()
+        {
+            if (starts != null)
+            {
+                foreach (var s in starts) if (s.Key) s.Key.localPosition = s.Value;
+                return;
+            }
+            starts = new System.Collections.Generic.Dictionary<Transform, Vector3>();
+            if (!sound.playableAsset) return;
+            foreach (var o in sound.playableAsset.outputs)
+                if (o.sourceObject && sound.GetGenericBinding(o.sourceObject) is Transform t) starts[t] = t.localPosition;
         }
 
         void Update()
@@ -57,7 +79,7 @@ namespace TRINL.Lighting
             }
             if (m != null)
             {
-                if (m.leftButton.wasPressedThisFrame) Cursor.lockState = CursorLockMode.Locked;
+                if (m.leftButton.wasPressedThisFrame && !mouseTaken) Cursor.lockState = CursorLockMode.Locked;
                 if (Cursor.lockState == CursorLockMode.Locked || m.rightButton.isPressed)
                 {
                     var d = m.delta.ReadValue();
@@ -84,7 +106,7 @@ namespace TRINL.Lighting
             handPitch = Mathf.Lerp(handPitch, pitch, follow);
 
             var turn = Quaternion.Euler(0, handYaw, 0);
-            flashlight.position = transform.position + turn * new Vector3(.22f + .014f * sway, handHeight + .014f * bob + .004f * shakeY, .30f);
+            flashlight.position = transform.position + turn * new Vector3(handRight + .014f * sway, handHeight + .014f * bob + .004f * shakeY, handForward);
             flashlight.rotation = Quaternion.Euler(flashlightDown + handPitch + .9f * bob + .7f * shakeY, handYaw - 2 + 1.3f * sway + .8f * shakeX, 0);
             if (above) eyes.SetPositionAndRotation(new Vector3(0, 9, 0), Quaternion.Euler(90, 0, 0));
             else eyes.SetPositionAndRotation(transform.position + Quaternion.Euler(0, yaw, 0) * new Vector3(.008f * sway, eyeHeight + .012f * bob, 0), Quaternion.Euler(eyesDown + pitch, yaw, 0));
@@ -99,7 +121,7 @@ namespace TRINL.Lighting
             if (!help) return;
             GUI.color = new Color(1, 1, 1, .55f);
             string time = sound ? $"{(int)sound.time / 60}:{(int)sound.time % 60:00}" : "-";
-            GUI.Label(new Rect(16, 12, 900, 60), $"Click, then move the mouse to look    WASD walk    R start again    T from above    Esc free the mouse    H hide\nSound {time}    {1 / Mathf.Max(frame, .001f):0} frames per second");
+            GUI.Label(new Rect(16, 12, 900, 60), $"Click, then move the mouse to look    WASD walk    R start again    T from above    F flashlight    Esc free the mouse    H hide\nSound {time}    {1 / Mathf.Max(frame, .001f):0} frames per second");
         }
 
         void OnDisable() => Cursor.lockState = CursorLockMode.None;

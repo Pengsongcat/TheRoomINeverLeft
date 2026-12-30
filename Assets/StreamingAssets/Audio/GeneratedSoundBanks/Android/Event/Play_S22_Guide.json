@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{1CD6386D-4B30-4FFC-B6CE-72FB242C9D79}",
     "Language": "SFX",
-    "Hash": "{67078782-DCF1-5B39-31DF-D75AA1DC0901}",
+    "Hash": "{1A7CD094-08D7-FF9F-0946-F573CB34917E}",
     "ObjectPath": "Play_S22_Guide",
     "ShortName": "Play_S22_Guide",
     "Path": "Event/Play_S22_Guide.bnk",
@@ -26,16 +26,6 @@
      }
     ],
     "Plugins": {
-     "Custom": [
-      {
-       "Id": "1042526694",
-       "Name": "Steam Audio Spatializer (HRTF + air)",
-       "ObjectPath": "\\Actor-Mixer Hierarchy\\Scene 2_2\\Scene 2_2\\Guide\\[Effect Slot [0]: (Steam Audio Spatializer)]\\Steam Audio Spatializer (HRTF + air)",
-       "GUID": "{20E6D000-3673-4CBB-B77E-88773EDD3A93}",
-       "LibName": "Steam Audio Spatializer",
-       "LibId": "1987253171"
-      }
-     ],
      "ShareSets": [
       {
        "Id": "942886362",
@@ -53,6 +43,7 @@
       "Name": "Play_S22_Guide",
       "ObjectPath": "\\Events\\Scene 2_2\\Play_S22_Guide",
       "GUID": "{1CD6386D-4B30-4FFC-B6CE-72FB242C9D79}",
+      "MaxAttenuation": "3",
       "DurationType": "Infinite",
       "MediaRefs": [
        {
@@ -60,9 +51,9 @@
        }
       ],
       "PluginRefs": {
-       "Custom": [
+       "ShareSets": [
         {
-         "Id": "1042526694"
+         "Id": "942886362"
         }
        ]
       }
@@ -70,6 +61,6 @@
     ]
    }
   ],
-  "FileHash": "{D7C19DED-9D4A-5E5F-5008-753F80F977BA}"
+  "FileHash": "{2B01E5FE-9529-89C9-FEDD-CEEF085D6C98}"
  }
 }

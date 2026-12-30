@@ -245,13 +245,17 @@
 										<Sound Name="S12_Guide" ID="{08DE6EC1-7392-4E9E-A0C2-01880AE2CB8A}" ShortID="738813735">
 											<PropertyList>
 												<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+												<Property Name="OverridePositioning" Type="bool" Value="True"/>
 												<Property Name="Volume" Type="Real64">
 													<ValueList>
-														<Value>-0.9</Value>
+														<Value>-7.9</Value>
 													</ValueList>
 												</Property>
 											</PropertyList>
 											<ReferenceList>
+												<Reference Name="Attenuation">
+													<ObjectRef Name="Guiding Sound Attenuation" ID="{454B9194-6FF2-4B65-8269-C5D98AF73D7B}" WorkUnitID="{35D54D1D-AF3C-4A24-9C01-5A3036D0538E}"/>
+												</Reference>
 												<Reference Name="Conversion">
 													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
 												</Reference>
@@ -261,6 +265,13 @@
 											</ReferenceList>
 											<ChildrenList>
 												<AudioFileSource Name="fireworks_guide" ID="{FAAE25A4-65F5-4C0D-B56B-503890FE2F15}">
+													<PropertyList>
+														<Property Name="FadeInDuration" Type="Real64" Value="0.45513"/>
+														<Property Name="FadeOutDuration" Type="Real64" Value="1.06194"/>
+														<Property Name="LoopEnd" Type="Real64" Value="27.27605"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimEnd" Type="Real64" Value="27.30728"/>
+													</PropertyList>
 													<Language>SFX</Language>
 													<AudioFile>fireworks_guide.wav</AudioFile>
 													<MediaIDList>
@@ -502,6 +513,7 @@
 								</ActorMixer>
 								<ActorMixer Name="Narration" ID="{8665F1F1-F24B-40EE-BFE4-B1C6C3AFE85B}" ShortID="755762788">
 									<PropertyList>
+										<Property Name="OverrideEffect" Type="bool" Value="True"/>
 										<Property Name="OverrideOutput" Type="bool" Value="True"/>
 										<Property Name="OverridePositioning" Type="bool" Value="True"/>
 									</PropertyList>
@@ -577,7 +589,67 @@
 												<ActiveSource Name="1_2" ID="{85EE19E8-B418-4B52-9F6A-28C8713C1EB5}" Platform="Linked"/>
 											</ActiveSourceList>
 										</Sound>
+										<Sound Name="S12_Narration_3" ID="{410EC59A-E0E3-5A24-A519-9424ECDC80B0}" ShortID="685233054">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-0.9</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="1_2" ID="{A574B4F8-C0B6-5905-9DE2-7F3CD97B0391}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="31.8"/>
+														<Property Name="TrimEnd" Type="Real64" Value="44.9"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>1_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="761269732"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="1_2" ID="{A574B4F8-C0B6-5905-9DE2-7F3CD97B0391}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
+									<ObjectLists>
+										<ObjectList Name="Effects">
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{A5431A53-8A40-44B0-ADFD-526703A1DE16}" ShortID="861228508">
+														<ReferenceList>
+															<Reference Name="Effect" PluginName="Steam Audio Spatializer" CompanyID="315" PluginID="30323" PluginType="3">
+																<ObjectRef Name="Steam_HRTF" ID="{876E804C-3C6A-4599-9975-E1176A8C1BBE}" WorkUnitID="{D09A4589-8A95-4EB4-82BB-56AA7D3C7C16}"/>
+															</Reference>
+														</ReferenceList>
+													</EffectSlot>
+												</Local>
+											</Reference>
+											<Reference>
+												<Local>
+													<EffectSlot Name="" ID="{4D0834C3-5C59-4053-86CF-3BF30814C630}" ShortID="284085379">
+														<ReferenceList>
+															<Reference Name="Effect" PluginName="Wwise Compressor" CompanyID="0" PluginID="108" PluginType="3">
+																<ObjectRef Name="Dialog_Leveler_Soft" ID="{9C1D0FCF-896E-4739-A8E8-B1E908F51CE6}" WorkUnitID="{E8613F7D-BAD3-45CD-A3ED-505576F31277}"/>
+															</Reference>
+														</ReferenceList>
+													</EffectSlot>
+												</Local>
+											</Reference>
+										</ObjectList>
+									</ObjectLists>
 								</ActorMixer>
 								<ActorMixer Name="Table1" ID="{2FEE7555-5E3A-4733-B187-036A33B0E3E4}" ShortID="598409480">
 									<PropertyList>
@@ -1046,12 +1118,12 @@
 									<PropertyList>
 										<Property Name="Lowpass" Type="int16">
 											<ValueList>
-												<Value>4</Value>
+												<Value>8</Value>
 											</ValueList>
 										</Property>
 										<Property Name="Volume" Type="Real64">
 											<ValueList>
-												<Value>-8</Value>
+												<Value>1</Value>
 											</ValueList>
 										</Property>
 									</PropertyList>
@@ -1228,7 +1300,7 @@
 											<PropertyList>
 												<Property Name="Volume" Type="Real64">
 													<ValueList>
-														<Value>-5</Value>
+														<Value>-3</Value>
 													</ValueList>
 												</Property>
 											</PropertyList>
@@ -1257,7 +1329,7 @@
 											<PropertyList>
 												<Property Name="Volume" Type="Real64">
 													<ValueList>
-														<Value>-7</Value>
+														<Value>-8</Value>
 													</ValueList>
 												</Property>
 											</PropertyList>
@@ -1288,7 +1360,7 @@
 									<PropertyList>
 										<Property Name="Volume" Type="Real64">
 											<ValueList>
-												<Value>-5</Value>
+												<Value>-3</Value>
 											</ValueList>
 										</Property>
 									</PropertyList>
@@ -1690,6 +1762,13 @@
 									</ChildrenList>
 								</ActorMixer>
 								<ActorMixer Name="Furniture" ID="{01730D88-8619-41F3-88FA-13B03BE6F8DF}" ShortID="807614206">
+									<PropertyList>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>1</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
@@ -1701,9 +1780,14 @@
 									<ChildrenList>
 										<Sound Name="Chanting_01" ID="{E8FD85F1-FB1E-4F75-9BE9-13A3355FF8AA}" ShortID="79046502">
 											<PropertyList>
+												<Property Name="Lowpass" Type="int16">
+													<ValueList>
+														<Value>9</Value>
+													</ValueList>
+												</Property>
 												<Property Name="Volume" Type="Real64">
 													<ValueList>
-														<Value>-8</Value>
+														<Value>-4</Value>
 													</ValueList>
 												</Property>
 											</PropertyList>
@@ -1790,7 +1874,7 @@
 											<PropertyList>
 												<Property Name="Volume" Type="Real64">
 													<ValueList>
-														<Value>-7</Value>
+														<Value>-5</Value>
 													</ValueList>
 												</Property>
 											</PropertyList>

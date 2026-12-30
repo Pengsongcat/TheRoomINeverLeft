@@ -40,6 +40,30 @@ public class StoryDirector : MonoBehaviour
 
     // The part playing now, or null before Begin and after the last part.
     public StoryPart Current => Running ? _partTimings[_current].part : null;
+    public int PartCount => _partTimings.Count;
+    public StoryPart PartAt(int index) => _partTimings[index].part;
+
+    // A direct jump cancels the old part without firing its completion events.
+    public void JumpToPart(int index)
+    {
+        if (index < 0 || index >= PartCount || PartAt(index) == null) return;
+        if (_advance != null) StopCoroutine(_advance);
+        _advance = null;
+        if (Current != null) Current.gameObject.SetActive(false);
+        if (_current < 0 && _themeMusic != null && _themeMusic.IsValid() && playMusic)
+            _themeMusic.Post(gameObject);
+        Enter(index);
+    }
+
+    // Manual rehearsal jumps bypass the wait for the old music segment to finish.
+    public void RestartChapterThemeForRehearsal()
+    {
+        if (Current is not StoryChapter chapter || !playMusic || _themeMusic == null || !_themeMusic.IsValid()) return;
+        _themeMusic.Stop(gameObject);
+        if (chapter.HasOpeningTheme) _themeMusic.Post(gameObject);
+    }
+
+    public bool playMusic = true;
 
     void Awake()
     {
@@ -94,8 +118,7 @@ public class StoryDirector : MonoBehaviour
     public void Begin()
     {
         if (_current >= 0) return;
-        if (_themeMusic != null && _themeMusic.IsValid()) _themeMusic.Post(gameObject);
-        Enter(0);
+        JumpToPart(0);
     }
 
     // Development shortcut: skips what is playing in the current part (see each part's Skip).
