@@ -589,6 +589,40 @@
 												<ActiveSource Name="1_2" ID="{85EE19E8-B418-4B52-9F6A-28C8713C1EB5}" Platform="Linked"/>
 											</ActiveSourceList>
 										</Sound>
+										<Sound Name="S12_Narration_3" ID="{410EC59A-E0E3-5A24-A519-9424ECDC80B0}" ShortID="685233054">
+											<PropertyList>
+												<Property Name="IsLoopingInfinite" Type="bool" Value="False"/>
+												<Property Name="Volume" Type="Real64">
+													<ValueList>
+														<Value>-0.9</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{1A4E3915-8248-4FE6-9B07-525ED8794D90}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{034C4DF1-7534-4951-9B8B-9297CCE9B731}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="1_2" ID="{A574B4F8-C0B6-5905-9DE2-7F3CD97B0391}">
+													<PropertyList>
+														<Property Name="TrimBegin" Type="Real64" Value="31.8"/>
+														<Property Name="TrimEnd" Type="Real64" Value="44.9"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>1_2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="761269732"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="1_2" ID="{A574B4F8-C0B6-5905-9DE2-7F3CD97B0391}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
 									</ChildrenList>
 									<ObjectLists>
 										<ObjectList Name="Effects">
