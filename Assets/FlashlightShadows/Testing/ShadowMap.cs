@@ -123,6 +123,7 @@ namespace TRINL.Lighting
             Listen();
         }
 
+        [GUITarget(0)] // not on the projector
         void OnGUI()
         {
             if (!show || !shadows || !shadows.visitor || Event.current.type != EventType.Repaint) return;

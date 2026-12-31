@@ -68,6 +68,7 @@ namespace TRINL.Lighting
             Restart();
         }
 
+        [GUITarget(0)] // not on the projector
         void OnGUI()
         {
             if (!help) return;

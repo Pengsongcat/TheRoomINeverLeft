@@ -72,6 +72,7 @@ namespace TRINL.Lighting
             MouseTaken = over || (MouseTaken && Mouse.current.leftButton.isPressed);
         }
 
+        [GUITarget(0)] // not on the projector
         void OnGUI()
         {
             if (!show || !shadows || !hand) return;

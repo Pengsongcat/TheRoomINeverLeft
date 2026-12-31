@@ -248,6 +248,7 @@ public sealed class DesktopStoryPanel : MonoBehaviour
         Text(new Rect(126, y, 190, 24), action, Muted);
     }
 
+    [GUITarget(0)] // not on the projector
     void OnGUI()
     {
         label ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, padding = new RectOffset() };
