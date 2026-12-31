@@ -8,10 +8,10 @@ namespace TRINL.Lighting
     /// Sliders for the flashlight while playing: where the hand holds it, how far it tilts down and how wide it shines.
     /// F shows or hides them. "Keep" writes the values into the scene once Play ends. Never part of a release build.
     [DefaultExecutionOrder(-10)] // before the visitor reads the mouse
-    public sealed class FlowerFieldTorchPanel : MonoBehaviour
+    public sealed class FlashlightPanel : MonoBehaviour
     {
-        public FlowerField field;
-        public FlowerFieldVisitor visitor;
+        public FlashlightShadows shadows;
+        public ShadowVisitor visitor;
         public bool show = true;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -19,8 +19,8 @@ namespace TRINL.Lighting
         struct Torch
         {
             public float height, right, forward, tilt, radius, hot;
-            public static Torch Of(FlowerField f, FlowerFieldVisitor v) => new() { height = v.handHeight, right = v.handRight, forward = v.handForward, tilt = v.flashlightDown, radius = f.beamHalfAngle, hot = f.hotCentre };
-            public void To(FlowerField f, FlowerFieldVisitor v) { v.handHeight = height; v.handRight = right; v.handForward = forward; v.flashlightDown = tilt; f.beamHalfAngle = radius; f.hotCentre = hot; }
+            public static Torch Of(FlashlightShadows f, ShadowVisitor v) => new() { height = v.handHeight, right = v.handRight, forward = v.handForward, tilt = v.flashlightDown, radius = f.beamHalfAngle, hot = f.hotCentre };
+            public void To(FlashlightShadows f, ShadowVisitor v) { v.handHeight = height; v.handRight = right; v.handForward = forward; v.flashlightDown = tilt; f.beamHalfAngle = radius; f.hotCentre = hot; }
         }
 
         const float Wide = 330, High = 254;
@@ -31,7 +31,7 @@ namespace TRINL.Lighting
         float Scale => Mathf.Max(1, Screen.height / 900f);
         Rect Place => new(16, 60, Wide, High);
 
-        void Start() => start = Torch.Of(field, visitor);
+        void Start() => start = Torch.Of(shadows, visitor);
 
         void OnDisable() { if (visitor) visitor.mouseTaken = false; }
 
@@ -51,7 +51,7 @@ namespace TRINL.Lighting
 
         void OnGUI()
         {
-            if (!show || !field || !visitor) return;
+            if (!show || !shadows || !visitor) return;
             var before = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(Scale, Scale, 1));
             text ??= new GUIStyle(GUI.skin.label) { fontSize = 13, wordWrap = false };
@@ -63,7 +63,7 @@ namespace TRINL.Lighting
 
             GUILayout.BeginArea(new Rect(Place.x + 12, Place.y + 8, Wide - 24, High - 16));
             GUILayout.Label("Flashlight   (F: hide)", text);
-            var t = Torch.Of(field, visitor);
+            var t = Torch.Of(shadows, visitor);
             var was = t;
             t.height = Slider("Height", t.height, .3f, 2.5f, $"{t.height:0.00} m");
             t.right = Slider("Left / right", t.right, -1, 1, $"{Mathf.Abs(t.right):0.00} m {(t.right < 0 ? "left" : "right")}");
@@ -71,13 +71,13 @@ namespace TRINL.Lighting
             t.tilt = Slider("Tilt down", t.tilt, 0, 90, $"{t.tilt:0}°");
             t.radius = Slider("Beam radius", t.radius, 5, 45, $"{t.radius:0}°");
             if (t.radius != was.radius) t.hot = start.hot * t.radius / start.radius; // the bright middle grows with the beam
-            if (!t.Equals(was)) { t.To(field, visitor); kept = false; }
+            if (!t.Equals(was)) { t.To(shadows, visitor); kept = false; }
             GUILayout.Space(4);
             GUILayout.Label(Lands(t), faint, GUILayout.Height(32));
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Undo changes")) { start.To(field, visitor); kept = false; Forget(); }
+            if (GUILayout.Button("Undo changes")) { start.To(shadows, visitor); kept = false; Forget(); }
 #if UNITY_EDITOR
-            if (GUILayout.Button(kept ? "Kept" : "Keep")) { Keep(Torch.Of(field, visitor)); kept = true; }
+            if (GUILayout.Button(kept ? "Kept" : "Keep")) { Keep(Torch.Of(shadows, visitor)); kept = true; }
 #endif
             GUILayout.EndHorizontal();
             GUILayout.Label(kept ? "Goes into the scene when you stop Play." : "Without Keep, changes are lost when Play stops.", faint);
@@ -110,7 +110,7 @@ namespace TRINL.Lighting
         }
 
 #if UNITY_EDITOR
-        const string Key = "TRINL.FlowerField.Torch";
+        const string Key = "TRINL.FlashlightPanel";
 
         void Keep(Torch t) => UnityEditor.SessionState.SetString(Key, gameObject.scene.path + "|" + JsonUtility.ToJson(t));
         static void Forget() => UnityEditor.SessionState.EraseString(Key);
@@ -130,13 +130,13 @@ namespace TRINL.Lighting
             Forget();
             int cut = saved.IndexOf('|');
             if (cut < 0) return;
-            var panel = FindFirstObjectByType<FlowerFieldTorchPanel>(FindObjectsInactive.Include);
+            var panel = FindFirstObjectByType<FlashlightPanel>(FindObjectsInactive.Include);
             if (!panel || panel.gameObject.scene.path != saved[..cut]) { Debug.LogWarning("Flashlight settings were not kept: their scene is not open."); return; }
             var scene = panel.gameObject.scene;
             bool clean = !scene.isDirty;
-            UnityEditor.Undo.RecordObjects(new Object[] { panel.field, panel.visitor }, "Keep flashlight settings");
-            JsonUtility.FromJson<Torch>(saved[(cut + 1)..]).To(panel.field, panel.visitor);
-            UnityEditor.EditorUtility.SetDirty(panel.field);
+            UnityEditor.Undo.RecordObjects(new Object[] { panel.shadows, panel.visitor }, "Keep flashlight settings");
+            JsonUtility.FromJson<Torch>(saved[(cut + 1)..]).To(panel.shadows, panel.visitor);
+            UnityEditor.EditorUtility.SetDirty(panel.shadows);
             UnityEditor.EditorUtility.SetDirty(panel.visitor);
             UnityEditor.Undo.FlushUndoRecordObjects(); // or the scene counts as changed again right after saving
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);

@@ -10,15 +10,10 @@ namespace TRINL.Lighting
     {
         const float Tall = 1.25f;   // the hand never rises above this
         public const float Around = 1.2f; // branches reach this far from the trunk
-        // Around a clearing at (-1, .2) in the left half of the room, below the birds, then on past the wall: x, z, trunk radius
-        static readonly Vector3[] Places = // as many as Length, and as _Trees in the shader
-        {
-            new(-.45f, 1.20f, .105f), new(-1.50f, 1.05f, .13f), new(.15f, -.35f, .09f), new(-1.30f, -1.00f, .10f), new(-2.20f, .40f, .115f),
-            new(-1.00f, 2.25f, .12f), new(-2.45f, -1.20f, .10f), new(-3.3f, 1.3f, .13f), new(-2.3f, 2.2f, .11f), new(-3.6f, -.4f, .10f),
-        };
+        readonly Vector3[] places; // x, z, trunk radius
 
-        readonly Mesh[] meshes = new Mesh[Places.Length];
-        readonly float[] stands = new float[Places.Length]; // 0 not there, 1 fully grown
+        readonly Mesh[] meshes = new Mesh[Length];
+        readonly float[] stands = new float[Length]; // 0 not there, 1 fully grown
         readonly System.Random rnd;
         readonly List<Vector3> V = new(), axis = new();
         readonly List<Vector4> info = new();
@@ -26,23 +21,24 @@ namespace TRINL.Lighting
         Vector4 current;
 
         /// For the shader: x, z, how far it has grown.
-        public readonly Vector4[] Shade = new Vector4[Places.Length];
+        public readonly Vector4[] Shade = new Vector4[Length];
         public int Count { get; private set; }
-        public const int Length = 10;
+        public const int Length = 10; // the most there can be, as _Trees in the shader
         /// The tree's mesh, or null while it is not there.
         public Mesh this[int i] => stands[i] > 0 ? meshes[i] : null;
         /// 0 to 1, evenly in time; the shader makes it a tree growing from the trunk to the tips.
         public float Grown(int i) => stands[i];
-        public static Vector2 At(int i) => new(Places[i].x, Places[i].y);
+        public Vector2 At(int i) => new(places[i].x, places[i].y);
 
-        public FlowerFieldTrees(int seed)
+        public FlowerFieldTrees(int seed, Vector3[] places)
         {
+            this.places = places;
             rnd = new System.Random(seed);
-            for (int i = 0; i < Places.Length; i++)
+            for (int i = 0; i < places.Length && i < Length; i++)
             {
                 V.Clear(); axis.Clear(); info.Clear(); T.Clear();
-                current = new Vector4(Places[i].x, Places[i].y, 0, 5);
-                Tree(new Vector3(Places[i].x, 0, Places[i].y), Places[i].z);
+                current = new Vector4(places[i].x, places[i].y, 0, 5);
+                Tree(new Vector3(places[i].x, 0, places[i].y), places[i].z);
                 var m = new Mesh { name = $"Field tree {i}", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32, hideFlags = HideFlags.DontSave };
                 m.SetVertices(V); m.SetUVs(0, info); m.SetUVs(1, axis); m.SetTriangles(T, 0);
                 m.UploadMeshData(true);
@@ -55,14 +51,14 @@ namespace TRINL.Lighting
         /// Lets every tree outside the beam come (or go) at once, and those in the beam by this step.
         public void Turn(bool come, float step, Vector3 lamp, Vector3 dir, float halfAngle, float darkBeyond)
         {
-            for (int i = 0; i < stands.Length; i++)
+            for (int i = 0; i < places.Length && i < Length; i++)
             {
                 float end = come ? 1 : 0, was = stands[i];
                 if (was == end) continue;
-                var to = new Vector3(Places[i].x - lamp.x, 0, Places[i].y - lamp.z);
+                var to = new Vector3(places[i].x - lamp.x, 0, places[i].y - lamp.z);
                 bool lit = to.magnitude < darkBeyond + Around && Lit(to, lamp.y, dir, halfAngle);
                 stands[i] = lit ? Mathf.MoveTowards(was, end, step) : end;
-                Shade[i] = new Vector4(Places[i].x, Places[i].y, Mathf.SmoothStep(0, 1, stands[i]), 0);
+                Shade[i] = new Vector4(places[i].x, places[i].y, Mathf.SmoothStep(0, 1, stands[i]), 0);
                 Count += (stands[i] > 0 ? 1 : 0) - (was > 0 ? 1 : 0);
             }
         }
@@ -71,10 +67,10 @@ namespace TRINL.Lighting
         static bool Lit(Vector3 to, float lampHeight, Vector3 dir, float halfAngle)
         {
             const float apart = .33f;
-            if (FlowerFieldBank.Lit(to, lampHeight, dir, halfAngle, apart, Tall)) return true;
+            if (DarkGround.Lit(to, lampHeight, dir, halfAngle, apart, Tall)) return true;
             for (int s = 0; s < 8; s++)
-                if (FlowerFieldBank.Lit(to + Dir(s * Mathf.PI / 4) * (Around - .25f), lampHeight, dir, halfAngle, apart, Tall) ||
-                    FlowerFieldBank.Lit(to + Dir((s + .5f) * Mathf.PI / 4) * .5f, lampHeight, dir, halfAngle, apart, Tall)) return true;
+                if (DarkGround.Lit(to + Dir(s * Mathf.PI / 4) * (Around - .25f), lampHeight, dir, halfAngle, apart, Tall) ||
+                    DarkGround.Lit(to + Dir((s + .5f) * Mathf.PI / 4) * .5f, lampHeight, dir, halfAngle, apart, Tall)) return true;
             return false;
         }
 

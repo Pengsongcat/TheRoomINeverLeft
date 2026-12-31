@@ -1,5 +1,183 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1402406551607265151
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 866187806025951892}
+  m_Layer: 0
+  m_Name: Shadows
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &866187806025951892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402406551607265151}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2886060480614490152}
+  - {fileID: 4313772850812096083}
+  - {fileID: 4535150394918557268}
+  - {fileID: 3103869691009072989}
+  m_Father: {fileID: 4674076807609173192}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2941188823293822135
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4313772850812096083}
+  - component: {fileID: 5732040238306626496}
+  m_Layer: 0
+  m_Name: Trees
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4313772850812096083
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941188823293822135}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 866187806025951892}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5732040238306626496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941188823293822135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bdcecb3a1bd495cbf52560475d55d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TRINL.Lighting.FieldTrees
+  shadowShader: {fileID: 4800000, guid: 45b560a01b9dc4be2b3090a72dee37dc, type: 3}
+  places:
+  - {x: -0.45, y: 1.2, z: 0.105}
+  - {x: -1.5, y: 1.05, z: 0.13}
+  - {x: 0.15, y: -0.35, z: 0.09}
+  - {x: -1.3, y: -1, z: 0.1}
+  - {x: -2.2, y: 0.4, z: 0.115}
+  - {x: -1, y: 2.25, z: 0.12}
+  - {x: -2.45, y: -1.2, z: 0.1}
+  - {x: -3.3, y: 1.3, z: 0.13}
+  - {x: -2.3, y: 2.2, z: 0.11}
+  - {x: -3.6, y: -0.4, z: 0.1}
+  seed: 213
+  among: {fileID: 7138276322910226898}
+  treeGrows: 6
+  treeShrinks: 3.5
+  treeSoftness: 0.006
+  treeBlurWithDistance: 1.6
+  wind: 0.09
+--- !u!1 &5147302007801337034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2886060480614490152}
+  - component: {fileID: 7138276322910226898}
+  - component: {fileID: 1562603324356921676}
+  m_Layer: 0
+  m_Name: Flowers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2886060480614490152
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5147302007801337034}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 866187806025951892}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7138276322910226898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5147302007801337034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebba4445da65e4c5aaf84189c6b663d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TRINL.Lighting.FlowerField
+  shadowShader: {fileID: 4800000, guid: 45b560a01b9dc4be2b3090a72dee37dc, type: 3}
+  flowersPerSquareMetre: 50
+  grassPerSquareMetre: 12
+  rapeseedPerSquareMetre: 0.8
+  seed: 11
+  flowerDistance: 3.4
+  wind: 0.09
+  trees: {fileID: 5732040238306626496}
+  rocks: {fileID: 6843206118851973142}
+  pathToNarrator: 0
+  narrator: {fileID: 0}
+  nearHer: 1
+  farFor: 3
+  roadOpens: 5
+  traceFades: 7
+  traceWidth: 0.7
+--- !u!114 &1562603324356921676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5147302007801337034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c27b9d3ddbf341378e9879573fe6869, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TRINL.Lighting.FlowerFieldNature
+  field: {fileID: 7138276322910226898}
+  nature:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 2384d63bc910b4a69a2a9779f265c7ef, type: 2}
+  from: {fileID: 0}
+  takesOver: 71.5
 --- !u!1 &6431676946787192366
 GameObject:
   m_ObjectHideFlags: 0
@@ -31,6 +209,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6740338046951892581}
+  - {fileID: 866187806025951892}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!320 &8411865340641412509
@@ -54,8 +233,119 @@ PlayableDirector:
     value: {fileID: 237333081073115070}
   - key: {fileID: 8084677235198743899, guid: 98094688f132efa488c77712ddfc108a, type: 2}
     value: {fileID: 4344317913107595930}
+  - key: {fileID: 4102779011497931236, guid: 98094688f132efa488c77712ddfc108a, type: 2}
+    value: {fileID: 7138276322910226898}
+  - key: {fileID: -6314600440073247192, guid: 98094688f132efa488c77712ddfc108a, type: 2}
+    value: {fileID: 5732040238306626496}
+  - key: {fileID: -6606476802518984798, guid: 98094688f132efa488c77712ddfc108a, type: 2}
+    value: {fileID: 6843206118851973142}
+  - key: {fileID: 1638520990491727380, guid: 98094688f132efa488c77712ddfc108a, type: 2}
+    value: {fileID: 3972174326903361015}
   m_ExposedReferences:
     m_References: []
+--- !u!1 &8108674599964119460
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3103869691009072989}
+  - component: {fileID: 3972174326903361015}
+  m_Layer: 0
+  m_Name: Car
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3103869691009072989
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8108674599964119460}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 1.67}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 866187806025951892}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3972174326903361015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8108674599964119460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97a90f870268f462b90281cf61162193, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TRINL.Lighting.PassingShadow
+  size: {x: 4.5, y: 1.8}
+  speed: 3
+  turn: 8
+  skew: 0.55
+  blur: 0.13
+  darkness: 0.97
+--- !u!1 &8486452870071215249
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4535150394918557268}
+  - component: {fileID: 6843206118851973142}
+  m_Layer: 0
+  m_Name: Rocks
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4535150394918557268
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8486452870071215249}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 866187806025951892}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6843206118851973142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8486452870071215249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ebf86e7a11cc4dfdbe7570434f7c9b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TRINL.Lighting.FieldRocks
+  shadowShader: {fileID: 4800000, guid: 45b560a01b9dc4be2b3090a72dee37dc, type: 3}
+  seed: 112
+  bank: 0.9
+  rockAmount: 1
+  waitFor: {fileID: 5732040238306626496}
+  among: {fileID: 7138276322910226898}
+  rockSoftness: 0.022
+  rockBlurWithDistance: 1
+  rockDarkness: 0.975
 --- !u!1001 &908847039293574449
 PrefabInstance:
   m_ObjectHideFlags: 0

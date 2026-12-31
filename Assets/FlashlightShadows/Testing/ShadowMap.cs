@@ -1,6 +1,7 @@
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using UnityEngine.Playables;
 using UnityEngine.Timeline;
 #endif
 using UnityEngine;
@@ -10,10 +11,10 @@ namespace TRINL.Lighting
     /// Debug view for testing: the floor from above in the top right corner, with the light and shadows just as they
     /// would be projected on it. M shows or hides it, G switches to a plan of what the ground is, also in the dark.
     /// It is never part of a release build.
-    public sealed class FlowerFieldMap : MonoBehaviour
+    public sealed class ShadowMap : MonoBehaviour
     {
-        public FlowerField field;
-        public FlowerFieldVisitor visitor;
+        public FlashlightShadows shadows;
+        public ShadowVisitor visitor;
         public bool show = true;
         [Tooltip("Side of the physical room (metres).")]
         public float room = 5;
@@ -21,6 +22,11 @@ namespace TRINL.Lighting
         [Range(.2f, .8f)] public float size = .62f;
         [Tooltip("How solid the background and the ground plan are. The projected floor, dots and text stay solid.")]
         [Range(0, 1)] public float opacity = .5f;
+        [Tooltip("Sounds without a place of their own, by the name of their object: they are left out.")]
+        public string[] leaveOut = new string[0];
+        [Tooltip("Shorter names for sounds: part of the object's name, then what the map shows instead.")]
+        public Label[] labels = new Label[0];
+        [System.Serializable] public struct Label { public string name, shows; }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         const float Half = 2.95f; // metres from the middle to the edge of the map
@@ -33,6 +39,7 @@ namespace TRINL.Lighting
         bool plan;
         GUIStyle small, title;
         readonly List<Transform> sounds = new();
+        readonly List<Vector2> spots = new();
         readonly List<Rect> taken = new(); // labels already drawn
         Rect map;
 
@@ -62,9 +69,13 @@ namespace TRINL.Lighting
                 arrow.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(Mathf.Min((60 - y) * .5f - Mathf.Abs(x - 31.5f), y - 2) + .5f)));
             arrow.Apply();
             sounds.Clear(); // only what the timeline really plays
-            if (visitor && visitor.sound && visitor.sound.playableAsset is TimelineAsset timeline)
+            if (!visitor || !visitor.sound) return;
+            foreach (var d in visitor.sound.transform.root.GetComponentsInChildren<PlayableDirector>(true)) // a scene's timeline runs others
+            {
+                if (d.playableAsset is not TimelineAsset timeline) continue;
                 foreach (var track in timeline.GetOutputTracks())
-                    if (!track.muted && track is AkTimelineEventTrack && visitor.sound.GetGenericBinding(track) is GameObject g && g && !sounds.Contains(g.transform)) sounds.Add(g.transform);
+                    if (!track.muted && track is AkTimelineEventTrack && d.GetGenericBinding(track) is GameObject g && g && !sounds.Contains(g.transform)) sounds.Add(g.transform);
+            }
         }
 
         void OnDisable() { if (top) Destroy(top.gameObject); floor.Release(); Destroy(floor); Destroy(copy); Destroy(ground); Destroy(dot); Destroy(arrow); }
@@ -78,7 +89,7 @@ namespace TRINL.Lighting
 
         void OnGUI()
         {
-            if (!show || !field || !visitor || Event.current.type != EventType.Repaint) return;
+            if (!show || !shadows || !visitor || Event.current.type != EventType.Repaint) return;
             float side = Screen.height * size, line = side * .055f, gap = side * .04f;
             map = new Rect(Screen.width - side - gap, gap + line, side, side);
             small ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Overflow };
@@ -94,37 +105,38 @@ namespace TRINL.Lighting
             Line(new(wall, wall), new(wall, -wall), Grey(.6f), 2); Line(new(wall, -wall), new(-wall, -wall), Grey(.6f), 2);
             Text(new Vector2(map.center.x, map.y - line * .5f), "FRONT", title, Color.white);
 
-            if (plan) for (int i = 0; i < FlowerField.MostTrees; i++)
-                if (field.TreeAt(i) is { } tree && Inside(tree)) Dot(At(tree), side * .045f, Grey(.08f));
+            if (plan)
+            {
+                spots.Clear();
+                foreach (var c in ShadowCaster.All) c.Mark(spots);
+                foreach (var s in spots) if (Inside(s)) Dot(At(s), side * .045f, Grey(.08f));
+            }
             taken.Clear();
             foreach (var s in sounds) if (s) Sound(s);
             You();
 
             Vector3 p = visitor.transform.position;
             float yaw = Mathf.DeltaAngle(0, visitor.eyes.eulerAngles.y);
-            double t = visitor.sound ? visitor.sound.time : 0;
+            double t = visitor.clock ? visitor.clock.Now : 0;
             Text(new Vector2(map.center.x, map.yMax + line * .6f), $"You: {Side(p.x, "right", "left")}, {Side(p.z, "front", "back")} of centre   facing {yaw:0}°   {(int)t / 60}:{(int)t % 60:00}", title, Color.white);
             Text(new Vector2(map.center.x, map.yMax + line * 1.6f), $"Nearest wall {wall - Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.z)):0.0} m   M: hide   G: {(plan ? "projected floor" : "ground plan")}", title, new Color(1, 1, 1, .6f));
         }
 
         static string Side(float v, string plus, string minus) => $"{Mathf.Abs(v):0.0} m {(v >= 0 ? plus : minus)}";
 
-        // Flowers, rocks or bare ground, brighter where the flashlight points
+        // What the ground is, brighter where the flashlight points
         void Ground()
         {
-            Vector3 lamp = field.flashlight.position, dir = field.flashlight.forward;
-            float cos = Mathf.Cos(field.beamHalfAngle * Mathf.Deg2Rad);
+            Vector3 lamp = shadows.flashlight.position, dir = shadows.flashlight.forward;
+            float cos = Mathf.Cos(shadows.beamHalfAngle * Mathf.Deg2Rad);
             for (int z = 0; z < Cells; z++) for (int x = 0; x < Cells; x++)
             {
                 var at = new Vector3(((x + .5f) / Cells * 2 - 1) * Half, 0, ((z + .5f) / Cells * 2 - 1) * Half);
-                var c = field.GroundAt(at.x, at.z) switch
-                {
-                    FlowerField.Ground.Rocks => Grey(.58f),
-                    FlowerField.Ground.Flowers => Grey(.34f),
-                    _ => Grey(.14f)
-                };
+                float bright = .14f; // nothing there
+                foreach (var thing in ShadowCaster.All) bright = Mathf.Max(bright, thing.PlanAt(at.x, at.z));
+                var c = Grey(bright);
                 var to = at - lamp;
-                if (to.magnitude < field.reach && Vector3.Dot(to.normalized, dir) > cos) c = Color.Lerp(c, Color.white, .3f);
+                if (to.magnitude < shadows.reach && Vector3.Dot(to.normalized, dir) > cos) c = Color.Lerp(c, Color.white, .3f);
                 colours[z * Cells + x] = Screened(c);
             }
             ground.SetPixels32(colours);
@@ -152,12 +164,13 @@ namespace TRINL.Lighting
         // Sounds off the map sit on its border, on the side they come from
         void Sound(Transform s)
         {
-            if (s.position == Vector3.zero || s.name == "Narrator Footsteps") return; // plays all around, without a direction; her feet are where she is
+            if (s.position == Vector3.zero || System.Array.IndexOf(leaveOut, s.name) >= 0) return; // plays all around, without a direction
             var p = new Vector2(s.position.x, s.position.z);
             float most = Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.y)), edge = Half * .95f;
             bool far = most > edge;
             var at = At(far ? p * (edge / most) : p);
-            var name = s.name.Replace("Wwise - ", "").Replace(" Audio", "").Replace("Running Grass and Breath", "Runner").Replace("Footsteps", "Bridge steps");
+            var name = s.name.Replace("Wwise - ", "").Replace(" Audio", "");
+            foreach (var l in labels) if (!string.IsNullOrEmpty(l.name)) name = name.Replace(l.name, l.shows);
             if (far) name += $" {p.magnitude:0} m";
             Dot(at, map.width * .022f, Grey(.68f));
             if (far && !plan) return; // keeps the projected floor free

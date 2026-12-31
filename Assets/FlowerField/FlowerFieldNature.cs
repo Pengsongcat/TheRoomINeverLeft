@@ -11,7 +11,7 @@ namespace TRINL.Lighting
         public AK.Wwise.Event nature;
         [Tooltip("Where they sound from: the object the scene's own insects play on.")]
         public GameObject from;
-        [Tooltip("Sound time in seconds at which they take over, just as the recordings begin to fade.")]
+        [Tooltip("Time of the scene in seconds at which they take over, just as the recordings begin to fade.")]
         public float takesOver = 71.5f;
 
         uint playing;
@@ -21,17 +21,17 @@ namespace TRINL.Lighting
         void Update()
         {
             if (!field || !from) return;
-            Volume(field.Coming);
-            if (field.SoundTime < takesOver) // not there yet, or started again
+            Volume(field.CueLeaving ? 1 : field.Cue);
+            if (field.CueNow < takesOver) // not there yet, or started again
             {
                 Stop(.2f);
                 finished = false;
                 return;
             }
             if (playing == 0 && !finished) playing = nature.Post(from);
-            if (playing != 0 && field.Fading > 0)
+            if (playing != 0 && (field.CueLeaving || field.Gone))
             {
-                Stop(field.fieldFades * (1 - field.Fading)); // takes as long as the field does
+                Stop(field.Gone ? .2f : field.CueLength - field.CueTime); // takes as long as the field does
                 finished = true;
             }
         }

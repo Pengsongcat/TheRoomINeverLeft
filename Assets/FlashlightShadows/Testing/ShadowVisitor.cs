@@ -4,13 +4,15 @@ using UnityEngine.Playables;
 
 namespace TRINL.Lighting
 {
-    /// Desktop walk through the flower field: moves the visitor inside the real room, holds the flashlight
-    /// and plays the scene's sound from the start.
-    public sealed class FlowerFieldVisitor : MonoBehaviour
+    /// Desktop walk through any flashlight scene: moves the visitor inside the real room, holds the flashlight
+    /// and plays the scene's sound from the start. For testing without a headset.
+    public sealed class ShadowVisitor : MonoBehaviour
     {
         public Transform eyes, flashlight;
-        [Tooltip("Timeline with the narration and the soundscape.")]
-        public PlayableDirector sound;
+        [Tooltip("The scene's time; its sound starts with the visit. May stay empty.")]
+        public SceneClock clock;
+        /// Timeline with the narration and the soundscape, or null.
+        public PlayableDirector sound => clock ? clock.sound : null;
         [Tooltip("Size of the real walking area in metres.")]
         public float room = 5;
         public float eyeHeight = 1.62f, handHeight = 1.05f, walkSpeed = .9f;
@@ -34,9 +36,10 @@ namespace TRINL.Lighting
 
         public void Restart()
         {
+            if (clock) clock.Set(0);
             if (!sound) return;
             sound.Stop();
-            AkUnitySoundEngine.StopAll();
+            if (AkUnitySoundEngine.IsInitialized()) AkUnitySoundEngine.StopAll();
             BackToStart();
             sound.time = 0;
             sound.Play();
@@ -54,9 +57,12 @@ namespace TRINL.Lighting
                 return;
             }
             starts = new System.Collections.Generic.Dictionary<Transform, Vector3>();
-            if (!sound.playableAsset) return;
-            foreach (var o in sound.playableAsset.outputs)
-                if (o.sourceObject && sound.GetGenericBinding(o.sourceObject) is Transform t) starts[t] = t.localPosition;
+            foreach (var d in sound.transform.root.GetComponentsInChildren<PlayableDirector>(true)) // a scene's timeline runs others
+            {
+                if (!d.playableAsset) continue;
+                foreach (var o in d.playableAsset.outputs)
+                    if (o.sourceObject && d.GetGenericBinding(o.sourceObject) is Transform t) starts[t] = t.localPosition;
+            }
         }
 
         void Update()
@@ -120,8 +126,8 @@ namespace TRINL.Lighting
         {
             if (!help) return;
             GUI.color = new Color(1, 1, 1, .55f);
-            string time = sound ? $"{(int)sound.time / 60}:{(int)sound.time % 60:00}" : "-";
-            GUI.Label(new Rect(16, 12, 900, 60), $"Click, then move the mouse to look    WASD walk    R start again    T from above    F flashlight    Esc free the mouse    H hide\nSound {time}    {1 / Mathf.Max(frame, .001f):0} frames per second");
+            string time = clock ? $"{(int)clock.Now / 60}:{(int)clock.Now % 60:00}" : "-";
+            GUI.Label(new Rect(16, 12, 900, 60), $"Click, then move the mouse to look    WASD walk    R start again    T from above    F flashlight    Esc free the mouse    H hide\nTime {time}    {1 / Mathf.Max(frame, .001f):0} frames per second");
         }
 
         void OnDisable() => Cursor.lockState = CursorLockMode.None;

@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace TRINL.Lighting
 {
-    /// Remembers which ground has changed: from bare into flower field, or by the water from flowers into rocks and later back.
+    /// Remembers which ground has changed, for example from bare into flower field, or from flowers into rocks and later back.
     /// Ground only turns where the flashlight is not shining, so nobody sees it happen:
     /// it has already changed when the light arrives.
-    sealed class FlowerFieldBank
+    public sealed class DarkGround
     {
         const float Cell = .1f;
         readonly int W, H, first; // columns before the first never change
@@ -19,14 +19,11 @@ namespace TRINL.Lighting
         public Vector4 Place => new(x0, z0, 1f / (W * Cell), 1f / (H * Cell));
         public float Share => count / (float)((W - first) * H);
 
-        /// The ground by the water. The first column stays flowers, and so does everything left of the map.
-        public static FlowerFieldBank Water(float start) => new(new Rect(start - .7f, -FlowerFieldRocks.Length * .5f, 5.4f, FlowerFieldRocks.Length), 1, .34f, 0);
-        /// All ground the light can reach from inside the room.
-        public static FlowerFieldBank Room() => new(new Rect(-9, -9, 18, 18), 0, .45f, .9f);
-
-        FlowerFieldBank(Rect place, int first, float around, float ragged)
+        /// place: the ground in x and z (metres). still: how many columns on its left never change.
+        /// around: how far what stands here reaches to the side. ragged: how uneven the border is (metres).
+        public DarkGround(Rect place, int still, float around, float ragged)
         {
-            x0 = place.x; z0 = place.y; this.first = first; this.around = around; this.ragged = ragged;
+            x0 = place.x; z0 = place.y; first = still; this.around = around; this.ragged = ragged;
             W = Mathf.RoundToInt(place.width / Cell); H = Mathf.RoundToInt(place.height / Cell);
             turned = new byte[W * H];
             map = new Texture2D(W, H, TextureFormat.R8, false, true) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
