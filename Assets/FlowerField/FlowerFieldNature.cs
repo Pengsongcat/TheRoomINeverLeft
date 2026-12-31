@@ -3,7 +3,7 @@ using UnityEngine;
 namespace TRINL.Lighting
 {
     /// Fades the insects in as the field appears, keeps them and the breeze going after their recordings end, for as long as there are flowers,
-    /// and fades them out once the whole field has gone.
+    /// and fades them out together with the field: silent when the last flower has gone.
     public sealed class FlowerFieldNature : MonoBehaviour
     {
         public FlowerField field;
@@ -13,8 +13,6 @@ namespace TRINL.Lighting
         public GameObject from;
         [Tooltip("Sound time in seconds at which they take over, just as the recordings begin to fade.")]
         public float takesOver = 71.5f;
-        [Tooltip("Seconds the fade takes after the last flower has gone.")]
-        [Range(0, 30)] public float fadeOut = 8;
 
         uint playing;
         bool finished;
@@ -31,9 +29,9 @@ namespace TRINL.Lighting
                 return;
             }
             if (playing == 0 && !finished) playing = nature.Post(from);
-            if (playing != 0 && field.FieldGone)
+            if (playing != 0 && field.Fading > 0)
             {
-                Stop(fadeOut);
+                Stop(field.fieldFades * (1 - field.Fading)); // takes as long as the field does
                 finished = true;
             }
         }
@@ -55,7 +53,7 @@ namespace TRINL.Lighting
         void Stop(float seconds)
         {
             if (playing == 0) return;
-            AkUnitySoundEngine.StopPlayingID(playing, (int)(seconds * 1000), AkCurveInterpolation.AkCurveInterpolation_Sine);
+            AkUnitySoundEngine.StopPlayingID(playing, (int)(seconds * 1000), AkCurveInterpolation.AkCurveInterpolation_Linear);
             playing = 0;
         }
     }
