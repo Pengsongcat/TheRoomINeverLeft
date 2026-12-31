@@ -42,10 +42,14 @@ namespace TRINL.Lighting
         [Range(1, 40)] public float fieldFades = 15;
 
         [Header("Trees where the birds sing (left side, gone before the rocks)")]
-        [Tooltip("Sound time in seconds from which trees may stand outside the light: just before the first birdsong.")]
+        [Tooltip("Sound time in seconds from which the trees come: just before the first birdsong. Outside the light they are simply there, in the light they grow.")]
         public float treesCome = 19.5f;
-        [Tooltip("Sound time in seconds from which every tree outside the light is gone again. No rock appears before the last tree has gone.")]
+        [Tooltip("Sound time in seconds from which every tree outside the light is gone again and those in the light shrink back. No rock appears before the last tree has gone.")]
         public float treesGo = 34;
+        [Tooltip("Seconds a tree in the light takes to grow.")]
+        [Range(1, 12)] public float treeGrows = 6;
+        [Tooltip("Seconds a tree in the light takes to shrink back.")]
+        [Range(.5f, 8)] public float treeShrinks = 3.5f;
         [Tooltip("Softest edge of a tree's shadow close to the visitor (metres); farther trees are softer still.")]
         [Range(0, .3f)] public float treeSoftness = .006f;
         [Tooltip("How fast a tree's shadow blurs with distance from the flashlight: crisp leaves close by, soft spots of light farther away.")]
@@ -72,6 +76,37 @@ namespace TRINL.Lighting
         [Range(0, 2)] public float rockBlurWithDistance = 1;
         [Tooltip("How dark the stones on the ground are. The stones lying on top are always almost black, so below 1 you can see which lies in front.")]
         [Range(.4f, 1)] public float rockDarkness = .975f;
+
+        [Header("Car driving by (a blurry block, only seen where the flashlight shines)")]
+        [Tooltip("Sound time in seconds when the middle of the car crosses the middle of the room: the loudest moment of the car in the sound, where it goes from the left ear to the right. 0: no car.")]
+        public float carPasses = 49.45f;
+        [Tooltip("Length and width of the car (metres).")]
+        public Vector2 carSize = new(4.5f, 1.8f);
+        [Tooltip("How far in front of the room's centre it crosses (metres). The front third of the room is .83 to 2.5.")]
+        [Range(-2.5f, 2.5f)] public float carAhead = 1.67f;
+        [Tooltip("Metres per second, from left to right; negative drives from right to left. 3 lets it cross the room for as long as the car is heard.")]
+        [Range(-15, 15)] public float carSpeed = 3;
+        [Tooltip("How much its road is turned against the front wall (degrees).")]
+        [Range(-45, 45)] public float carTurn = 8;
+        [Tooltip("How far the block leans: metres its far side is ahead of its near side, for each metre of width.")]
+        [Range(-1.5f, 1.5f)] public float carSkew = .55f;
+        [Tooltip("Width of its soft edge close to the flashlight (metres); it gets softer farther away.")]
+        [Range(.02f, 1)] public float carBlur = .13f;
+        [Range(0, 1)] public float carDarkness = .97f;
+
+        [Header("Path to the narrator (each time she stops)")]
+        [Tooltip("Off: there is never a path, whatever is set below.")]
+        public bool pathToNarrator = false;
+        [Tooltip("While she stands, a visitor farther than this from her (metres) for the seconds below gets a path: plants and stones go down from the visitor to her. Once for each stop; it stays as it is until she walks again.")]
+        [Range(.3f, 5)] public float nearHer = 1;
+        [Tooltip("Seconds the visitor must stay that far away, counted from when she stops, before the path opens.")]
+        [Range(0, 20)] public float farFor = 3;
+        [Tooltip("Seconds the path takes to open.")]
+        [Range(.2f, 8)] public float roadOpens = 5;
+        [Tooltip("Seconds until everything stands again once she walks on.")]
+        [Range(.2f, 30)] public float traceFades = 7;
+        [Tooltip("Width of the path (metres).")]
+        [Range(.1f, 1.5f)] public float traceWidth = .7f;
 
         [Header("Shadow")]
         [Tooltip("1 is the look chosen in the videos.")]
@@ -106,9 +141,17 @@ namespace TRINL.Lighting
         FlowerFieldBank turned, grown;
         FlowerFieldTrees trees;
         float afterSound; // seconds since the sound ended
-        double soundTime, waterStarts = double.MaxValue, waterLeaves = double.MaxValue;
+        double soundTime, treeTime, waterStarts = double.MaxValue, waterLeaves = double.MaxValue;
+        readonly Vector4[] trace = new Vector4[2]; // both ends of the road
+        Transform narrator;
+        Vector2 stop; // where she stands
+        const float Stopped = 1; // seconds without a step
+        float roadTime, stood, far; // seconds she has been standing, and the visitor has been away from her meanwhile
+        /// Whether a path leads to the narrator now.
+        public bool RoadOpen { get; private set; }
+        public RenderTexture RoadMap => path;
         Material mat;
-        RenderTexture depth, upper, raw, smooth, lit;
+        RenderTexture depth, upper, raw, smooth, lit, path, pathNext;
         CommandBuffer cmd;
         public RenderTexture Light => lit;
         public int Triangles { get; private set; }
@@ -135,6 +178,12 @@ namespace TRINL.Lighting
         public Vector2? TreeAt(int i) => trees != null && trees[i] ? FlowerFieldTrees.At(i) : null;
         public const int MostTrees = FlowerFieldTrees.Length;
 
+        /// Middle of the car on the floor.
+        public Vector2 Car => new Vector2(0, carAhead) + CarWay * (carSpeed * (float)(soundTime - carPasses));
+        Vector2 CarWay => new(Mathf.Cos(carTurn * Mathf.Deg2Rad), Mathf.Sin(carTurn * Mathf.Deg2Rad));
+        /// Whether the car is close enough to be seen.
+        public bool CarHere => carPasses > 0 && Mathf.Abs(carSpeed * (float)(soundTime - carPasses)) < 2.5f + reach + carSize.x;
+
         /// How many trees are standing now.
         public int Trees => trees == null ? 0 : trees.Count;
 
@@ -147,12 +196,19 @@ namespace TRINL.Lighting
             raw = Target(groundMap, RenderTextureFormat.ARGBHalf, FilterMode.Bilinear);
             smooth = Target(groundMap, RenderTextureFormat.ARGBHalf, FilterMode.Bilinear);
             lit = Target(groundMap, RenderTextureFormat.ARGBHalf, FilterMode.Bilinear);
+            path = Target(256, RenderTextureFormat.RHalf, FilterMode.Bilinear);
+            pathNext = Target(256, RenderTextureFormat.RHalf, FilterMode.Bilinear);
+            Wipe(path);
+            roadTime = stood = far = 0;
             new FlowerFieldPlants(seed, Tile).Build(flowersPerSquareMetre, grassPerSquareMetre, rapeseedPerSquareMetre, grass, flowers);
             rocks = new FlowerFieldRocks(seed + 101).Build(bank, rockAmount);
             turned = FlowerFieldBank.Water(bank);
             grown = FlowerFieldBank.Room();
             trees = new FlowerFieldTrees(seed + 202);
             soundTime = 0;
+            RoadOpen = false;
+            narrator = null;
+            if (sound) foreach (var t in sound.GetComponentsInChildren<Transform>(true)) if (t.name == "Narrator Audio") narrator = t;
             waterStarts = double.MaxValue;
             waterLeaves = double.MaxValue;
             if (sound && sound.playableAsset is TimelineAsset timeline)
@@ -166,7 +222,7 @@ namespace TRINL.Lighting
 
         void OnDisable()
         {
-            foreach (var t in new[] { depth, upper, raw, smooth, lit }) if (t) { t.Release(); Destroy(t); }
+            foreach (var t in new[] { depth, upper, raw, smooth, lit, path, pathNext }) if (t) { t.Release(); Destroy(t); }
             foreach (var set in new[] { grass, flowers, rocks }) foreach (var m in set) if (m) Destroy(m);
             turned?.Release();
             grown?.Release();
@@ -242,7 +298,13 @@ namespace TRINL.Lighting
             mat.SetTexture("_Grown", grown.Map);
             mat.SetVector("_GrownPlace", grown.Place);
             if (soundTime < treesCome) trees.Clear();
-            else trees.Turn(soundTime < treesGo, hand, dir, beamHalfAngle + 4, darkBeyond);
+            else
+            {
+                bool come = soundTime < treesGo;
+                float passed = Mathf.Clamp((float)(soundTime - treeTime), 0, .5f); // in sound time: a jump on the timeline does not make them pop up
+                trees.Turn(come, passed / (come ? treeGrows : treeShrinks), hand, dir, beamHalfAngle + 4, darkBeyond);
+            }
+            treeTime = soundTime;
             if (soundTime < waterStarts + rocksWait || FieldGone) turned.Clear();
             else if (trees.Count == 0) turned.Turn(soundTime < waterLeaves + flowersReturnWait, hand, dir, beamHalfAngle + 4, darkBeyond);
             Rocks = turned.Share;
@@ -254,6 +316,12 @@ namespace TRINL.Lighting
                 : new Vector4(trees.Count > 0 ? Mathf.Max(treeSoftness * blur, .001f) : 0, treeBlurWithDistance, 1, 0));
             mat.SetFloat("_Leafy", Rocks <= 0 && trees.Count > 0 ? 1 : 0);
             mat.SetTexture("_Upper", upper);
+            Vector2 car = Car, way = CarWay;
+            mat.SetVector("_Car", new Vector4(car.x, car.y, way.x, way.y));
+            mat.SetVector("_CarSize", new Vector4(carSize.x / 2, carSize.y / 2, carSkew, carBlur));
+            mat.SetFloat("_CarDark", CarHere ? carDarkness : 0);
+
+            Path(body);
 
             cmd.Clear();
             cmd.SetRenderTarget(depth);
@@ -271,6 +339,7 @@ namespace TRINL.Lighting
                 float d = to.magnitude;
                 const float round = FlowerFieldTrees.Around + .1f;
                 if (d > reach + round || (d > round && Vector2.Angle(to, flat) > half + Mathf.Asin(round / d) * Mathf.Rad2Deg)) continue;
+                cmd.SetGlobalFloat("_TreeGrown", trees.Grown(i));
                 cmd.DrawMesh(trees[i], Matrix4x4.identity, mat, 0, 0);
                 Triangles += (int)(trees[i].GetIndexCount(0) / 3);
             }
@@ -301,6 +370,59 @@ namespace TRINL.Lighting
             RenderTexture.active = before;
             Shader.SetGlobalTexture("_FieldLight", lit);
             Shader.SetGlobalVector("_FieldView", new Vector4(centre.x, centre.y, Half, Half));
+        }
+
+        // While the narrator stands and the visitor stays away: once, a straight path to her from where the visitor is, until she walks again
+        void Path(Vector2 body)
+        {
+            float now = (float)soundTime + afterSound, passed = now - roadTime;
+            roadTime = now;
+            if (passed < 0 || passed > 1) // the timeline jumped
+            {
+                RoadOpen = false;
+                stood = far = 0;
+                Wipe(path);
+                passed = 0;
+            }
+            var she = narrator ? new Vector2(narrator.position.x, narrator.position.z) : Vector2.zero;
+            bool here = pathToNarrator && narrator && narrator.position != Vector3.zero && Mathf.Abs(she.x) < 2.6f && Mathf.Abs(she.y) < 2.6f && Coming > 0 && Fading <= 0;
+            if (!here || Vector2.Distance(she, stop) > (stood >= Stopped ? .25f : .1f)) // she walks
+            {
+                stop = she;
+                stood = far = 0;
+                RoadOpen = false;
+            }
+            else
+            {
+                stood += passed;
+                far = Vector2.Distance(body, she) > nearHer ? far + passed : 0;
+            }
+            if (!RoadOpen && stood >= Stopped && far >= farFor && far > 0)
+            {
+                RoadOpen = true;
+                trace[0] = body;
+                trace[1] = she;
+            }
+            mat.SetVectorArray("_Trace", trace);
+            mat.SetVector("_TraceSize", new Vector4(RoadOpen ? 2 : 0, traceWidth / 2, passed / roadOpens, passed / traceFades));
+            const float wide = 10;
+            mat.SetVector("_PathPlace", new Vector4(-wide / 2, -wide / 2, 1 / wide, 1 / wide));
+            if (passed > 0)
+            {
+                var target = RenderTexture.active;
+                Graphics.Blit(path, pathNext, mat, 4);
+                RenderTexture.active = target;
+                (path, pathNext) = (pathNext, path);
+            }
+            mat.SetTexture("_Path", path);
+        }
+
+        static void Wipe(RenderTexture t)
+        {
+            var before = RenderTexture.active;
+            RenderTexture.active = t;
+            GL.Clear(false, true, Color.clear);
+            RenderTexture.active = before;
         }
 
         // Whether the beam can touch this metre of the bank

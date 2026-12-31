@@ -5,7 +5,7 @@ namespace TRINL.Lighting
 {
     /// A few slim trees among the flowers, at real size, where the birds sing. Only what stands below the flashlight
     /// can throw a shadow on the ground, so a tree is a slim trunk, long low branches and leaves, all at real size.
-    /// A tree only comes or goes while the flashlight is not on it, so nobody sees it happen.
+    /// Outside the light a tree is simply there or gone. In the light it slowly grows out from its trunk, or shrinks back.
     sealed class FlowerFieldTrees
     {
         const float Tall = 1.25f;   // the hand never rises above this
@@ -18,19 +18,21 @@ namespace TRINL.Lighting
         };
 
         readonly Mesh[] meshes = new Mesh[Places.Length];
-        readonly bool[] here = new bool[Places.Length];
+        readonly float[] stands = new float[Places.Length]; // 0 not there, 1 fully grown
         readonly System.Random rnd;
         readonly List<Vector3> V = new(), axis = new();
         readonly List<Vector4> info = new();
         readonly List<int> T = new();
         Vector4 current;
 
-        /// For the shader: x, z, whether it stands there.
+        /// For the shader: x, z, how far it has grown.
         public readonly Vector4[] Shade = new Vector4[Places.Length];
         public int Count { get; private set; }
         public const int Length = 10;
         /// The tree's mesh, or null while it is not there.
-        public Mesh this[int i] => here[i] ? meshes[i] : null;
+        public Mesh this[int i] => stands[i] > 0 ? meshes[i] : null;
+        /// 0 to 1, evenly in time; the shader makes it a tree growing from the trunk to the tips.
+        public float Grown(int i) => stands[i];
         public static Vector2 At(int i) => new(Places[i].x, Places[i].y);
 
         public FlowerFieldTrees(int seed)
@@ -48,19 +50,20 @@ namespace TRINL.Lighting
             }
         }
 
-        public void Clear() { System.Array.Clear(here, 0, here.Length); System.Array.Clear(Shade, 0, Shade.Length); Count = 0; }
+        public void Clear() { System.Array.Clear(stands, 0, stands.Length); System.Array.Clear(Shade, 0, Shade.Length); Count = 0; }
 
-        /// Lets every tree outside the beam come (or go).
-        public void Turn(bool come, Vector3 lamp, Vector3 dir, float halfAngle, float darkBeyond)
+        /// Lets every tree outside the beam come (or go) at once, and those in the beam by this step.
+        public void Turn(bool come, float step, Vector3 lamp, Vector3 dir, float halfAngle, float darkBeyond)
         {
-            for (int i = 0; i < here.Length; i++)
+            for (int i = 0; i < stands.Length; i++)
             {
-                if (here[i] == come) continue;
+                float end = come ? 1 : 0, was = stands[i];
+                if (was == end) continue;
                 var to = new Vector3(Places[i].x - lamp.x, 0, Places[i].y - lamp.z);
-                if (to.magnitude < darkBeyond + Around && Lit(to, lamp.y, dir, halfAngle)) continue;
-                here[i] = come;
-                Shade[i] = new Vector4(Places[i].x, Places[i].y, come ? 1 : 0, 0);
-                Count += come ? 1 : -1;
+                bool lit = to.magnitude < darkBeyond + Around && Lit(to, lamp.y, dir, halfAngle);
+                stands[i] = lit ? Mathf.MoveTowards(was, end, step) : end;
+                Shade[i] = new Vector4(Places[i].x, Places[i].y, Mathf.SmoothStep(0, 1, stands[i]), 0);
+                Count += (stands[i] > 0 ? 1 : 0) - (was > 0 ? 1 : 0);
             }
         }
 

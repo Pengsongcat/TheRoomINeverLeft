@@ -499,9 +499,9 @@ MonoBehaviour:
   handHeight: 1.05
   walkSpeed: 0.9
   handRight: 0.010700357
-  handForward: -0.29501042
+  handForward: -0.23237783
   eyesDown: 27
-  flashlightDown: 45.775455
+  flashlightDown: 45.775444
 --- !u!114 &502992095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -741,6 +741,8 @@ MonoBehaviour:
   fieldFades: 15
   treesCome: 19.5
   treesGo: 34
+  treeGrows: 6
+  treeShrinks: 3.5
   treeSoftness: 0.006
   treeBlurWithDistance: 1.6
   sound: {fileID: 233533856}
@@ -753,6 +755,20 @@ MonoBehaviour:
   rockSoftness: 0.022
   rockBlurWithDistance: 1
   rockDarkness: 0.975
+  carPasses: 50.95
+  carSize: {x: 4.5, y: 1.8}
+  carAhead: 1.67
+  carSpeed: 3
+  carTurn: 8
+  carSkew: 0.55
+  carBlur: 0.13
+  carDarkness: 0.97
+  pathToNarrator: 0
+  nearHer: 1
+  farFor: 3
+  roadOpens: 5
+  traceFades: 7
+  traceWidth: 0.7
   blur: 1
   blurWithDistance: 0.75
   blocking: 0.6
@@ -801,7 +817,6 @@ MonoBehaviour:
     WwiseObjectReference: {fileID: 11400000, guid: 2384d63bc910b4a69a2a9779f265c7ef, type: 2}
   from: {fileID: 1982137997}
   takesOver: 71.5
-  fadeOut: 8
 --- !u!1 &1210100311 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6032533908757181063, guid: f6d2226089137ae4082e96e393aea8e7, type: 3}
