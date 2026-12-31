@@ -1,26 +1,42 @@
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-using UnityEngine.InputSystem;
-#endif
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace TRINL.Lighting
 {
     /// Sliders for the flashlight while playing: where the hand holds it, how far it tilts down and how wide it shines.
-    /// F shows or hides them. "Keep" writes the values into the scene once Play ends. Never part of a release build.
+    /// A key shows or hides them. "Keep" writes the values into the shared
+    /// Flashlight Shadows prefab once Play ends, so every scene gets them. Never part of a release build.
     [DefaultExecutionOrder(-10)] // before the visitor reads the mouse
     public sealed class FlashlightPanel : MonoBehaviour
     {
         public FlashlightShadows shadows;
-        public ShadowVisitor visitor;
+        public FlashlightHand hand;
         public bool show = true;
+        [Tooltip("Shows or hides the sliders, and gives the mouse back first.")]
+        public Key key = Key.L;
+        [Tooltip("Put it in the bottom left corner instead of the top left one.")]
+        public bool atBottom;
+        [Tooltip("Pixels in the top left corner another panel needs: this one moves to the right of it when there is no room below it.")]
+        public Vector2 keepClear;
+
+        /// While the mouse is on the panel, so a click there does not start looking around.
+        public static bool MouseTaken { get; private set; }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         [System.Serializable]
         struct Torch
         {
             public float height, right, forward, tilt, radius, hot;
-            public static Torch Of(FlashlightShadows f, ShadowVisitor v) => new() { height = v.handHeight, right = v.handRight, forward = v.handForward, tilt = v.flashlightDown, radius = f.beamHalfAngle, hot = f.hotCentre };
-            public void To(FlashlightShadows f, ShadowVisitor v) { v.handHeight = height; v.handRight = right; v.handForward = forward; v.flashlightDown = tilt; f.beamHalfAngle = radius; f.hotCentre = hot; }
+            public static Torch Of(FlashlightShadows f, FlashlightHand h) => new() { height = h.height, right = h.right, forward = h.forward, tilt = h.down, radius = f.beamHalfAngle, hot = f.hotCentre };
+            public void To(FlashlightShadows f, FlashlightHand h)
+            {
+                h.height = height;
+                h.right = right;
+                h.forward = forward;
+                h.down = tilt;
+                f.beamHalfAngle = radius;
+                f.hotCentre = hot;
+            }
         }
 
         const float Wide = 330, High = 254;
@@ -29,15 +45,22 @@ namespace TRINL.Lighting
         GUIStyle text, faint;
 
         float Scale => Mathf.Max(1, Screen.height / 900f);
-        Rect Place => new(16, 60, Wide, High);
+        Rect Place
+        {
+            get
+            {
+                float y = atBottom ? Screen.height / Scale - High - 16 : 60;
+                return new Rect(y < keepClear.y / Scale ? keepClear.x / Scale + 16 : 16, y, Wide, High);
+            }
+        }
 
-        void Start() => start = Torch.Of(shadows, visitor);
+        void Start() => start = Torch.Of(shadows, hand);
 
-        void OnDisable() { if (visitor) visitor.mouseTaken = false; }
+        void OnDisable() => MouseTaken = false;
 
         void Update()
         {
-            if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
+            if (Keyboard.current != null && key != Key.None && Keyboard.current[key].wasPressedThisFrame)
             {
                 if (show && Cursor.lockState == CursorLockMode.Locked) Cursor.lockState = CursorLockMode.None; // first give the mouse back
                 else show = !show;
@@ -46,12 +69,12 @@ namespace TRINL.Lighting
             if (Mouse.current == null) return;
             var m = Mouse.current.position.ReadValue();
             bool over = show && Cursor.lockState != CursorLockMode.Locked && Place.Contains(new Vector2(m.x, Screen.height - m.y) / Scale);
-            visitor.mouseTaken = over || (visitor.mouseTaken && Mouse.current.leftButton.isPressed);
+            MouseTaken = over || (MouseTaken && Mouse.current.leftButton.isPressed);
         }
 
         void OnGUI()
         {
-            if (!show || !shadows || !visitor) return;
+            if (!show || !shadows || !hand) return;
             var before = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(Scale, Scale, 1));
             text ??= new GUIStyle(GUI.skin.label) { fontSize = 13, wordWrap = false };
@@ -62,8 +85,8 @@ namespace TRINL.Lighting
             GUI.color = Color.white;
 
             GUILayout.BeginArea(new Rect(Place.x + 12, Place.y + 8, Wide - 24, High - 16));
-            GUILayout.Label("Flashlight   (F: hide)", text);
-            var t = Torch.Of(shadows, visitor);
+            GUILayout.Label($"Flashlight   ({key}: hide)", text);
+            var t = Torch.Of(shadows, hand);
             var was = t;
             t.height = Slider("Height", t.height, .3f, 2.5f, $"{t.height:0.00} m");
             t.right = Slider("Left / right", t.right, -1, 1, $"{Mathf.Abs(t.right):0.00} m {(t.right < 0 ? "left" : "right")}");
@@ -71,16 +94,16 @@ namespace TRINL.Lighting
             t.tilt = Slider("Tilt down", t.tilt, 0, 90, $"{t.tilt:0}°");
             t.radius = Slider("Beam radius", t.radius, 5, 45, $"{t.radius:0}°");
             if (t.radius != was.radius) t.hot = start.hot * t.radius / start.radius; // the bright middle grows with the beam
-            if (!t.Equals(was)) { t.To(shadows, visitor); kept = false; }
+            if (!t.Equals(was)) { t.To(shadows, hand); kept = false; }
             GUILayout.Space(4);
             GUILayout.Label(Lands(t), faint, GUILayout.Height(32));
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Undo changes")) { start.To(shadows, visitor); kept = false; Forget(); }
+            if (GUILayout.Button("Undo changes")) { start.To(shadows, hand); kept = false; Forget(); }
 #if UNITY_EDITOR
-            if (GUILayout.Button(kept ? "Kept" : "Keep")) { Keep(Torch.Of(shadows, visitor)); kept = true; }
+            if (GUILayout.Button(kept ? "Kept" : "Keep")) { Keep(Torch.Of(shadows, hand)); kept = true; }
 #endif
             GUILayout.EndHorizontal();
-            GUILayout.Label(kept ? "Goes into the scene when you stop Play." : "Without Keep, changes are lost when Play stops.", faint);
+            GUILayout.Label(kept ? "Goes into every scene when you stop Play." : "Without Keep, changes are lost when Play stops.", faint);
             GUILayout.EndArea();
             GUI.matrix = before;
         }
@@ -110,10 +133,10 @@ namespace TRINL.Lighting
         }
 
 #if UNITY_EDITOR
-        const string Key = "TRINL.FlashlightPanel";
+        const string Store = "TRINL.FlashlightPanel";
 
-        void Keep(Torch t) => UnityEditor.SessionState.SetString(Key, gameObject.scene.path + "|" + JsonUtility.ToJson(t));
-        static void Forget() => UnityEditor.SessionState.EraseString(Key);
+        void Keep(Torch t) => UnityEditor.SessionState.SetString(Store, gameObject.scene.path + "|" + JsonUtility.ToJson(t));
+        static void Forget() => UnityEditor.SessionState.EraseString(Store);
 
         // Play mode throws changes away, so kept values are written once Play has ended
         [UnityEditor.InitializeOnLoadMethod]
@@ -126,18 +149,36 @@ namespace TRINL.Lighting
         static void Write(UnityEditor.PlayModeStateChange change)
         {
             if (change != UnityEditor.PlayModeStateChange.EnteredEditMode) return;
-            var saved = UnityEditor.SessionState.GetString(Key, "");
+            var saved = UnityEditor.SessionState.GetString(Store, "");
             Forget();
             int cut = saved.IndexOf('|');
             if (cut < 0) return;
             var panel = FindFirstObjectByType<FlashlightPanel>(FindObjectsInactive.Include);
             if (!panel || panel.gameObject.scene.path != saved[..cut]) { Debug.LogWarning("Flashlight settings were not kept: their scene is not open."); return; }
+            var values = JsonUtility.FromJson<Torch>(saved[(cut + 1)..]);
+            var shared = UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(panel);
+            if (shared)
+            {
+                values.To(shared.shadows, shared.hand);
+                UnityEditor.EditorUtility.SetDirty(shared.shadows);
+                UnityEditor.EditorUtility.SetDirty(shared.hand);
+                UnityEditor.PrefabUtility.SavePrefabAsset(shared.transform.root.gameObject);
+                // A value this scene had changed for itself would hide the new one
+                foreach (var c in new Object[] { panel.shadows, panel.hand })
+                {
+                    var own = new UnityEditor.SerializedObject(c);
+                    foreach (var n in new[] { "height", "right", "forward", "down", "beamHalfAngle", "hotCentre" })
+                        if (own.FindProperty(n) is { prefabOverride: true } p) UnityEditor.PrefabUtility.RevertPropertyOverride(p, UnityEditor.InteractionMode.AutomatedAction);
+                }
+                Debug.Log("Flashlight settings kept in the shared prefab, for every scene.", shared);
+                return;
+            }
             var scene = panel.gameObject.scene;
             bool clean = !scene.isDirty;
-            UnityEditor.Undo.RecordObjects(new Object[] { panel.shadows, panel.visitor }, "Keep flashlight settings");
-            JsonUtility.FromJson<Torch>(saved[(cut + 1)..]).To(panel.shadows, panel.visitor);
+            UnityEditor.Undo.RecordObjects(new Object[] { panel.shadows, panel.hand }, "Keep flashlight settings");
+            values.To(panel.shadows, panel.hand);
             UnityEditor.EditorUtility.SetDirty(panel.shadows);
-            UnityEditor.EditorUtility.SetDirty(panel.visitor);
+            UnityEditor.EditorUtility.SetDirty(panel.hand);
             UnityEditor.Undo.FlushUndoRecordObjects(); // or the scene counts as changed again right after saving
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
             if (clean) UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene); // otherwise other unsaved work would be saved with it

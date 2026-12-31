@@ -13,6 +13,11 @@ using UnityEngine.Playables;
 public sealed class DesktopStoryPanel : MonoBehaviour
 {
     [SerializeField] Shader roomShader;
+    [Tooltip("Brightness of the simulated room's walls and ceiling. 0: pure dark. Can be changed while playing.")]
+    [SerializeField, Range(0, 1)] float roomBrightness = 1;
+    [Tooltip("How much light bounces from the lit floor onto the walls. 1: as much as in a real room. Can be changed while playing.")]
+    [SerializeField, Range(0, 10)] float bouncedLight = 1;
+    TRINL.Lighting.FlashlightShadows flashlight;
     Material roomMaterial;
     StoryDirector story;
     DesktopTestFirstPerson player;
@@ -33,8 +38,9 @@ public sealed class DesktopStoryPanel : MonoBehaviour
         room.transform.localPosition = Vector3.up * 1.45f;
         Destroy(room.GetComponent<Collider>());
         roomMaterial = new Material(roomShader);
+        flashlight = FindFirstObjectByType<TRINL.Lighting.FlashlightShadows>();
         room.GetComponent<Renderer>().sharedMaterial = roomMaterial;
-        player.RoomLimit = room.transform.localScale.x / 2 - player.GetComponent<CapsuleCollider>().radius;
+        player.Room = room.transform.localScale.x;
 #if UNITY_EDITOR
         ConfigureRehearsalAudio();
 #endif
@@ -133,6 +139,7 @@ public sealed class DesktopStoryPanel : MonoBehaviour
 
     void Update()
     {
+        LightRoom();
         var keys = Keyboard.current;
         if (!Application.isFocused) return;
         var mouse = Mouse.current;
@@ -147,6 +154,23 @@ public sealed class DesktopStoryPanel : MonoBehaviour
         if (keys.tabKey.wasPressedThisFrame) SetOpen(!open);
         if (!started && keys.spaceKey.wasPressedThisFrame) SelectPart(0);
         else if (keys.nKey.wasPressedThisFrame) Skip(keys.shiftKey.isPressed);
+    }
+
+    void LightRoom()
+    {
+        if (!roomMaterial) return;
+        roomMaterial.SetFloat("_Brightness", roomBrightness);
+        roomMaterial.SetFloat("_Bounce", bouncedLight);
+        var spot = Vector4.zero;
+        if (flashlight && flashlight.isActiveAndEnabled && flashlight.flashlight)
+        {
+            Vector3 from = flashlight.flashlight.position, to = flashlight.flashlight.forward;
+            float far = from.y / Mathf.Max(0.3f, -to.y); // to where the beam meets the floor
+            float reach = far * Mathf.Tan(flashlight.beamHalfAngle * Mathf.Deg2Rad) / Mathf.Max(0.5f, -to.y);
+            var hit = from + to * far;
+            spot = new Vector4(hit.x, hit.z, Mathf.Clamp(reach, 0.3f, 3), 1);
+        }
+        roomMaterial.SetVector("_Spot", spot);
     }
 
     void Skip(bool wholeChapter)
@@ -271,7 +295,7 @@ public sealed class DesktopStoryPanel : MonoBehaviour
         string timelineSkip = story.Current is TimelinePart ? "Skip " + story.Current.name : null;
         Hint(y + 12, "N", timelineSkip ?? "Skip Scene");
         Hint(y + 37, "Shift + N", timelineSkip ?? "Skip Chapter");
-        Hint(y + 62, "WASD", "Move   /   Mouse to look");
+        Hint(y + 62, "WASD, Q E", "Move, turn   /   Mouse to look");
         Hint(y + 87, "Tab", "Toggle panel");
         GUI.matrix = previous;
     }

@@ -13,7 +13,7 @@ namespace TRINL.Lighting
         public Transform flashlight;
         [Tooltip("The visitor's head; only its position on the floor is used.")]
         public Transform visitor;
-        [Tooltip("What the coming and going of things goes by. Empty: seconds since the start of Play.")]
+        [Tooltip("What the coming and going of things goes by. Empty: the clock of the scene, if it has one, or the seconds since the start of Play.")]
         public SceneClock clock;
         public Shader shader;
 
@@ -89,6 +89,7 @@ namespace TRINL.Lighting
 
         void OnEnable()
         {
+            if (!clock) clock = FindFirstObjectByType<SceneClock>();
             mat = new Material(shader);
             drawn = false;
             cmd = new CommandBuffer { name = "Flashlight shadows" };

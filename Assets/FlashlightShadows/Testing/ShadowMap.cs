@@ -14,10 +14,11 @@ namespace TRINL.Lighting
     public sealed class ShadowMap : MonoBehaviour
     {
         public FlashlightShadows shadows;
-        public ShadowVisitor visitor;
         public bool show = true;
-        [Tooltip("Side of the physical room (metres).")]
-        public float room = 5;
+        [Tooltip("Side of the room to walk in (metres). The Visitor prefab brings its own.")]
+        public float room = 10;
+        [Tooltip("Side of the real room, drawn as a fainter square when the room to walk in is bigger (metres). 0: not drawn.")]
+        public float realRoom = 5;
         [Tooltip("Part of the screen height the map takes.")]
         [Range(.2f, .8f)] public float size = .62f;
         [Tooltip("How solid the background and the ground plan are. The projected floor, dots and text stay solid.")]
@@ -29,7 +30,8 @@ namespace TRINL.Lighting
         [System.Serializable] public struct Label { public string name, shows; }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        const float Half = 2.95f; // metres from the middle to the edge of the map
+        float Room => visitor && visitor.Room > 0 ? visitor.Room : room;
+        float Half => Room * .59f; // metres from the middle to the edge of the map
         const int Cells = 60;
         readonly Color32[] colours = new Color32[Cells * Cells];
         Texture2D ground, dot, arrow;
@@ -43,14 +45,22 @@ namespace TRINL.Lighting
         readonly List<Rect> taken = new(); // labels already drawn
         Rect map;
 
+        // Found by itself: the visitor, and the scene being tested with its time and sounds, or the story, whose scene the map then follows
+        DesktopTestFirstPerson visitor;
+        SceneTester tester;
+        StoryDirector story;
+
         void OnEnable()
         {
+            visitor = FindFirstObjectByType<DesktopTestFirstPerson>();
+            tester = FindFirstObjectByType<SceneTester>();
+            story = FindFirstObjectByType<StoryDirector>(FindObjectsInactive.Include);
             floor = new RenderTexture(1024, 1024, 16, RenderTextureFormat.ARGBHalf, RenderTextureReadWrite.Linear) { hideFlags = HideFlags.DontSave };
             copy = new Material(Shader.Find("Hidden/BlitCopy")) { hideFlags = HideFlags.DontSave };
             top = new GameObject("Floor From Above") { hideFlags = HideFlags.DontSave }.AddComponent<Camera>();
             top.transform.SetPositionAndRotation(new Vector3(0, 5, 0), Quaternion.Euler(90, 0, 0)); // front is up
             top.orthographic = true;
-            top.orthographicSize = room * .5f;
+            top.orthographicSize = Room * .5f;
             top.aspect = 1;
             top.nearClipPlane = .1f;
             top.farClipPlane = 10;
@@ -68,9 +78,34 @@ namespace TRINL.Lighting
             for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) // points up, with smooth edges
                 arrow.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(Mathf.Min((60 - y) * .5f - Mathf.Abs(x - 31.5f), y - 2) + .5f)));
             arrow.Apply();
-            sounds.Clear(); // only what the timeline really plays
-            if (!visitor || !visitor.sound) return;
-            foreach (var d in visitor.sound.transform.root.GetComponentsInChildren<PlayableDirector>(true)) // a scene's timeline runs others
+            listed = null;
+            Listen();
+        }
+
+        // The scene that plays now, with all its timelines
+        Transform Scene => tester ? tester.sound ? tester.sound.transform.root : null
+            : story && story.Current ? story.Current is StoryChapter chapter ? chapter.ActiveScene ? chapter.ActiveScene.transform : null : story.Current.transform : null;
+        Transform listed;
+        PlayableDirector[] directors = new PlayableDirector[0];
+
+        double Now
+        {
+            get
+            {
+                if (tester) return tester.clock ? tester.clock.Now : 0;
+                foreach (var d in directors) if (d && d.state == PlayState.Playing) return d.time; // the scene's own comes first
+                return 0;
+            }
+        }
+
+        // Only the sounds its timelines really play
+        void Listen()
+        {
+            if (Scene == listed) return;
+            listed = Scene;
+            sounds.Clear();
+            directors = listed ? listed.GetComponentsInChildren<PlayableDirector>(true) : new PlayableDirector[0];
+            foreach (var d in directors) // a scene's timeline runs others
             {
                 if (d.playableAsset is not TimelineAsset timeline) continue;
                 foreach (var track in timeline.GetOutputTracks())
@@ -85,11 +120,12 @@ namespace TRINL.Lighting
             if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame) show = !show;
             if (Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame) plan = !plan;
             top.enabled = show && !plan;
+            Listen();
         }
 
         void OnGUI()
         {
-            if (!show || !shadows || !visitor || Event.current.type != EventType.Repaint) return;
+            if (!show || !shadows || !shadows.visitor || Event.current.type != EventType.Repaint) return;
             float side = Screen.height * size, line = side * .055f, gap = side * .04f;
             map = new Rect(Screen.width - side - gap, gap + line, side, side);
             small ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Overflow };
@@ -98,11 +134,17 @@ namespace TRINL.Lighting
             title.fontSize = Mathf.Max(10, (int)(side * .037f));
 
             Fill(new Rect(map.x - 4, map.y - line - 4, side + 8, side + line * 3 + 8), new Color(0, 0, 0, opacity * .5f));
-            float wall = room * .5f;
+            float wall = Room * .5f;
             if (plan) Ground();
             else Graphics.DrawTexture(new Rect(At(new Vector2(-wall, wall)), Vector2.one * (side * wall / Half)), floor, copy); // GUI.DrawTexture would make it brighter than it is
             Line(new(-wall, -wall), new(-wall, wall), Grey(.6f), 2); Line(new(-wall, wall), new(wall, wall), Grey(.6f), 2);
             Line(new(wall, wall), new(wall, -wall), Grey(.6f), 2); Line(new(wall, -wall), new(-wall, -wall), Grey(.6f), 2);
+            float real = realRoom * .5f;
+            if (real > 0 && real < wall)
+            {
+                Line(new(-real, -real), new(-real, real), Grey(.3f), 1); Line(new(-real, real), new(real, real), Grey(.3f), 1);
+                Line(new(real, real), new(real, -real), Grey(.3f), 1); Line(new(real, -real), new(-real, -real), Grey(.3f), 1);
+            }
             Text(new Vector2(map.center.x, map.y - line * .5f), "FRONT", title, Color.white);
 
             if (plan)
@@ -115,12 +157,14 @@ namespace TRINL.Lighting
             foreach (var s in sounds) if (s) Sound(s);
             You();
 
-            Vector3 p = visitor.transform.position;
-            float yaw = Mathf.DeltaAngle(0, visitor.eyes.eulerAngles.y);
-            double t = visitor.clock ? visitor.clock.Now : 0;
+            Vector3 p = shadows.visitor.position;
+            float yaw = Mathf.DeltaAngle(0, Eyes.eulerAngles.y);
+            double t = Now;
             Text(new Vector2(map.center.x, map.yMax + line * .6f), $"You: {Side(p.x, "right", "left")}, {Side(p.z, "front", "back")} of centre   facing {yaw:0}°   {(int)t / 60}:{(int)t % 60:00}", title, Color.white);
             Text(new Vector2(map.center.x, map.yMax + line * 1.6f), $"Nearest wall {wall - Mathf.Max(Mathf.Abs(p.x), Mathf.Abs(p.z)):0.0} m   M: hide   G: {(plan ? "projected floor" : "ground plan")}", title, new Color(1, 1, 1, .6f));
         }
+
+        Transform Eyes => visitor ? visitor.View : shadows.visitor;
 
         static string Side(float v, string plus, string minus) => $"{Mathf.Abs(v):0.0} m {(v >= 0 ? plus : minus)}";
 
@@ -147,10 +191,10 @@ namespace TRINL.Lighting
 
         void You()
         {
-            var p = visitor.transform.position;
+            var p = shadows.visitor.position;
             var at = At(new Vector2(p.x, p.z));
             float r = map.width * .036f;
-            var look = visitor.eyes.forward;
+            var look = Eyes.forward;
             var to = new Vector2(look.x, -look.z).normalized;
             Dot(at, r * 1.15f, Color.black); Dot(at, r, Color.white);
             var before = GUI.matrix; // a small triangle just ahead of the dot, on the side the visitor looks to

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 // Scene-local test harness. Add an active instance to a scene to run it in desktop mode.
+// Uses the scene's Visitor prefab; without one it builds a visitor from the headset's camera and the settings below.
 // No project settings, shared assets or XR runtime settings are changed.
 [DefaultExecutionOrder(-30000)]
 public sealed class DesktopTestMode : MonoBehaviour
@@ -23,6 +24,7 @@ public sealed class DesktopTestMode : MonoBehaviour
 
         var roots = gameObject.scene.GetRootGameObjects();
         Camera source = null;
+        var visitor = FindFirstObjectByType<DesktopTestFirstPerson>();
         foreach (var root in roots)
         {
             if (story == null) story = root.GetComponentInChildren<StoryDirector>(true);
@@ -44,8 +46,15 @@ public sealed class DesktopTestMode : MonoBehaviour
         // Prevent a second listener/view from this scene. Other loaded scenes are not touched.
         foreach (var root in roots)
         {
+            if (visitor != null && root == visitor.transform.root.gameObject) continue;
             foreach (var camera in root.GetComponentsInChildren<Camera>(true)) camera.enabled = false;
             foreach (var listener in root.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
+        }
+
+        if (visitor != null)
+        {
+            if (TryGetComponent<DesktopStoryPanel>(out var controlsPanel)) controlsPanel.Configure(story, visitor);
+            return;
         }
 
         var player = new GameObject("PC Player (Runtime)") { tag = "Player", layer = 3 };
@@ -89,8 +98,11 @@ public sealed class DesktopTestMode : MonoBehaviour
 
     void Start()
     {
-        view.AddComponent<AkAudioListener>();
-        view.AddComponent<AkSpatialAudioListener>();
+        if (view != null)
+        {
+            view.AddComponent<AkAudioListener>();
+            view.AddComponent<AkSpatialAudioListener>();
+        }
         // Steam Audio looks for the listener only when the scene loads, before this one exists.
         SteamAudio.SteamAudioManager.NotifyAudioListenerChanged();
         if (!usePC) return;
